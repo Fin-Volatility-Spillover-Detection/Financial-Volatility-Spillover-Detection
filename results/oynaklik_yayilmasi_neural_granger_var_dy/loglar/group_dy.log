@@ -1,0 +1,51 @@
+
+======================================================================
+[12grup] 12 düğüm · eğitim 1448 · doğrulama 313 hafta
+seçilen alpha: M3 0.003, M4 0.01  (kenarda mı? False)
+       model    MSE  R2_vs_ort  R2_vs_HAR  R2_vs_M2
+ M0 ortalama 0.7138     0.0000    -0.5933   -0.6152
+      M1 HAR 0.4480     0.3724     0.0000   -0.0137
+M2 HAR+ortak 0.4419     0.3809     0.0135    0.0000
+   M3 VAR|M1 0.4456     0.3757     0.0053   -0.0084
+   M4 VAR|M2 0.4413     0.3817     0.0149    0.0014
+DM (tek yönlü, sağdaki daha iyi mi):
+  M0 ortalama   → M1 HAR         DM= 11.83  p=0.0000
+  M1 HAR        → M2 HAR+ortak   DM=  1.20  p=0.1146
+  M1 HAR        → M3 VAR|M1      DM=  0.58  p=0.2800
+  M2 HAR+ortak  → M4 VAR|M2      DM=  0.61  p=0.2709
+M4, M2'yi 7/12 düğümde geçiyor
+Plasebo (50 kaydırma), doğrulama R² kazancı:
+  M3|M1: gerçek 0.0053 | plasebo ort -0.0081, %95 0.0015, max 0.0055 | plasebo p ≈ 0.039
+  M4|M2: gerçek 0.0014 | plasebo ort -0.0018, %95 0.0052, max 0.0058 | plasebo p ≈ 0.255
+Kenar kararlılığı (M4, 1985–98 vs 1999–2012): kenar 102 / 82, ortak 61 (rastgele beklenen 63.4), işaret uyumu 0.49, katsayı korelasyonu -0.052
+En güçlü kenarlar (etkileyen → etkilenen):
+  Malzeme                → Finans                 +0.079
+  Sanayi                 → Metal/madencilik       -0.060
+  Temel tüketim          → Altyapı (Util/Telcm)   -0.044
+  Sağlık                 → Enerji                 -0.043
+  Teknoloji              → Sağlık                 +0.042
+  Temel tüketim          → İnşaat                 -0.040
+  Finans                 → Metal/madencilik       +0.039
+  İnşaat                 → Sağlık                 -0.038
+  Malzeme                → İnşaat                 +0.038
+  Sanayi                 → Taşıma/toptan          -0.038
+
+======================================================================
+[DY 12grup] eğitim dönemi, H = 10 hafta · ortak faktör (PC1) varyans payı: 58.8%
+  standart        VAR(1)  toplam bağlantılılık  68.1%  (1985–98 50.9%, 1999–2012 72.5%) | ikili tablo yarılar arası korelasyon 0.20 (Spearman 0.19), net yayıcı sıralaması korelasyonu 0.36
+  ortak_ayrilmis  VAR(1)  toplam bağlantılılık  15.5%  (1985–98 13.1%, 1999–2012 17.9%) | ikili tablo yarılar arası korelasyon 0.03 (Spearman 0.03), net yayıcı sıralaması korelasyonu 0.40
+  standart: en büyük net yayıcılar {'Tüketim (döngüsel)': 28.1, 'Malzeme': 22.1, 'Teknoloji': 15.8, 'Altyapı (Util/Telcm)': 12.7}
+  standart: en büyük net alıcılar  {'Enerji': -12.0, 'İnşaat': -18.6, 'Metal/madencilik': -24.5}
+  ortak_ayrilmis: en büyük net yayıcılar {'Teknoloji': 4.1, 'Sağlık': 3.3, 'Finans': 2.0, 'İnşaat': 1.5}
+  ortak_ayrilmis: en büyük net alıcılar  {'Malzeme': -1.3, 'Metal/madencilik': -1.8, 'Tüketim (döngüsel)': -3.5}
+
+======================================================================
+[DY 49sektor] eğitim dönemi, H = 10 hafta · ortak faktör (PC1) varyans payı: 35.6%
+  standart        VAR(1)  toplam bağlantılılık  70.7%  (1985–98 50.7%, 1999–2012 76.9%) | ikili tablo yarılar arası korelasyon 0.29 (Spearman 0.27), net yayıcı sıralaması korelasyonu 0.40
+  ortak_ayrilmis  VAR(1)  toplam bağlantılılık  19.6%  (1985–98 20.1%, 1999–2012 25.3%) | ikili tablo yarılar arası korelasyon 0.11 (Spearman 0.07), net yayıcı sıralaması korelasyonu 0.25
+  standart: en büyük net yayıcılar {'Fin': 57.4, 'Chips': 47.9, 'Banks': 46.1, 'Rtail': 36.3}
+  standart: en büyük net alıcılar  {'Toys': -28.9, 'Mines': -31.1, 'RlEst': -32.2}
+  ortak_ayrilmis: en büyük net yayıcılar {'Softw': 14.1, 'Chips': 5.9, 'Drugs': 5.5, 'Mach': 4.4}
+  ortak_ayrilmis: en büyük net alıcılar  {'BldMt': -3.3, 'Guns': -3.3, 'Coal': -4.6}
+
+Çıktılar: /private/tmp/claude-501/-Users-melik-Desktop-Financial-Volatility-Spillover-Detection/34b7b5a0-e6e8-4be0-9e0c-e18eaf965478/scratchpad/out

@@ -1,0 +1,13 @@
+
+[12grup] sabit 2010 epoch, K=2 H=8 λ=0.0001, erken durdurma yok
+  kenar sayısı 132 / 132 (olası 132)
+  kenar gücü Spearman (1985–98 vs 1999–2012): -0.070
+  en güçlü 13 kenar örtüşmesi: 2 (rastgele beklenen 1.3)
+  net yayıcı sıralaması Spearman: -0.224
+
+[49sektor] sabit 5000 epoch, K=2 H=32 λ=0.0, erken durdurma yok
+  kenar sayısı 2352 / 2352 (olası 2352)
+  kenar gücü Spearman (1985–98 vs 1999–2012): -0.005
+  en güçlü 235 kenar örtüşmesi: 32 (rastgele beklenen 23.5)
+  net yayıcı sıralaması Spearman: 0.059
+  uzun eğitim (en çok 20000 epoch, doğrulamada erken durdurma): en iyi epoch 5760, doğrulama MSE 0.8698 (5000 sınırıyla tohum 0 ≈ 0.8698–0.8709), M2'ye göre R² doğrulama 0.0021, test 0.0021
