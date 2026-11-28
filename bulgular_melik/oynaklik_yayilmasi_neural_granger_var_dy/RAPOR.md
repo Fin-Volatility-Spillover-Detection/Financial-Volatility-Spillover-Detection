@@ -112,14 +112,14 @@ Eğitim dönemi:
 Betikler kendi klasörlerindeki `out/` dizinine yazar. Paket kurulu olmalı (`pip install -e .`). Repo kökünden:
 
 ```bash
-python results/oynaklik_yayilmasi_neural_granger_var_dy/vol_check.py                       # 49 sektör ilk kontrol (sadece doğrulama, ekrana yazar)
-python results/oynaklik_yayilmasi_neural_granger_var_dy/stability.py results/oynaklik_yayilmasi_neural_granger_var_dy/vol_check.py   # 49 sektör Lasso-VAR iki yarı kararlılığı
-python results/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py                        # 12 grup tahmin + DY tabloları (eğitim/doğrulama)
-python results/oynaklik_yayilmasi_neural_granger_var_dy/neural_granger.py --panel 12grup   # ~2,5 dk (Apple M3, CPU)
-python results/oynaklik_yayilmasi_neural_granger_var_dy/neural_granger.py --panel 49sektor --sel-seeds 1   # ~20 dk
-python results/oynaklik_yayilmasi_neural_granger_var_dy/ng_stability.py 12grup 2 8 0.0001 2010   # sabit epoch iki yarı kararlılığı
-python results/oynaklik_yayilmasi_neural_granger_var_dy/ng_stability.py 49sektor 2 32 0 5000      # sona --uzun eklenirse 20000 epoch kontrolü de yapılır
-python results/oynaklik_yayilmasi_neural_granger_var_dy/grafikler.py                               # grafikler/ altındaki PNG'ler
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/vol_check.py                       # 49 sektör ilk kontrol (sadece doğrulama, ekrana yazar)
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/stability.py bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/vol_check.py   # 49 sektör Lasso-VAR iki yarı kararlılığı
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py                        # 12 grup tahmin + DY tabloları (eğitim/doğrulama)
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/neural_granger.py --panel 12grup   # ~2,5 dk (Apple M3, CPU)
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/neural_granger.py --panel 49sektor --sel-seeds 1   # ~20 dk
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/ng_stability.py 12grup 2 8 0.0001 2010   # sabit epoch iki yarı kararlılığı
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/ng_stability.py 49sektor 2 32 0 5000      # sona --uzun eklenirse 20000 epoch kontrolü de yapılır
+python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/grafikler.py                               # grafikler/ altındaki PNG'ler
 ```
 
 | Yol | İçerik |

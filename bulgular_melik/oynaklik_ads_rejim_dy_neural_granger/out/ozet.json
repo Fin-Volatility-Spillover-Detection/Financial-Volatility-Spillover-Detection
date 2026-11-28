@@ -1,0 +1,20 @@
+{
+  "rejim_paylari": {
+    "ana (ADS ≤ −1)": {
+      "tum": 0.05601469237832874,
+      "egitim": 109,
+      "sonrasi": 13
+    },
+    "ADS < 0": {
+      "tum": 0.5371900826446281,
+      "egitim": 713,
+      "sonrasi": 457
+    },
+    "NBER resesyon": {
+      "tum": 0.08080808080808081,
+      "egitim": 163,
+      "sonrasi": 13
+    }
+  },
+  "sure_dk": 0.062305116653442384
+}

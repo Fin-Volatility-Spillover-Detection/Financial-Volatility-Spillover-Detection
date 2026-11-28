@@ -1,0 +1,9 @@
+panel,test_haftalari,hafta,model,egitim_kotu_hafta,R2_vs_M2,DM,p
+12grup,kötü (gerçek zamanlı),11,M4 (bütün haftalar),109,-0.00166,-0.24632,0.59479
+12grup,kötü (gerçek zamanlı),11,"M4-kötü, rejime göre",109,-0.07531,-2.14109,0.97104
+12grup,bütün test,404,M4 (bütün haftalar),109,0.00075,0.47343,0.31808
+12grup,bütün test,404,"M4-kötü, rejime göre",109,-0.00138,-1.08933,0.86167
+49sektor,kötü (gerçek zamanlı),11,M4 (bütün haftalar),109,-0.00759,-2.21071,0.97425
+49sektor,kötü (gerçek zamanlı),11,"M4-kötü, rejime göre",109,-0.58148,-6.01615,0.99994
+49sektor,bütün test,404,M4 (bütün haftalar),109,-0.00144,-1.21994,0.88840
+49sektor,bütün test,404,"M4-kötü, rejime göre",109,-0.01146,-1.69311,0.95440

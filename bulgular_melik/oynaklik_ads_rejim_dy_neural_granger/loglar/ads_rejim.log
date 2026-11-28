@@ -1,0 +1,52 @@
+Rejim payları (hafta):
+  ana (ADS ≤ −1)   tüm  5.6% (122 hf) · eğitim  7.5% (109) · 2013–2026  1.8% (13)
+  ADS < 0          tüm 53.7% (1170 hf) · eğitim 48.8% (713) · 2013–2026 63.7% (457)
+  NBER resesyon    tüm  8.1% (176 hf) · eğitim 11.2% (163) · 2013–2026  1.8% (13)
+Gerçek zamanlı ADS ile ana etiket uyumu (2008-12+): 98.1%  · gerçek zamanlı kötü hafta: 46, sonradan kötü hafta: 42
+
+[A] Rejime göre DY toplam yayılma (plasebo: rejim etiketleri dairesel kaydırılır; p = kötü−iyi farkı sahte etiketlerde en az bu kadar büyük çıkma oranı)
+  [12grup] ana (ADS ≤ −1)   eğitim 1985–2012 kötü  109 / iyi 1352 hf | DY std kötü  76.4% iyi  65.0% (p=0.023) | ortak-ayrılmış kötü  30.2% iyi  15.0% (p=0.259) | PC1 payı kötü 0.60 iyi 0.56 (p=0.233)
+  [12grup] ana (ADS ≤ −1) / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+  [12grup] ADS < 0          eğitim 1985–2012 kötü  713 / iyi  748 hf | DY std kötü  72.0% iyi  60.9% (p=0.020) | ortak-ayrılmış kötü  18.8% iyi  14.6% (p=0.010) | PC1 payı kötü 0.63 iyi 0.52 (p=0.059)
+  [12grup] ADS < 0          2013–2026        kötü  456 / iyi  260 hf | DY std kötü  65.9% iyi  67.5% (p=0.683) | ortak-ayrılmış kötü  17.0% iyi  19.3% (p=0.337) | PC1 payı kötü 0.54 iyi 0.51 (p=0.396)
+  [12grup] NBER resesyon    eğitim 1985–2012 kötü  163 / iyi 1298 hf | DY std kötü  71.4% iyi  64.8% (p=0.267) | ortak-ayrılmış kötü  27.5% iyi  15.0% (p=0.178) | PC1 payı kötü 0.58 iyi 0.55 (p=0.495)
+  [12grup] NBER resesyon / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+  [49sektor] ana (ADS ≤ −1)   eğitim 1985–2012 kötü  109 / iyi 1352 hf | DY std kötü  84.6% iyi  66.4% (p=0.025) | ortak-ayrılmış kötü  70.5% iyi  19.2% (p=0.132) | PC1 payı kötü 0.37 iyi 0.33 (p=0.322)
+  [49sektor] ana (ADS ≤ −1) / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+  [49sektor] ADS < 0          eğitim 1985–2012 kötü  713 / iyi  748 hf | DY std kötü  74.8% iyi  64.4% (p=0.024) | ortak-ayrılmış kötü  25.8% iyi  23.0% (p=0.122) | PC1 payı kötü 0.40 iyi 0.30 (p=0.049)
+  [49sektor] ADS < 0          2013–2026        kötü  456 / iyi  260 hf | DY std kötü  72.4% iyi  72.3% (p=0.341) | ortak-ayrılmış kötü  30.9% iyi  40.9% (p=0.390) | PC1 payı kötü 0.34 iyi 0.32 (p=0.366)
+  [49sektor] NBER resesyon    eğitim 1985–2012 kötü  163 / iyi 1298 hf | DY std kötü  77.2% iyi  66.1% (p=0.122) | ortak-ayrılmış kötü  56.2% iyi  19.3% (p=0.024) | PC1 payı kötü 0.35 iyi 0.32 (p=0.415)
+  [49sektor] NBER resesyon / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+
+[B] Kötü dönem ikili yayılma (ortak faktör ayrılmış DY) krizler arasında tekrar ediyor mu? (1985–2005 vs 2006–2026)
+  [12grup] geçerli plasebo sayısı: 245
+  [12grup] kötü haftalar: 1985–2005 45 hf, 2006–2026 77 hf
+  [12grup] ikili tablo Spearman: kötü dönem 0.039 (plasebo ort 0.003, p=0.402) · iyi dönem 0.208
+
+[C] Önceki modellerin kötü / iyi haftalardaki başarısı (R², "HAR + ortak" M2'ye göre; rejim = tahminin yapıldığı hafta)
+  [12grup/val/sonradan ADS] iyi(313hf) M4 +0.14% p=0.27  iyi(313hf) N2 +0.47% p=0.01  iyi(313hf) NG +0.76% p=0.00
+  [12grup/val/gerçek zamanlı ADS] iyi(313hf) M4 +0.14% p=0.27  iyi(313hf) N2 +0.47% p=0.01  iyi(313hf) NG +0.76% p=0.00
+  [12grup/test/sonradan ADS] kötü(13hf) M4 +0.29% p=0.27  kötü(13hf) N2 +4.00% p=0.12  kötü(13hf) NG +4.55% p=0.11  iyi(391hf) M4 +0.06% p=0.35  iyi(391hf) N2 -0.33% p=0.97  iyi(391hf) NG -0.28% p=0.91
+  [12grup/test/gerçek zamanlı ADS] kötü(11hf) M4 -0.17% p=0.59  kötü(11hf) N2 -1.52% p=0.79  kötü(11hf) NG -1.21% p=0.74  iyi(393hf) M4 +0.08% p=0.31  iyi(393hf) N2 -0.06% p=0.60  iyi(393hf) NG +0.01% p=0.49
+  [49sektor/val/sonradan ADS] iyi(313hf) M4 +0.16% p=0.08  iyi(313hf) N2 +0.09% p=0.02  iyi(313hf) NG +0.22% p=0.00
+  [49sektor/val/gerçek zamanlı ADS] iyi(313hf) M4 +0.16% p=0.08  iyi(313hf) N2 +0.09% p=0.02  iyi(313hf) NG +0.22% p=0.00
+  [49sektor/test/sonradan ADS] kötü(13hf) M4 -1.26% p=0.98  kötü(13hf) N2 +2.98% p=0.10  kötü(13hf) NG +3.66% p=0.10  iyi(391hf) M4 -0.10% p=0.80  iyi(391hf) N2 +0.01% p=0.42  iyi(391hf) NG +0.04% p=0.34
+  [49sektor/test/gerçek zamanlı ADS] kötü(11hf) M4 -0.76% p=0.97  kötü(11hf) N2 -0.29% p=0.66  kötü(11hf) NG -0.50% p=0.72  iyi(393hf) M4 -0.13% p=0.87  iyi(393hf) N2 +0.14% p=0.12  iyi(393hf) NG +0.20% p=0.10
+
+[C2] Kötü haftalara özel Lasso-VAR: eğitimdeki kötü haftalarda fit, testte gerçek zamanlı ADS ≤ −1 olan haftalarda uygulanır (diğer haftalar M2)
+  [12grup] kötü (gerçek zamanlı)  ( 11 hf) M4 (bütün haftalar)    R² vs M2 -0.17%  DM=-0.25 p=0.595  (eğitimde 109 kötü hafta)
+  [12grup] kötü (gerçek zamanlı)  ( 11 hf) M4-kötü, rejime göre   R² vs M2 -7.53%  DM=-2.14 p=0.971  (eğitimde 109 kötü hafta)
+  [12grup] bütün test             (404 hf) M4 (bütün haftalar)    R² vs M2 +0.07%  DM= 0.47 p=0.318  (eğitimde 109 kötü hafta)
+  [12grup] bütün test             (404 hf) M4-kötü, rejime göre   R² vs M2 -0.14%  DM=-1.09 p=0.862  (eğitimde 109 kötü hafta)
+  [49sektor] kötü (gerçek zamanlı)  ( 11 hf) M4 (bütün haftalar)    R² vs M2 -0.76%  DM=-2.21 p=0.974  (eğitimde 109 kötü hafta)
+  [49sektor] kötü (gerçek zamanlı)  ( 11 hf) M4-kötü, rejime göre   R² vs M2 -58.15%  DM=-6.02 p=1.000  (eğitimde 109 kötü hafta)
+  [49sektor] bütün test             (404 hf) M4 (bütün haftalar)    R² vs M2 -0.14%  DM=-1.22 p=0.888  (eğitimde 109 kötü hafta)
+  [49sektor] bütün test             (404 hf) M4-kötü, rejime göre   R² vs M2 -1.15%  DM=-1.69 p=0.954  (eğitimde 109 kötü hafta)
+
+[D] Kayan pencereli DY (12 grup, 104 hafta, 4 haftada bir)
+  korelasyon(TCI_std, pencerenin ortalama ADS'si) = -0.628   (pencereler örtüştüğü için anlamlılık testi yapılmadı)
+  korelasyon(TCI_adj, pencerenin ortalama ADS'si) = -0.285   (pencereler örtüştüğü için anlamlılık testi yapılmadı)
+  korelasyon(PC1_payi, pencerenin ortalama ADS'si) = -0.647   (pencereler örtüştüğü için anlamlılık testi yapılmadı)
+  standart DY'nin en yüksek olduğu pencere sonları: 2009-01-23 (83%), 2009-02-20 (82%), 2008-11-28 (82%), 2009-04-17 (82%), 2009-03-20 (82%)
+
+Bitti: 0.1 dk · çıktılar /Users/melik/Desktop/Financial-Volatility-Spillover-Detection/results/oynaklik_ads_rejim_dy_neural_granger/out

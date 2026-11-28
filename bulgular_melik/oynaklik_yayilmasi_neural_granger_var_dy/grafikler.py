@@ -1,7 +1,7 @@
 """Sonuç grafikleri: out/ altındaki tablolardan grafikler/ klasörüne PNG üretir.
 
 Çalıştırma (repo kökünden):
-    python results/oynaklik_yayilmasi_neural_granger_var_dy/grafikler.py
+    python bulgular_melik/oynaklik_yayilmasi_neural_granger_var_dy/grafikler.py
 Önce neural_granger.py, group_dy.py ve ng_stability.py çalışmış olmalı.
 """
 
