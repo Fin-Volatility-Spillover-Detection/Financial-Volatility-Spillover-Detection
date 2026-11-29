@@ -1,0 +1,36 @@
+Eğitim günleri: 7060, sektör: 49
+Ortak faktörün (kesitsel ort. + |piyasa|) |artık| varyansındaki ortalama payı: 0.19
+
+Bütün çiftler (ortalama):
+  aynı gün korelasyonu c0: ort. -0.0173, |c0| ort. 0.0333
+  1 gün gecikmeli c1: ort. -0.0017, |c1| ort. 0.0204
+  2 gün gecikmeli c2: ort. -0.0011, |c2| ort. 0.0194
+  3 gün gecikmeli c3: ort. -0.0009, |c3| ort. 0.0191
+  4 gün gecikmeli c4: ort. -0.0010, |c4| ort. 0.0196
+  haftalık kovaryansta aynı gün payı (toplamların oranı): 0.77
+
+Haftalık analizdeki en güçlü çiftler: c0 ve 1 gün gecikme (iki yön)
+  çift              aynı gün  A dün→B bugün  B dün→A bugün  aynı gün payı
+  Hardw–Chips         +0.265         +0.113         +0.118           0.41
+  Steel–Mines         +0.236         +0.043         +0.064           0.50
+  MedEq–Drugs         +0.167         +0.050         +0.062           0.48
+  Gold–Mines          +0.089         +0.042         -0.003           0.67
+  Aero–Guns           +0.094         +0.001         +0.038           0.46
+  Banks–Fin           +0.139         +0.052         +0.040           0.52
+  Food–Beer           +0.122         +0.031         +0.023           0.55
+  Hardw–Softw         +0.157         +0.051         +0.045           0.52
+  Chems–Paper         +0.169         +0.022         +0.022           0.62
+
+Yön asimetrisi (1 gün): |c1(i→j) − c1(j→i)| > 2·SH (0.034) olan çift oranı: 0.116 (gürültüde beklenen ≈ 0,05; volatilite kümelenmesi yüzünden SH gerçekte daha büyük)
+Kalıcılık: güçlü çiftlerde gecikme 1–4 ortalaması (iki yön):
+  Hardw–Chips      c1 +0.115  c2 +0.084  c3 +0.082  c4 +0.073
+  Steel–Mines      c1 +0.054  c2 +0.060  c3 +0.069  c4 +0.059
+  MedEq–Drugs      c1 +0.056  c2 +0.041  c3 +0.035  c4 +0.039
+  Gold–Mines       c1 +0.020  c2 +0.006  c3 -0.000  c4 +0.013
+  Aero–Guns        c1 +0.019  c2 +0.045  c3 +0.013  c4 +0.034
+  Banks–Fin        c1 +0.046  c2 +0.019  c3 +0.026  c4 +0.022
+  Food–Beer        c1 +0.027  c2 +0.009  c3 +0.036  c4 +0.045
+  Hardw–Softw      c1 +0.048  c2 +0.018  c3 +0.030  c4 +0.052
+  Chems–Paper      c1 +0.022  c2 +0.032  c3 +0.029  c4 +0.013
+
+Tek bir korelasyonun standart hatası ≈ 0.012 (2 SH ≈ 0.024)

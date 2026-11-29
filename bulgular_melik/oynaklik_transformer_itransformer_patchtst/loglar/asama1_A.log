@@ -1,0 +1,40 @@
+  [49sektor h=1] iT|tek L=52 d=32 katman=2 (2.4 dk)
+  [49sektor h=1] iT|M2 L=52 d=32 katman=2 (4.8 dk)
+  [49sektor h=1] iT-oz|tek L=52 d=64 katman=2 (6.8 dk)
+  [49sektor h=1] iT-oz|M2 L=52 d=32 katman=2 (8.8 dk)
+  [49sektor h=1] PatchTST|tek L=52 d=32 katman=1 (15.8 dk)
+  [49sektor h=1] PatchTST|M2 L=52 d=64 katman=2 (24.1 dk)
+
+[49sektor · h=1]
+             oran_M1         oran_M2         p_vs_M2         p_vs_oz        
+bolum            val    test     val    test     val    test     val    test
+model                                                                       
+M1            1.0000  1.0000  1.0186  1.0496  0.9809  0.8411     NaN     NaN
+M2            0.9817  0.9528  1.0000  1.0000     NaN     NaN     NaN     NaN
+iT|tek        0.9277  0.9045  0.9450  0.9493  0.0000  0.0000  0.0002  0.0893
+iT|M2         0.9329  0.9138  0.9503  0.9591  0.0000  0.0000  0.0005  0.0581
+iT-oz|tek     0.9578  0.9557  0.9756  1.0031  0.0128  0.5287     NaN     NaN
+iT-oz|M2      0.9531  0.9251  0.9708  0.9710  0.0000  0.0000     NaN     NaN
+PatchTST|tek  0.9589  0.9667  0.9768  1.0146  0.0153  0.6240     NaN     NaN
+PatchTST|M2   0.9509  0.9210  0.9686  0.9667  0.0000  0.0000     NaN     NaN
+Bitti: 24.1 dk
+  [12grup h=4] iT|tek L=52 d=32 katman=2 (1.6 dk)
+  [12grup h=4] iT|M2 L=52 d=32 katman=2 (2.9 dk)
+  [12grup h=4] iT-oz|tek L=52 d=64 katman=2 (5.2 dk)
+  [12grup h=4] iT-oz|M2 L=52 d=64 katman=2 (7.2 dk)
+  [12grup h=4] PatchTST|tek L=52 d=32 katman=1 (8.9 dk)
+  [12grup h=4] PatchTST|M2 L=52 d=64 katman=2 (11.0 dk)
+
+[12grup · h=4]
+             oran_M1         oran_M2         p_vs_M2         p_vs_oz        
+bolum            val    test     val    test     val    test     val    test
+model                                                                       
+M1            1.0000  1.0000  1.0090  1.1057  0.6663  0.8636     NaN     NaN
+M2            0.9911  0.9044  1.0000  1.0000     NaN     NaN     NaN     NaN
+iT|tek        0.8785  0.8806  0.8865  0.9737  0.0002  0.2171  0.2078  0.1514
+iT|M2         0.8713  0.8434  0.8792  0.9326  0.0000  0.0000  0.0381  0.4293
+iT-oz|tek     0.8939  0.9388  0.9020  1.0380  0.0043  0.6815     NaN     NaN
+iT-oz|M2      0.8941  0.8453  0.9021  0.9347  0.0000  0.0000     NaN     NaN
+PatchTST|tek  0.8990  0.9474  0.9072  1.0476  0.0061  0.6866     NaN     NaN
+PatchTST|M2   0.8876  0.8380  0.8956  0.9266  0.0000  0.0135     NaN     NaN
+Bitti: 11.0 dk

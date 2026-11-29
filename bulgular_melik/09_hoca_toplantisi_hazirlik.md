@@ -26,6 +26,7 @@
 | 7 | GHAR, GNNHAR, STG-Spillover | Ana hipotez reddedildi. Tek işe yarayan: ortak faktörün doğrusal olmayan modeli (49 sektörde −%3,4, p < 0,001) | `08` |
 | 8 | Aynı hafta içindeki yayılma: LiNGAM, Rigobon, GNN (önceden kayıtlı plan) | Ağ dönemden döneme tutmuyor, yön bulunamıyor (Rigobon 0/35 güvenli yön). 49 sektördeki küçük yapı, aynı alt sektör grubunun ortak oynaklığı. Pivot koşulu sağlanmadı | `10`, `11` |
 | 9 | Sektör kümeleri (blok) grafı ile tahmin: GHAR-blok, GNNHAR-blok | Grubun geçmişi gelecek haftayı ortak oynaklığın ötesinde tahmin etmiyor. GNN'deki küçük kazanç grupsuz tam graf ve rastgele gruplarla da çıkıyor | `12`, `13` |
+| 10 | Transformer: iTransformer, dikkati kapatılmış iTransformer, PatchTST (Colab GPU) | **M2'yi ilk kez anlamlı biçimde geçti: %3–8.** Kaynak sektörler arası dikkat değil, sektörün kendi 52 haftalık geçmişi. Dikkat ağırlıkları neredeyse eşit | `14`, `15` |
 
 ## Gösterilecek grafikler (4 tane yeter)
 

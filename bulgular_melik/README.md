@@ -12,7 +12,11 @@ Makalelerden alınan **GHAR, GNNHAR ve STG-Spillover** graf modelleri de HAR'ı 
 
 **Aynı hafta içindeki** etkilere (LiNGAM, Rigobon, GNN) bakıldığında da ortak faktörün ötesinde kararlı ve yönlü bir ağ bulunamadı. Aynı hafta yapısı, piyasa ve alt sektör grubunun ortak oynaklığıyla açıklanıyor (`11_ayni_hafta_sonuclari.md`). Grubun geçmiş haftaları ise gelecek haftayı ortak oynaklığın ötesinde tahmin etmiyor (`13_blok_graf_sonuclari.md`).
 
+**Transformer'lar** (iTransformer, PatchTST) M2 çıtasını ilk kez anlamlı biçimde geçti (%3–8). Ama kazanç sektörler arası dikkatten değil, sektörün kendi 52 haftalık geçmişinden geliyor. Dikkat ağırlıkları neredeyse eşit (`15_transformer_sonuclari.md`).
+
 **ADS** ile yapılan rejim analizinde, ekonomi kötüleştiğinde yayılmanın belirgin biçimde arttığı, ama bu artışın büyük ölçüde ortak şokun büyümesinden geldiği görüldü. Kriz dönemlerine özgü ikili ağ ise bu kadar az kriz haftasıyla güvenilir biçimde tahmin edilemiyor.
+
+**Hepsi tek dokümanda:** [`GRAF_CALISMALARI_RAPORU.md`](GRAF_CALISMALARI_RAPORU.md). Bütün graf yöntemleri, modeller, sonuçlar, 21 grafik, literatür karşılaştırması, zorluklar ve sonraki adımlar.
 
 ## Okuma sırası
 
@@ -31,6 +35,8 @@ Makalelerden alınan **GHAR, GNNHAR ve STG-Spillover** graf modelleri de HAR'ı 
 | [`11_ayni_hafta_sonuclari.md`](11_ayni_hafta_sonuclari.md) | **Basit anlatım:** aynı hafta içinde yayılma var mı? |
 | [`12_plan_blok_graf.md`](12_plan_blok_graf.md) | **Önceden kayıtlı plan:** sektör kümeleri (blok) grafı ile tahmin; 12 grubun tanımı |
 | [`13_blok_graf_sonuclari.md`](13_blok_graf_sonuclari.md) | **Basit anlatım:** sektör grupları gelecek haftayı tahmin ediyor mu? |
+| [`14_plan_transformer.md`](14_plan_transformer.md) | **Önceden kayıtlı plan:** iTransformer, dikkati kapatılmış iTransformer, PatchTST |
+| [`15_transformer_sonuclari.md`](15_transformer_sonuclari.md) | **Basit anlatım:** transformer'lar M2'yi geçti mi, kazanç nereden geliyor? |
 
 ## Kod ve sonuç klasörleri
 
@@ -39,10 +45,12 @@ Makalelerden alınan **GHAR, GNNHAR ve STG-Spillover** graf modelleri de HAR'ı 
 | [`oynaklik_yayilmasi_neural_granger_var_dy/`](oynaklik_yayilmasi_neural_granger_var_dy/RAPOR.md) | İlk oynaklık kontrolleri, 12 grup ve DY tabloları, Neural Granger eğitimi, kararlılık testleri. `RAPOR.md`, betikler, `out/` (tahminler, kenarlar, tablolar), `grafikler/` (6 PNG), `loglar/` |
 | [`oynaklik_ads_rejim_dy_neural_granger/`](oynaklik_ads_rejim_dy_neural_granger/RAPOR.md) | ADS rejim analizi. `RAPOR.md`, betikler, güç kontrolü (`b_guc.py`), `veri/` (o gün bilinen ADS özeti), `out/`, `grafikler/` (4 PNG), `loglar/` |
 | [`oynaklik_graf_har_ghar_gnnhar_qlike/`](oynaklik_graf_har_ghar_gnnhar_qlike/RAPOR.md) | Makalelerden alınan graf modelleri: graflar, GHAR, GNNHAR, STG-Spillover (DCRNN), QLIKE, plasebo graflar, sakin/çalkantılı dönem. `RAPOR.md`, `asama0–5` betikleri, `out/`, `grafikler/` (5 PNG), `loglar/` |
+| [`oynaklik_transformer_itransformer_patchtst/`](oynaklik_transformer_itransformer_patchtst/RAPOR.md) | Transformer'lar: iTransformer, iT-öz, PatchTST (Colab GPU), plasebo, dikkat grafı, getiri. `RAPOR.md`, `UYGULAMA_PLANI.md`, modeller + testler, `asama1–4`, `out/`, `grafikler/` (2 PNG), `loglar/` |
 | [`oynaklik_blok_graf_ghar_gnnhar/`](oynaklik_blok_graf_ghar_gnnhar/RAPOR.md) | Sektör kümeleri grafı: GHAR-blok ve GNNHAR-blok (49 sektör), elle kurulmuş ve veriden çıkan gruplar, rastgele grup plasebosu. `RAPOR.md`, 2 betik, `out/`, `grafikler/` (1 PNG), `loglar/` |
+| [`oynaklik_gunluk_on_kontrol/`](oynaklik_gunluk_on_kontrol/RAPOR.md) | Ön kontrol: aynı hafta birlikte hareketin ne kadarı aynı gün (günlük veriye geçmek yön verir mi?). `RAPOR.md`, 1 betik, log |
 | [`oynaklik_ayni_hafta_lingam_rigobon/`](oynaklik_ayni_hafta_lingam_rigobon/RAPOR.md) | Aynı hafta içindeki yayılma: kısmi korelasyon ağı, VAR-LiNGAM, Rigobon, doğrusal yapı testi, GNN, grup ortak faktörü. `RAPOR.md`, `asama0–5` betikleri, `out/`, `grafikler/` (3 PNG), `loglar/` |
 
-İlk iki klasörün betikleri repo kökünden, son üç klasörün betikleri kendi klasörlerinin içinden çalıştırılır. Komutlar her klasörün `RAPOR.md` dosyasında. Sıra önemli: sonraki klasörler önceki klasörlerin çıktılarını kullanıyor.
+İlk iki klasörün betikleri repo kökünden, son dört klasörün betikleri kendi klasörlerinin içinden çalıştırılır. Komutlar her klasörün `RAPOR.md` dosyasında. Sıra önemli: sonraki klasörler önceki klasörlerin çıktılarını kullanıyor.
 
 ## Kurallar (bütün analizlerde)
 

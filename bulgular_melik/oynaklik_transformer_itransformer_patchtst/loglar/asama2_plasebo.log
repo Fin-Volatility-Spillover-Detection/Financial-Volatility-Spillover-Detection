@@ -1,0 +1,25 @@
+  [12grup] plasebo 1/10
+  [12grup] plasebo 2/10
+  [12grup] plasebo 3/10
+  [12grup] plasebo 4/10
+  [12grup] plasebo 5/10
+  [12grup] plasebo 6/10
+  [12grup] plasebo 7/10
+  [12grup] plasebo 8/10
+  [12grup] plasebo 9/10
+  [12grup] plasebo 10/10
+  [49sektor] plasebo 1/10
+  [49sektor] plasebo 2/10
+  [49sektor] plasebo 3/10
+  [49sektor] plasebo 4/10
+  [49sektor] plasebo 5/10
+  [49sektor] plasebo 6/10
+  [49sektor] plasebo 7/10
+  [49sektor] plasebo 8/10
+  [49sektor] plasebo 9/10
+  [49sektor] plasebo 10/10
+   panel bolum  L  d  katman  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  12grup   val 52 32       1                0.0640       0.0453      0.0540     0.0909
+  12grup  test 52 32       1                0.0356       0.0313      0.0352     0.1818
+49sektor   val 52 32       2                0.0471       0.0291      0.0324     0.0909
+49sektor  test 52 32       2                0.0309       0.0295      0.0341     0.3636
