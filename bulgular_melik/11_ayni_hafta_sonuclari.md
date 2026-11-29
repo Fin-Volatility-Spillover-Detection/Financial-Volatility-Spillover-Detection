@@ -41,6 +41,45 @@ Ağı kullanan bütün modeller (doğrusal, GNN, sahte graf) testte çıtayla ay
 - Çıtaya yalnızca "aynı gruptaki diğer sektörlerin ortalamasını" ekledik. Bu tek başına %1,3 kazandırdı, yani grafın üç katı.
 - Grup ortalaması eklendikten sonra graf hiçbir şey katmadı.
 
+## Asıl soruya cevap: "Aynı hafta içinde şok hangi sektörden hangisine geçiyor?"
+
+Bu soruyu iki parçaya ayırdık: **kim kiminle** (yönsüz) ve **hangi yönde**.
+
+**Kim kiminle: cevabı var.** Piyasa ortak faktörü kontrol edildikten sonra aynı hafta birlikte şok alan en güçlü çiftler (49 sektör). Sayı, aynı haftadaki birlikte hareketin gücü (kısmi korelasyon):
+
+| Çift | 1985–2012 | 2013–2026 |
+|---|---|---|
+| Donanım (Hardw) – Çip (Chips) | 0,19 | 0,12 |
+| Çelik (Steel) – Madencilik (Mines) | 0,18 | 0,19 |
+| Tıbbi cihaz (MedEq) – İlaç (Drugs) | 0,15 | 0,13 |
+| Altın (Gold) – Madencilik (Mines) | 0,13 | 0,12 |
+| Havacılık (Aero) – Savunma (Guns) | 0,12 | 0,22 |
+| Banka (Banks) – Finans (Fin) | 0,12 | 0,25 |
+| Gıda (Food) – Bira (Beer) | 0,11 | 0,19 |
+
+- En güçlü çiftler iki dönemde de tutuyor ve hepsi aynı alt sektörden.
+- Ağın tamamı ise dönemden döneme tutmuyor. Uyum 0,18–0,44, eşik 0,5. Zayıf bağlantılar dönemden döneme değişiyor.
+- Tam liste: `oynaklik_ayni_hafta_lingam_rigobon/out/kismi_kor_egitim_*.csv` ve `kismi_kor_2013_2026_*.csv`.
+
+**Hangi yönde: bu veriyle cevabı yok.**
+- **Rigobon:** 12 gruptaki 35 bağlantının hiçbirinde güvenilir yön vermedi.
+- **LiNGAM:** Eğitim döneminde 12 grupta 8 bağlantıda yön verdi:
+  - Sanayi → Temel tüketim
+  - Sanayi → Tüketim (döngüsel)
+  - Sanayi → Malzeme
+  - Sanayi → İnşaat
+  - Sanayi → Finans
+  - Finans → Tüketim (döngüsel)
+  - Teknoloji → Sağlık
+  - Temel tüketim → Sağlık
+- **Bu yönler bulgu sayılmaz.** Verinin iki yarısında da güvenilir çıkan yalnızca 2 bağlantı var, ikisinden yalnızca 1'inde yön uyuşuyor. 49 sektörde iki yarıda da güvenilir çıkan bağlantı yok.
+
+**Neden yön yok?** Haftalık veride iki sektör aynı hafta birlikte hareket ettiğinde hangisinin önce davrandığı görünmüyor. Bu durumda yön ancak varsayımla çıkarılabilir:
+- LiNGAM, şokların dağılım şekline dayanır.
+- Rigobon, kötü dönemlerde şok büyüklüğünün değişmesine dayanır.
+
+Bu iki varsayım bizim veride yeterince güçlü değil. Yön için gerçekçi tek yol **günlük veri**: hafta içindeki bir etki günlük veride "dün Banka, bugün Finans" gibi sıraya dönüşür.
+
 ## Benzetme
 
 Sınıf örneğine dönersek: Bir öğrencinin bugünkü ruh hâlini sınıfın genel havası açıklıyor. Bunun üstüne, **aynı sıradaki arkadaşlarının** havası da biraz açıklıyor.

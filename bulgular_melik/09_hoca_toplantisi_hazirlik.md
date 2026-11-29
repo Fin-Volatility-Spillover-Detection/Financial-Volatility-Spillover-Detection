@@ -56,6 +56,7 @@
      - **LiNGAM:** şokların normal dağılmamasından yön çıkarılır.
      - **Günlük veri:** hafta içindeki etki günlük veride gecikmeye dönüşür.
    - Not: aynı haftanın değerlerini tahmin modeline girdi yapmak geleceğe bakmak olur. Bu yüzden ayrı bir **betimsel** analiz olarak düşünüyoruz, tahmin modeli olarak değil.
+   - **Cevap (`11`, "Asıl soruya cevap" bölümü):** **Kim kiminle** birlikte şok alıyor sorusunun cevabı var: aynı alt sektördekiler (Donanım–Çip, Çelik–Madencilik, Banka–Finans). Bu çiftler iki dönemde de tutuyor. **Hangi yönde** sorusunun haftalık veriyle cevabı yok.
    - **Denedik (`11`):** LiNGAM'ın normal dışılık varsayımı sınırda kaldı. Rigobon'da kötü dönemde bütün şoklar benzer oranda büyüdüğü için yön tanımlanamadı. Hiçbir yöntem kararlı bir yön vermedi.
    - **Soru:** Haftalık veride aynı hafta yönü için başka bir yöntem var mı (örneğin dışsal olay günleri)? Yoksa günlük veri şart mı?
 9. **Hiyerarşik ortak faktör / blok grafı:** Aynı hafta yapısında işe yarayan tek şey piyasa ve alt sektör grubunun ortak oynaklığı. Tezi "graf = sektör kümeleri" çizgisine çekmek savunulabilir mi?

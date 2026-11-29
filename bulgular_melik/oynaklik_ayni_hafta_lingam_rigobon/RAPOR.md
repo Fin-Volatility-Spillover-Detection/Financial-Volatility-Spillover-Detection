@@ -47,7 +47,22 @@ Burada tahmin yapılmıyor. Aşama 3 ve 4, "diğer sektörlerin bu haftaki şoku
 
 - **H1′ sağlanmadı.** Kenarlar var, ama sıralamaları dönemden döneme tutmuyor (eşik 0,5).
 - **Kenarların büyüklüğü:** 12 grupta anlamlı kenarlarda ortalama |kısmi korelasyon| 0,10. Neredeyse hepsi pozitif. Bu, MKT'nin yakalayamadığı ortak faktörle uyumlu.
-- **En güçlü kenarlar alt sektör çiftleri:** Hardw–Chips, Steel–Mines, MedEq–Drugs, Banks–Fin, Aero–Guns, Food–Beer.
+- **En güçlü kenarlar alt sektör çiftleri.** 49 sektör, kısmi korelasyon, eğitim → 2013–2026:
+
+| Çift | 1985–2012 | 2013–2026 |
+|---|---|---|
+| Hardw – Chips | +0,186 | +0,119 |
+| Steel – Mines | +0,176 | +0,192 |
+| MedEq – Drugs | +0,149 | +0,131 |
+| Chems – Paper | +0,149 | +0,041 |
+| Steel – Mach | +0,145 | +0,025 |
+| Gold – Mines | +0,131 | +0,117 |
+| Hardw – Softw | +0,123 | +0,039 |
+| Aero – Guns | +0,119 | +0,218 |
+| Banks – Fin | +0,117 | +0,247 |
+| Food – Beer | +0,113 | +0,194 |
+
+Aynı alt sektörden en güçlü çiftler tutuyor, diğerleri (Chems–Paper, Steel–Mach) zayıflıyor.
 
 ### Aşama 2: yön (`out/asama2_yon.csv`)
 
@@ -59,6 +74,13 @@ Burada tahmin yapılmıyor. Aşama 3 ve 4, "diğer sektörlerin bu haftaki şoku
 | LiNGAM vs Rigobon | Karşılaştırılacak kenar yok |
 | LiNGAM, 49 sektör (671 kenar) | Güvenli yön: eğitim 6, yarı1 1, yarı2 10. İki yarıda da güvenli kenar yok |
 
+- LiNGAM'ın eğitimde güvenli bulduğu yönler (12 grup, `out/lingam_guvenli_yonler_12grup.csv`):
+  - Sanayi → Temel tüketim, Tüketim (döngüsel), Malzeme, İnşaat, Finans
+  - Finans → Tüketim (döngüsel)
+  - Teknoloji → Sağlık
+  - Temel tüketim → Sağlık
+
+  İki yarıda tekrarlanmadıkları için bulgu sayılmaz.
 - LiNGAM nedensel sırasında MKT 12 grupta 6. sırada, 49 sektörde 35. sırada. Yani piyasa oynaklığı "kök" çıkmıyor.
 - **H2a sağlanmadı: aynı haftanın yönü bu veriyle tanımlanamıyor.**
 
