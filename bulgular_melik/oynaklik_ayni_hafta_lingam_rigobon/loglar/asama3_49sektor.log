@@ -1,0 +1,30 @@
+
+[49sektor] ebeveyn sayısı ort. 7.02, komşu ort. 27.39
+
+[12grup]
+                          R2_vs_sifir         oran_C1         p_vs_C1        
+bolum                             val    test     val    test     val    test
+model                                                                        
+C1 (çıta: MKT + ortalama)      0.1720  0.2407  1.0000  1.0000     NaN     NaN
+C2 (LiNGAM ebeveyn)            0.1750  0.2379  0.9965  1.0037  0.1815  0.8899
+C2r (LiNGAM çocuk)             0.1747  0.2370  0.9968  1.0048  0.1929  0.9494
+C4 (yönsüz komşu)              0.1811  0.2367  0.9890  1.0053  0.0546  0.8442
+C5 (bütün sektörler)           0.1795  0.2346  0.9910  1.0080  0.1127  0.9235
+C0 (sıfır)                     0.0000  0.0000  1.2078  1.3170  1.0000  1.0000
+bolum  gercek_kazanc  plasebo_ort  plasebo_95  plasebo_p
+  val         0.0035       0.0056      0.0137     0.6634
+ test        -0.0037      -0.0020      0.0023     0.7525
+
+[49sektor]
+                          R2_vs_sifir         oran_C1         p_vs_C1        
+bolum                             val    test     val    test     val    test
+model                                                                        
+C1 (çıta: MKT + ortalama)      0.1123  0.1349  1.0000  1.0000     NaN     NaN
+C2 (LiNGAM ebeveyn)            0.1160  0.1394  0.9958  0.9948  0.0525  0.0051
+C2r (LiNGAM çocuk)             0.1162  0.1402  0.9956  0.9939  0.0491  0.0016
+C4 (yönsüz komşu)              0.1052  0.1386  1.0080  0.9958  0.8893  0.2003
+C5 (bütün sektörler)           0.1013  0.1353  1.0123  0.9996  0.9609  0.4669
+C0 (sıfır)                     0.0000  0.0000  1.1265  1.1560  1.0000  1.0000
+bolum  gercek_kazanc  plasebo_ort  plasebo_95  plasebo_p
+  val         0.0042       0.0002      0.0041     0.0495
+ test         0.0052       0.0006      0.0048     0.0594

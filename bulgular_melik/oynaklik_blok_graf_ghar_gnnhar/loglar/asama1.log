@@ -1,0 +1,64 @@
+blok_veri kümeleri:
+   1: Agric
+   2: PerSv
+   3: Smoke
+   4: Toys
+   5: Other
+   6: Cnstr, FabPr
+   7: Steel, Gold, Mines
+   8: Fun, Books
+   9: Clths, Txtls, Rtail, Meals
+  10: Food, Soda, Beer, Hshld, Hlth, MedEq, Drugs, Chems, Rubbr, BldMt, Mach, ElcEq, Autos, Aero, Ships, Guns, Coal, Oil, Util, Telcm, BusSv, Hardw, Softw, Chips, LabEq, Paper, Trans, Whlsl, Banks, Insur, Fin
+  11: Boxes
+  12: RlEst
+[h=1 qlike] bitti (11 sn)
+[h=1 mse] bitti (12 sn)
+[h=4 qlike] bitti (22 sn)
+[h=4 mse] bitti (24 sn)
+
+[49 sektör · h=1 · qlike]
+               oran_M1         oran_M2         p_vs_M2        
+bolum              val    test     val    test     val    test
+model                                                         
+M1              1.0000  1.0000  1.0190  1.0417  0.9784  0.8073
+M2              0.9814  0.9599  1.0000  1.0000     NaN     NaN
+GHAR-blok_el    0.9890  0.9659  1.0077  1.0062  1.0000  0.9995
+GHAR-blok_veri  0.9862  0.9723  1.0049  1.0129  0.9968  1.0000
+
+[49 sektör · h=1 · mse]
+               oran_M1         oran_M2         p_vs_M2        
+bolum              val    test     val    test     val    test
+model                                                         
+M1              1.0000  1.0000  1.0186  1.0496  0.9809  0.8411
+M2              0.9817  0.9528  1.0000  1.0000     NaN     NaN
+GHAR-blok_el    0.9867  0.9562  1.0051  1.0036  0.9994  0.9746
+GHAR-blok_veri  0.9848  0.9632  1.0031  1.0110  0.9824  1.0000
+
+[49 sektör · h=4 · qlike]
+               oran_M1         oran_M2         p_vs_M2        
+bolum              val    test     val    test     val    test
+model                                                         
+M1              1.0000  1.0000  1.0162  1.0255  0.8337  0.6252
+M2              0.9841  0.9751  1.0000  1.0000     NaN     NaN
+GHAR-blok_el    1.0056  0.9874  1.0219  1.0126  1.0000  0.9995
+GHAR-blok_veri  1.0031  1.0057  1.0194  1.0313  0.9986  1.0000
+
+[49 sektör · h=4 · mse]
+               oran_M1         oran_M2         p_vs_M2        
+bolum              val    test     val    test     val    test
+model                                                         
+M1              1.0000  1.0000  1.0111  1.0429  0.7626  0.7020
+M2              0.9890  0.9588  1.0000  1.0000     NaN     NaN
+GHAR-blok_el    1.0053  0.9661  1.0165  1.0076  1.0000  0.9949
+GHAR-blok_veri  1.0039  0.9829  1.0151  1.0251  0.9948  1.0000
+
+Plasebo (GHAR-blok_el vs rastgele bloklar):
+ h kayip bolum  gercek_kazanc  plasebo_ort  plasebo_95  plasebo_p
+ 1 qlike   val        -0.0077      -0.0072     -0.0022     0.6238
+ 1 qlike  test        -0.0062      -0.0079     -0.0004     0.4554
+ 1   mse   val        -0.0051      -0.0044     -0.0004     0.6040
+ 1   mse  test        -0.0036      -0.0079     -0.0021     0.1782
+ 4 qlike   val        -0.0219      -0.0145     -0.0008     0.8218
+ 4 qlike  test        -0.0126      -0.0179      0.0008     0.3762
+ 4   mse   val        -0.0165      -0.0097      0.0002     0.8416
+ 4   mse  test        -0.0076      -0.0140      0.0016     0.2673

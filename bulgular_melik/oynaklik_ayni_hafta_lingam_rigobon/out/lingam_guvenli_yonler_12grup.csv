@@ -1,0 +1,9 @@
+etkileyen,etkilenen
+Temel tüketim,Sağlık
+Sanayi,Temel tüketim
+Sanayi,Tüketim (döngüsel)
+Finans,Tüketim (döngüsel)
+Teknoloji,Sağlık
+Sanayi,Malzeme
+Sanayi,İnşaat
+Sanayi,Finans

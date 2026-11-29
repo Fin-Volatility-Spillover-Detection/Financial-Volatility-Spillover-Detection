@@ -1,0 +1,48 @@
+
+[12grup · mse] QLIKE oranı M2'ye göre (<1 daha iyi)
+rejim                 bütün test  sakin (%90)  çalkantılı (%10)  ADS ≤ −1 (o gün bilinen)
+model                                                                                    
+M1                        1.0846       1.0065            1.3982                    1.1006
+M2                        1.0000       1.0000            1.0000                    1.0000
+GNNHAR-kor (seçilen)      0.9857       0.9988            0.9329                    1.0401
+GNNHAR-kor ortaksız       0.9938       1.0073            0.9399                    1.0859
+GHAR-kor                  0.9975       0.9989            0.9918                    1.0055
+GHAR-glasso               0.9954       0.9985            0.9826                    1.0197
+GHAR-dy_4                 1.0114       1.0068            1.0295                    1.0108
+GHAR-dy_ortak             0.9966       0.9977            0.9920                    1.0182
+
+[12grup · qlike] QLIKE oranı M2'ye göre (<1 daha iyi)
+rejim                  bütün test  sakin (%90)  çalkantılı (%10)  ADS ≤ −1 (o gün bilinen)
+model                                                                                     
+M1                         1.0711       1.0078            1.3235                    1.0769
+M2                         1.0000       1.0000            1.0000                    1.0000
+GNNHAR-dy_1 (seçilen)      0.9900       1.0070            0.9219                    1.0363
+GNNHAR-dy_1 ortaksız       1.0150       1.0217            0.9883                    1.0707
+GHAR-kor                   0.9956       1.0007            0.9754                    1.0102
+GHAR-glasso                0.9940       0.9999            0.9704                    1.0136
+GHAR-dy_4                  1.0151       1.0123            1.0266                    1.0124
+GHAR-dy_ortak              0.9947       0.9995            0.9756                    1.0224
+
+[49sektor · mse] QLIKE oranı M2'ye göre (<1 daha iyi)
+rejim                      bütün test  sakin (%90)  çalkantılı (%10)  ADS ≤ −1 (o gün bilinen)
+model                                                                                         
+M1                             1.0496       0.9865            1.4300                    1.0591
+M2                             1.0000       1.0000            1.0000                    1.0000
+GNNHAR-dy_ortak (seçilen)      0.9964       0.9996            0.9771                    1.0219
+GNNHAR-dy_ortak ortaksız       0.9827       0.9779            1.0114                    1.0186
+GHAR-kor                       1.0062       1.0015            1.0349                    1.0019
+GHAR-glasso                    1.0291       1.0264            1.0456                    1.0425
+GHAR-dy_4                      1.0322       1.0144            1.1391                    1.0264
+GHAR-dy_ortak                  1.0193       1.0176            1.0297                    1.0136
+
+[49sektor · qlike] QLIKE oranı M2'ye göre (<1 daha iyi)
+rejim                      bütün test  sakin (%90)  çalkantılı (%10)  ADS ≤ −1 (o gün bilinen)
+model                                                                                         
+M1                             1.0417       0.9816            1.4012                    1.0485
+M2                             1.0000       1.0000            1.0000                    1.0000
+GNNHAR-dy_ortak (seçilen)      0.9946       0.9983            0.9726                    1.0140
+GNNHAR-dy_ortak ortaksız       0.9735       0.9715            0.9856                    0.9919
+GHAR-kor                       1.0060       1.0005            1.0384                    1.0015
+GHAR-glasso                    1.0299       1.0283            1.0399                    1.0461
+GHAR-dy_4                      1.0329       1.0131            1.1515                    1.0307
+GHAR-dy_ortak                  1.0105       1.0076            1.0281                    1.0204

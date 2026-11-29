@@ -1,0 +1,6 @@
+panel,varyant,kenar_sayisi(sektor),olasi_kenar,MKT_kenari,spearman_yarilar,spearman_egitim_vs_sonra,isaret_uyumu_anlamli_kenar(egitim_vs_sonra),ort_|kismi_kor|_anlamli
+12grup,ana (VAR şokları + MKT),35,66,7.0000,0.2266,0.4366,0.9429,0.1007
+12grup,MKT yok,37,66,,0.2294,0.4254,0.9730,0.1011
+12grup,M2 artıkları + MKT,36,66,7.0000,0.1550,0.3824,0.9722,0.0891
+49sektor,"ana (VAR şokları + MKT, glasso)",671,1176,30.0000,0.1757,0.2429,0.4769,0.0291
+49sektor,"M2 artıkları + MKT, glasso",682,1176,31.0000,0.0618,0.1579,0.4824,0.0270

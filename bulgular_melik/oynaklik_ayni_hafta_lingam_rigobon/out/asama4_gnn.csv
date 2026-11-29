@@ -1,0 +1,21 @@
+panel,bolum,model,MSE,oran_C1,p_vs_C1,p_vs_tam,gercek_kazanc_tohum0,plasebo_ort,plasebo_95,plasebo_p
+12grup,val,C1 (çıta),1.10984,1.00000,,,,,,
+12grup,val,GNN LiNGAM ebeveyn,1.10649,0.99698,0.10213,0.59321,,,,
+12grup,val,GNN yönsüz komşu,1.08915,0.98136,0.00083,0.00305,,,,
+12grup,val,GNN tam graf,1.10594,0.99649,0.03284,,,,,
+12grup,test,C1 (çıta),0.97580,1.00000,,,,,,
+12grup,test,GNN LiNGAM ebeveyn,0.97872,1.00299,0.95202,0.89819,,,,
+12grup,test,GNN yönsüz komşu,0.97811,1.00236,0.68760,0.62674,,,,
+12grup,test,GNN tam graf,0.97659,1.00080,0.71402,,,,,
+12grup,val,"PLASEBO (GNN LiNGAM, karıştırılmış)",,,,,0.00071,0.00398,0.00944,0.95238
+12grup,test,"PLASEBO (GNN LiNGAM, karıştırılmış)",,,,,-0.00390,-0.00179,0.00394,0.76190
+49sektor,val,C1 (çıta),1.09693,1.00000,,,,,,
+49sektor,val,GNN LiNGAM ebeveyn,1.09116,0.99474,0.00450,0.11390,,,,
+49sektor,val,GNN yönsüz komşu,1.09373,0.99709,0.00666,0.51353,,,,
+49sektor,val,GNN tam graf,1.09369,0.99705,0.00000,,,,,
+49sektor,test,C1 (çıta),1.16499,1.00000,,,,,,
+49sektor,test,GNN LiNGAM ebeveyn,1.15996,0.99568,0.00157,0.00027,,,,
+49sektor,test,GNN yönsüz komşu,1.16240,0.99778,0.00258,0.00010,,,,
+49sektor,test,GNN tam graf,1.16598,1.00085,0.98547,,,,,
+49sektor,val,"PLASEBO (GNN LiNGAM, karıştırılmış)",,,,,0.00440,0.00259,0.00381,0.04762
+49sektor,test,"PLASEBO (GNN LiNGAM, karıştırılmış)",,,,,0.00220,-0.00116,0.00058,0.04762

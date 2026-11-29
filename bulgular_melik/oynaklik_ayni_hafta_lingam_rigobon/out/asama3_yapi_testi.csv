@@ -1,0 +1,29 @@
+panel,bolum,model,MSE,R2_vs_sifir,oran_C1,p_vs_C1,gercek_kazanc,plasebo_ort,plasebo_95,plasebo_p
+12grup,val,C1 (çıta: MKT + ortalama),1.10984,0.17204,1.00000,,,,,
+12grup,val,C2 (LiNGAM ebeveyn),1.10593,0.17496,0.99648,0.18147,,,,
+12grup,val,C2r (LiNGAM çocuk),1.10628,0.17470,0.99680,0.19290,,,,
+12grup,val,C4 (yönsüz komşu),1.09767,0.18112,0.98903,0.05458,,,,
+12grup,val,C5 (bütün sektörler),1.09983,0.17951,0.99098,0.11274,,,,
+12grup,val,C0 (sıfır),1.34045,0.00000,1.20779,1.00000,,,,
+12grup,test,C1 (çıta: MKT + ortalama),0.97580,0.24067,1.00000,,,,,
+12grup,test,C2 (LiNGAM ebeveyn),0.97938,0.23789,1.00366,0.88987,,,,
+12grup,test,C2r (LiNGAM çocuk),0.98047,0.23704,1.00478,0.94936,,,,
+12grup,test,C4 (yönsüz komşu),0.98094,0.23667,1.00527,0.84422,,,,
+12grup,test,C5 (bütün sektörler),0.98361,0.23459,1.00800,0.92353,,,,
+12grup,test,C0 (sıfır),1.28509,0.00000,1.31695,1.00000,,,,
+12grup,val,"PLASEBO (C2, karıştırılmış)",,,,,0.00352,0.00561,0.01366,0.66337
+12grup,test,"PLASEBO (C2, karıştırılmış)",,,,,-0.00366,-0.00203,0.00227,0.75248
+49sektor,val,C1 (çıta: MKT + ortalama),1.09693,0.11229,1.00000,,,,,
+49sektor,val,C2 (LiNGAM ebeveyn),1.09232,0.11602,0.99580,0.05249,,,,
+49sektor,val,C2r (LiNGAM çocuk),1.09206,0.11623,0.99556,0.04914,,,,
+49sektor,val,C4 (yönsüz komşu),1.10568,0.10521,1.00798,0.88931,,,,
+49sektor,val,C5 (bütün sektörler),1.11046,0.10134,1.01234,0.96094,,,,
+49sektor,val,C0 (sıfır),1.23568,0.00000,1.12649,1.00000,,,,
+49sektor,test,C1 (çıta: MKT + ortalama),1.16499,0.13493,1.00000,,,,,
+49sektor,test,C2 (LiNGAM ebeveyn),1.15895,0.13942,0.99482,0.00506,,,,
+49sektor,test,C2r (LiNGAM çocuk),1.15791,0.14019,0.99393,0.00164,,,,
+49sektor,test,C4 (yönsüz komşu),1.16009,0.13857,0.99580,0.20031,,,,
+49sektor,test,C5 (bütün sektörler),1.16447,0.13532,0.99956,0.46693,,,,
+49sektor,test,C0 (sıfır),1.34670,0.00000,1.15598,1.00000,,,,
+49sektor,val,"PLASEBO (C2, karıştırılmış)",,,,,0.00420,0.00019,0.00407,0.04950
+49sektor,test,"PLASEBO (C2, karıştırılmış)",,,,,0.00518,0.00062,0.00479,0.05941

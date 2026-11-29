@@ -1,0 +1,74 @@
+{
+  "12grup": {
+    "VAR_p": 1,
+    "N": 13,
+    "T_egitim": 1460,
+    "JB_p<0.01_sayisi": 10,
+    "kosul_N-1": false,
+    "carpiklik_medyan": 0.17907123440444758,
+    "basiklik_fazlasi_medyan": 0.5488387103618213,
+    "en_normal_sok": {
+      "Altyapı (Util/Telcm)": 0.27649769935539825,
+      "İnşaat": 0.18301642840650179,
+      "Enerji": 0.024999372737176607
+    },
+    "ortalama_sok_vs_MKT_R2": 0.11761925185141173,
+    "ortak_ortalamanin_sektor_sok_payi": 0.2891773973169639,
+    "rigobon[ADS ≤ −1]": {
+      "kotu_hafta": 109,
+      "BoxM_p": 0.007670905407029083,
+      "ozdegerler": [
+        0.36,
+        0.52,
+        0.559,
+        0.632,
+        0.682,
+        0.784,
+        0.98,
+        1.102,
+        1.173,
+        1.233,
+        1.283,
+        1.431,
+        1.961
+      ],
+      "esleme_kararliligi_ort": 0.24846153846153846
+    },
+    "rigobon[oynaklık (MKT_{t−1} > %75)]": {
+      "kotu_hafta": 365,
+      "BoxM_p": 0.004682096929827573,
+      "ozdegerler": [
+        0.646,
+        0.709,
+        0.727,
+        0.772,
+        0.813,
+        0.858,
+        0.96,
+        1.058,
+        1.151,
+        1.186,
+        1.211,
+        1.366,
+        1.63
+      ],
+      "esleme_kararliligi_ort": 0.3061538461538461
+    }
+  },
+  "49sektor": {
+    "VAR_p": 1,
+    "N": 50,
+    "T_egitim": 1460,
+    "JB_p<0.01_sayisi": 48,
+    "kosul_N-1": false,
+    "carpiklik_medyan": -0.2016845645948689,
+    "basiklik_fazlasi_medyan": 0.6552960161067802,
+    "en_normal_sok": {
+      "Mach": 0.09081700885947344,
+      "Rtail": 0.05812945673440683,
+      "Chems": 0.008024076304795387
+    },
+    "ortalama_sok_vs_MKT_R2": 0.14020789109727427,
+    "ortak_ortalamanin_sektor_sok_payi": 0.1267566947550749
+  }
+}

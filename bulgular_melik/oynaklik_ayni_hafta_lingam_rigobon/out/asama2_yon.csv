@@ -1,0 +1,5 @@
+panel,test,kenar,ikisi_de_guvenli,uyusan,oran,binom_p,rigobon_guvenli
+12grup,LiNGAM yarı1 vs yarı2,35,2,1,0.5000,0.7500,
+12grup,LiNGAM vs Rigobon [ADS ≤ −1],35,0,0,,,0.0000
+12grup,LiNGAM vs Rigobon [oynaklık (MKT_{t−1} > %75)],35,0,0,,,0.0000
+49sektor,LiNGAM yarı1 vs yarı2,671,0,0,,,

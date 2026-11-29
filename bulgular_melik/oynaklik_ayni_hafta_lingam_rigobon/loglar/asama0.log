@@ -1,0 +1,24 @@
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_ayni_hafta_lingam_rigobon/asama0_on_kosullar.py:52: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r2 = np.corrcoef(sec.mean(1), Ut[PIYASA])[0, 1] ** 2
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_ayni_hafta_lingam_rigobon/asama0_on_kosullar.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r2_ort = 1 - ((sec.sub(sec.mean(1), axis=0)) ** 2).to_numpy().sum() / (sec ** 2).to_numpy().sum()
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_ayni_hafta_lingam_rigobon/asama0_on_kosullar.py:52: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r2 = np.corrcoef(sec.mean(1), Ut[PIYASA])[0, 1] ** 2
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_ayni_hafta_lingam_rigobon/asama0_on_kosullar.py:53: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  r2_ort = 1 - ((sec.sub(sec.mean(1), axis=0)) ** 2).to_numpy().sum() / (sec ** 2).to_numpy().sum()
+
+[12grup] VAR p=1, N=13, T=1460
+  JB p<0,01: 10/13 (koşul ≥ N−1: False) · medyan çarpıklık 0.18, medyan fazla basıklık 0.55
+  en normal 3 şok (JB p): {'Altyapı (Util/Telcm)': 0.27649769935539825, 'İnşaat': 0.18301642840650179, 'Enerji': 0.024999372737176607}
+  sektör şoklarının kesitsel ortalaması ~ MKT şoku R² = 0.118; kesitsel ortalamanın sektör şoku varyansındaki payı = 0.289
+  Rigobon [ADS ≤ −1]: kötü hafta 109, Box M p = 7.67e-03
+    özdeğerler (σ²_kötü/σ²_sakin): [0.36, 0.52, 0.56, 0.63, 0.68, 0.78, 0.98, 1.1, 1.17, 1.23, 1.28, 1.43, 1.96]
+    önyüklemede şok–değişken eşleşmesinin aynı kalma oranı: 0.25
+  Rigobon [oynaklık (MKT_{t−1} > %75)]: kötü hafta 365, Box M p = 4.68e-03
+    özdeğerler (σ²_kötü/σ²_sakin): [0.65, 0.71, 0.73, 0.77, 0.81, 0.86, 0.96, 1.06, 1.15, 1.19, 1.21, 1.37, 1.63]
+    önyüklemede şok–değişken eşleşmesinin aynı kalma oranı: 0.31
+
+[49sektor] VAR p=1, N=50, T=1460
+  JB p<0,01: 48/50 (koşul ≥ N−1: False) · medyan çarpıklık -0.20, medyan fazla basıklık 0.66
+  en normal 3 şok (JB p): {'Mach': 0.09081700885947344, 'Rtail': 0.05812945673440683, 'Chems': 0.008024076304795387}
+  sektör şoklarının kesitsel ortalaması ~ MKT şoku R² = 0.140; kesitsel ortalamanın sektör şoku varyansındaki payı = 0.127

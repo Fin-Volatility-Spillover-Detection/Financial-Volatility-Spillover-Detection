@@ -1,0 +1,129 @@
+panel,kayip,rejim,hafta,model,oran_M2,oran_M1,p_vs_M2
+12grup,mse,bütün test,404,M1,1.08459,1.00000,0.91592
+12grup,mse,bütün test,404,M2,1.00000,0.92201,
+12grup,mse,bütün test,404,GNNHAR-kor (seçilen),0.98567,0.90879,0.12610
+12grup,mse,bütün test,404,GNNHAR-kor ortaksız,0.99383,0.91631,0.29088
+12grup,mse,bütün test,404,GHAR-kor,0.99753,0.91973,0.22102
+12grup,mse,bütün test,404,GHAR-glasso,0.99535,0.91772,0.11494
+12grup,mse,bütün test,404,GHAR-dy_4,1.01136,0.93249,0.98035
+12grup,mse,bütün test,404,GHAR-dy_ortak,0.99659,0.91886,0.11965
+12grup,mse,sakin (%90),363,M1,1.00646,1.00000,0.70011
+12grup,mse,sakin (%90),363,M2,1.00000,0.99358,
+12grup,mse,sakin (%90),363,GNNHAR-kor (seçilen),0.99881,0.99240,0.41730
+12grup,mse,sakin (%90),363,GNNHAR-kor ortaksız,1.00726,1.00079,0.78551
+12grup,mse,sakin (%90),363,GHAR-kor,0.99894,0.99253,0.35822
+12grup,mse,sakin (%90),363,GHAR-glasso,0.99854,0.99213,0.32416
+12grup,mse,sakin (%90),363,GHAR-dy_4,1.00684,1.00037,0.92044
+12grup,mse,sakin (%90),363,GHAR-dy_ortak,0.99774,0.99134,0.16348
+12grup,mse,çalkantılı (%10),41,M1,1.39821,1.00000,0.92082
+12grup,mse,çalkantılı (%10),41,M2,1.00000,0.71520,
+12grup,mse,çalkantılı (%10),41,GNNHAR-kor (seçilen),0.93289,0.66720,0.11448
+12grup,mse,çalkantılı (%10),41,GNNHAR-kor ortaksız,0.93991,0.67222,0.06965
+12grup,mse,çalkantılı (%10),41,GHAR-kor,0.99184,0.70936,0.23387
+12grup,mse,çalkantılı (%10),41,GHAR-glasso,0.98257,0.70273,0.09282
+12grup,mse,çalkantılı (%10),41,GHAR-dy_4,1.02954,0.73632,0.95490
+12grup,mse,çalkantılı (%10),41,GHAR-dy_ortak,0.99196,0.70945,0.19477
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,M1,1.10057,1.00000,0.90020
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,M2,1.00000,0.90862,
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,GNNHAR-kor (seçilen),1.04013,0.94508,0.84291
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,GNNHAR-kor ortaksız,1.08588,0.98665,0.98766
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-kor,1.00547,0.91359,0.72738
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-glasso,1.01966,0.92648,0.95704
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_4,1.01080,0.91843,0.76254
+12grup,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_ortak,1.01818,0.92514,0.96456
+12grup,qlike,bütün test,404,M1,1.07106,1.00000,0.90475
+12grup,qlike,bütün test,404,M2,1.00000,0.93366,
+12grup,qlike,bütün test,404,GNNHAR-dy_1 (seçilen),0.98996,0.92428,0.24012
+12grup,qlike,bütün test,404,GNNHAR-dy_1 ortaksız,1.01498,0.94764,0.96967
+12grup,qlike,bütün test,404,GHAR-kor,0.99564,0.92958,0.24066
+12grup,qlike,bütün test,404,GHAR-glasso,0.99398,0.92804,0.17767
+12grup,qlike,bütün test,404,GHAR-dy_4,1.01514,0.94779,0.99351
+12grup,qlike,bütün test,404,GHAR-dy_ortak,0.99469,0.92869,0.13116
+12grup,qlike,sakin (%90),363,M1,1.00784,1.00000,0.74474
+12grup,qlike,sakin (%90),363,M2,1.00000,0.99222,
+12grup,qlike,sakin (%90),363,GNNHAR-dy_1 (seçilen),1.00700,0.99917,0.89031
+12grup,qlike,sakin (%90),363,GNNHAR-dy_1 ortaksız,1.02166,1.01371,0.99258
+12grup,qlike,sakin (%90),363,GHAR-kor,1.00070,0.99291,0.56834
+12grup,qlike,sakin (%90),363,GHAR-glasso,0.99988,0.99210,0.48863
+12grup,qlike,sakin (%90),363,GHAR-dy_4,1.01226,1.00439,0.98775
+12grup,qlike,sakin (%90),363,GHAR-dy_ortak,0.99946,0.99169,0.44313
+12grup,qlike,çalkantılı (%10),41,M1,1.32348,1.00000,0.90139
+12grup,qlike,çalkantılı (%10),41,M2,1.00000,0.75559,
+12grup,qlike,çalkantılı (%10),41,GNNHAR-dy_1 (seçilen),0.92191,0.69658,0.10971
+12grup,qlike,çalkantılı (%10),41,GNNHAR-dy_1 ortaksız,0.98831,0.74675,0.32066
+12grup,qlike,çalkantılı (%10),41,GHAR-kor,0.97543,0.73702,0.17755
+12grup,qlike,çalkantılı (%10),41,GHAR-glasso,0.97045,0.73326,0.13181
+12grup,qlike,çalkantılı (%10),41,GHAR-dy_4,1.02662,0.77570,0.91800
+12grup,qlike,çalkantılı (%10),41,GHAR-dy_ortak,0.97562,0.73716,0.06160
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,M1,1.07686,1.00000,0.82115
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,M2,1.00000,0.92862,
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,GNNHAR-dy_1 (seçilen),1.03625,0.96229,0.65728
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,GNNHAR-dy_1 ortaksız,1.07075,0.99432,0.95206
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-kor,1.01021,0.93811,0.78821
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-glasso,1.01362,0.94127,0.80037
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_4,1.01241,0.94015,0.68960
+12grup,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_ortak,1.02244,0.94947,0.91767
+49sektor,mse,bütün test,404,M1,1.04958,1.00000,0.84105
+49sektor,mse,bütün test,404,M2,1.00000,0.95276,
+49sektor,mse,bütün test,404,GNNHAR-dy_ortak (seçilen),0.99639,0.94932,0.18164
+49sektor,mse,bütün test,404,GNNHAR-dy_ortak ortaksız,0.98266,0.93625,0.01050
+49sektor,mse,bütün test,404,GHAR-kor,1.00624,0.95871,0.96532
+49sektor,mse,bütün test,404,GHAR-glasso,1.02913,0.98052,1.00000
+49sektor,mse,bütün test,404,GHAR-dy_4,1.03216,0.98341,0.99983
+49sektor,mse,bütün test,404,GHAR-dy_ortak,1.01931,0.97116,1.00000
+49sektor,mse,sakin (%90),363,M1,0.98654,1.00000,0.05855
+49sektor,mse,sakin (%90),363,M2,1.00000,1.01364,
+49sektor,mse,sakin (%90),363,GNNHAR-dy_ortak (seçilen),0.99958,1.01321,0.42926
+49sektor,mse,sakin (%90),363,GNNHAR-dy_ortak ortaksız,0.97790,0.99124,0.00003
+49sektor,mse,sakin (%90),363,GHAR-kor,1.00149,1.01515,0.71835
+49sektor,mse,sakin (%90),363,GHAR-glasso,1.02639,1.04039,1.00000
+49sektor,mse,sakin (%90),363,GHAR-dy_4,1.01444,1.02828,0.99676
+49sektor,mse,sakin (%90),363,GHAR-dy_ortak,1.01759,1.03147,1.00000
+49sektor,mse,çalkantılı (%10),41,M1,1.42999,1.00000,0.90845
+49sektor,mse,çalkantılı (%10),41,M2,1.00000,0.69931,
+49sektor,mse,çalkantılı (%10),41,GNNHAR-dy_ortak (seçilen),0.97714,0.68332,0.16267
+49sektor,mse,çalkantılı (%10),41,GNNHAR-dy_ortak ortaksız,1.01139,0.70727,0.60868
+49sektor,mse,çalkantılı (%10),41,GHAR-kor,1.03491,0.72372,0.98720
+49sektor,mse,çalkantılı (%10),41,GHAR-glasso,1.04564,0.73123,0.99999
+49sektor,mse,çalkantılı (%10),41,GHAR-dy_4,1.13911,0.79659,0.99922
+49sektor,mse,çalkantılı (%10),41,GHAR-dy_ortak,1.02972,0.72009,0.99991
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,M1,1.05914,1.00000,0.90416
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,M2,1.00000,0.94417,
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,GNNHAR-dy_ortak (seçilen),1.02194,0.96488,0.78224
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,GNNHAR-dy_ortak ortaksız,1.01859,0.96172,0.80251
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-kor,1.00191,0.94597,0.52943
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-glasso,1.04249,0.98429,0.99730
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_4,1.02636,0.96906,0.76921
+49sektor,mse,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_ortak,1.01364,0.95704,0.99157
+49sektor,qlike,bütün test,404,M1,1.04174,1.00000,0.80726
+49sektor,qlike,bütün test,404,M2,1.00000,0.95994,
+49sektor,qlike,bütün test,404,GNNHAR-dy_ortak (seçilen),0.99464,0.95479,0.05499
+49sektor,qlike,bütün test,404,GNNHAR-dy_ortak ortaksız,0.97352,0.93452,0.00001
+49sektor,qlike,bütün test,404,GHAR-kor,1.00597,0.96567,0.94422
+49sektor,qlike,bütün test,404,GHAR-glasso,1.02994,0.98868,1.00000
+49sektor,qlike,bütün test,404,GHAR-dy_4,1.03294,0.99155,0.99955
+49sektor,qlike,bütün test,404,GHAR-dy_ortak,1.01050,0.97002,0.99977
+49sektor,qlike,sakin (%90),363,M1,0.98165,1.00000,0.02101
+49sektor,qlike,sakin (%90),363,M2,1.00000,1.01870,
+49sektor,qlike,sakin (%90),363,GNNHAR-dy_ortak (seçilen),0.99831,1.01698,0.15889
+49sektor,qlike,sakin (%90),363,GNNHAR-dy_ortak ortaksız,0.97151,0.98968,0.00001
+49sektor,qlike,sakin (%90),363,GHAR-kor,1.00055,1.01925,0.57949
+49sektor,qlike,sakin (%90),363,GHAR-glasso,1.02827,1.04749,1.00000
+49sektor,qlike,sakin (%90),363,GHAR-dy_4,1.01311,1.03205,0.98553
+49sektor,qlike,sakin (%90),363,GHAR-dy_ortak,1.00756,1.02640,0.99518
+49sektor,qlike,çalkantılı (%10),41,M1,1.40120,1.00000,0.90183
+49sektor,qlike,çalkantılı (%10),41,M2,1.00000,0.71367,
+49sektor,qlike,çalkantılı (%10),41,GNNHAR-dy_ortak (seçilen),0.97263,0.69414,0.08430
+49sektor,qlike,çalkantılı (%10),41,GNNHAR-dy_ortak ortaksız,0.98555,0.70337,0.25129
+49sektor,qlike,çalkantılı (%10),41,GHAR-kor,1.03844,0.74111,0.98824
+49sektor,qlike,çalkantılı (%10),41,GHAR-glasso,1.03993,0.74217,0.99976
+49sektor,qlike,çalkantılı (%10),41,GHAR-dy_4,1.15155,0.82183,0.99922
+49sektor,qlike,çalkantılı (%10),41,GHAR-dy_ortak,1.02811,0.73374,0.99998
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,M1,1.04853,1.00000,0.85698
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,M2,1.00000,0.95371,
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,GNNHAR-dy_ortak (seçilen),1.01400,0.96706,0.85109
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,GNNHAR-dy_ortak ortaksız,0.99192,0.94601,0.38824
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-kor,1.00146,0.95510,0.51938
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-glasso,1.04612,0.99770,0.99634
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_4,1.03068,0.98298,0.80406
+49sektor,qlike,ADS ≤ −1 (o gün bilinen),11,GHAR-dy_ortak,1.02044,0.97321,0.96365

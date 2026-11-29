@@ -1,0 +1,11 @@
+
+[49sektor] LiNGAM nedensel sıra (ilk 6): ['Fun', 'Soda', 'ElcEq', 'FabPr', 'Hardw', 'Chips'] · MKT sırası: 35/50 · kenar: 671
+  LiNGAM [train] güvenli yön: 6/671
+  LiNGAM [yari1] güvenli yön: 1/671
+  LiNGAM [yari2] güvenli yön: 10/671
+
+   panel                                           test  kenar  ikisi_de_guvenli  uyusan  oran  binom_p  rigobon_guvenli
+  12grup                          LiNGAM yarı1 vs yarı2     35                 2       1   0.5     0.75              NaN
+  12grup                   LiNGAM vs Rigobon [ADS ≤ −1]     35                 0       0   NaN      NaN              0.0
+  12grup LiNGAM vs Rigobon [oynaklık (MKT_{t−1} > %75)]     35                 0       0   NaN      NaN              0.0
+49sektor                          LiNGAM yarı1 vs yarı2    671                 0       0   NaN      NaN              NaN

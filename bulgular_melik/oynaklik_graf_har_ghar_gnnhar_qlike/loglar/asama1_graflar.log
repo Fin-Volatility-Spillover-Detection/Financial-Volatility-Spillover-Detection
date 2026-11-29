@@ -1,0 +1,18 @@
+
+[12grup] VAR derecesi 1, glasso ceza 0.1508
+  kor       kenar yoğunluğu 100.0% · iki yarı arası Spearman +0.117
+  glasso    kenar yoğunluğu 89.4% · iki yarı arası Spearman -0.073
+  dy_1      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.480
+  dy_4      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.250
+  dy_10     kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.261
+  dy_ortak  kenar yoğunluğu 50.0% · iki yarı arası Spearman -0.011
+  dy_4 net yayıcılar: {'Tüketim (döngüsel)': 0.23, 'Malzeme': 0.17, 'Teknoloji': 0.13} · net alıcılar: {'Temel tüketim': -0.1, 'İnşaat': -0.15, 'Metal/madencilik': -0.19}
+
+[49sektor] VAR derecesi 1, glasso ceza 0.1328
+  kor       kenar yoğunluğu 100.0% · iki yarı arası Spearman +0.274
+  glasso    kenar yoğunluğu 51.8% · iki yarı arası Spearman +0.090
+  dy_1      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.385
+  dy_4      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.251
+  dy_10     kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.270
+  dy_ortak  kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.015
+  dy_4 net yayıcılar: {'Banks': 0.41, 'Fin': 0.4, 'Chips': 0.32} · net alıcılar: {'Mines': -0.22, 'Toys': -0.22, 'RlEst': -0.23}

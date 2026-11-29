@@ -1,0 +1,37 @@
+
+  [12grup] en güçlü anlamlı kenarlar (eğitim kısmi kor. → 2013–2026):
+    Sağlık                 – Teknoloji              +0.225 → +0.234
+    Altyapı (Util/Telcm)   – Teknoloji              +0.161 → +0.077
+    Enerji                 – Altyapı (Util/Telcm)   +0.138 → +0.034
+    Tüketim (döngüsel)     – Taşıma/toptan          +0.125 → +0.078
+    Metal/madencilik       – Enerji                 +0.124 → +0.234
+    Sağlık                 – Taşıma/toptan          +0.123 → +0.120
+    Tüketim (döngüsel)     – Sanayi                 +0.121 → +0.104
+    Tüketim (döngüsel)     – Malzeme                +0.114 → +0.268
+    Malzeme                – Teknoloji              +0.109 → +0.063
+    Sanayi                 – Finans                 +0.109 → +0.080
+    Tüketim (döngüsel)     – Finans                 +0.108 → +0.112
+    Altyapı (Util/Telcm)   – İnşaat                 +0.108 → +0.079
+
+  [49sektor] en güçlü anlamlı kenarlar (eğitim kısmi kor. → 2013–2026):
+    Hardw                  – Chips                  +0.186 → +0.119
+    Steel                  – Mines                  +0.176 → +0.192
+    MedEq                  – Drugs                  +0.149 → +0.131
+    Chems                  – Paper                  +0.149 → +0.041
+    Steel                  – Mach                   +0.145 → +0.025
+    Gold                   – Mines                  +0.131 → +0.117
+    Hardw                  – Softw                  +0.123 → +0.039
+    Drugs                  – Chips                  +0.121 → +0.024
+    Aero                   – Guns                   +0.119 → +0.218
+    Banks                  – Fin                    +0.117 → +0.247
+    Food                   – Beer                   +0.113 → +0.194
+    Clths                  – Txtls                  +0.113 → +0.000
+
+   panel                         varyant  kenar_sayisi(sektor)  olasi_kenar  MKT_kenari  spearman_yarilar  spearman_egitim_vs_sonra  isaret_uyumu_anlamli_kenar(egitim_vs_sonra)  ort_|kismi_kor|_anlamli
+  12grup         ana (VAR şokları + MKT)                    35           66         7.0             0.227                     0.437                                        0.943                    0.101
+  12grup                         MKT yok                    37           66         NaN             0.229                     0.425                                        0.973                    0.101
+  12grup              M2 artıkları + MKT                    36           66         7.0             0.155                     0.382                                        0.972                    0.089
+49sektor ana (VAR şokları + MKT, glasso)                   671         1176        30.0             0.176                     0.243                                        0.477                    0.029
+49sektor      M2 artıkları + MKT, glasso                   682         1176        31.0             0.062                     0.158                                        0.482                    0.027
+
+H1′ (12 grup, ana): SAĞLANMADI

@@ -1,0 +1,257 @@
+[12grup h=1] bitti (21 sn)
+[12grup h=4] bitti (42 sn)
+[49sektor h=1] bitti (96 sn)
+[49sektor h=4] bitti (146 sn)
+
+[12grup · h=1 · val] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.0050  1.0140  0.6348  0.8273
+M2                        0.9950  0.9862  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       0.9903  0.9918  0.9952  1.0057  0.2666  0.7308
+GHAR-kor                  0.9957  0.9868  1.0007  1.0006  0.5485  0.5355
+GHAR-glasso (ortaksız)    0.9925  0.9937  0.9975  1.0077  0.3607  0.8114
+GHAR-glasso               0.9977  0.9892  1.0026  1.0031  0.6941  0.6644
+GHAR-dy_1 (ortaksız)      0.9922  0.9914  0.9971  1.0053  0.3825  0.6815
+GHAR-dy_1                 0.9929  0.9847  0.9979  0.9986  0.2471  0.4046
+GHAR-dy_4 (ortaksız)      0.9964  0.9973  1.0014  1.0113  0.5664  0.8892
+GHAR-dy_4                 0.9915  0.9868  0.9964  1.0007  0.2280  0.5383
+GHAR-dy_10 (ortaksız)     0.9940  0.9953  0.9989  1.0093  0.4478  0.8354
+GHAR-dy_10                0.9904  0.9866  0.9953  1.0004  0.1797  0.5240
+GHAR-dy_ortak (ortaksız)  1.0058  1.0105  1.0108  1.0247  0.8668  0.9910
+GHAR-dy_ortak             1.0054  0.9986  1.0104  1.0126  0.9871  0.9914
+
+[12grup · h=1 · test] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.0846  1.0711  0.9159  0.9047
+M2                        0.9220  0.9337  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       0.9200  0.9278  0.9979  0.9938  0.3835  0.1976
+GHAR-kor                  0.9197  0.9296  0.9975  0.9956  0.2210  0.2407
+GHAR-glasso (ortaksız)    0.9203  0.9281  0.9981  0.9940  0.4030  0.2072
+GHAR-glasso               0.9177  0.9280  0.9954  0.9940  0.1149  0.1777
+GHAR-dy_1 (ortaksız)      0.9406  0.9492  1.0202  1.0167  0.8767  0.8945
+GHAR-dy_1                 0.9311  0.9497  1.0099  1.0172  0.9947  0.9998
+GHAR-dy_4 (ortaksız)      0.9382  0.9458  1.0176  1.0130  0.8287  0.8053
+GHAR-dy_4                 0.9325  0.9478  1.0114  1.0151  0.9804  0.9935
+GHAR-dy_10 (ortaksız)     0.9358  0.9435  1.0149  1.0106  0.8029  0.7740
+GHAR-dy_10                0.9337  0.9485  1.0127  1.0159  0.9880  0.9951
+GHAR-dy_ortak (ortaksız)  0.9447  0.9494  1.0247  1.0168  0.8309  0.7832
+GHAR-dy_ortak             0.9189  0.9287  0.9966  0.9947  0.1197  0.1312
+
+[12grup · h=4 · val] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.0090  1.0099  0.6663  0.6599
+M2                        0.9911  0.9902  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       1.0134  1.0174  1.0226  1.0275  0.9722  0.9719
+GHAR-kor                  0.9931  0.9874  1.0021  0.9972  0.5992  0.3680
+GHAR-glasso (ortaksız)    1.0185  1.0223  1.0277  1.0325  0.9940  0.9902
+GHAR-glasso               0.9976  0.9908  1.0066  1.0006  0.7349  0.5234
+GHAR-dy_1 (ortaksız)      1.0070  1.0093  1.0160  1.0193  0.9131  0.9005
+GHAR-dy_1                 0.9847  0.9883  0.9936  0.9981  0.1489  0.3835
+GHAR-dy_4 (ortaksız)      1.0131  1.0181  1.0223  1.0282  0.9751  0.9664
+GHAR-dy_4                 0.9828  0.9824  0.9917  0.9921  0.1286  0.2107
+GHAR-dy_10 (ortaksız)     1.0099  1.0159  1.0190  1.0260  0.9529  0.9515
+GHAR-dy_10                0.9827  0.9834  0.9916  0.9931  0.1337  0.2346
+GHAR-dy_ortak (ortaksız)  1.0253  1.0336  1.0345  1.0438  0.9945  0.9964
+GHAR-dy_ortak             1.0084  1.0073  1.0175  1.0173  0.9453  0.9387
+
+[12grup · h=4 · test] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.1057  1.0897  0.8636  0.8265
+M2                        0.9044  0.9177  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       0.9161  0.9222  1.0130  1.0049  0.7555  0.5911
+GHAR-kor                  0.8962  0.9069  0.9909  0.9883  0.1299  0.0842
+GHAR-glasso (ortaksız)    0.9163  0.9231  1.0132  1.0058  0.7555  0.6063
+GHAR-glasso               0.8951  0.9070  0.9898  0.9883  0.1795  0.1178
+GHAR-dy_1 (ortaksız)      0.9258  0.9292  1.0237  1.0125  0.7936  0.6739
+GHAR-dy_1                 0.9225  0.9469  1.0201  1.0318  0.9396  0.9664
+GHAR-dy_4 (ortaksız)      0.9316  0.9353  1.0301  1.0192  0.8223  0.7384
+GHAR-dy_4                 0.9200  0.9335  1.0173  1.0173  0.9662  0.9814
+GHAR-dy_10 (ortaksız)     0.9280  0.9317  1.0262  1.0153  0.8045  0.7054
+GHAR-dy_10                0.9234  0.9357  1.0210  1.0196  0.9638  0.9822
+GHAR-dy_ortak (ortaksız)  0.9353  0.9373  1.0342  1.0213  0.7755  0.6902
+GHAR-dy_ortak             0.8940  0.9041  0.9885  0.9852  0.1467  0.1232
+
+[49sektor · h=1 · val] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.0186  1.0190  0.9809  0.9784
+M2                        0.9817  0.9814  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       0.9774  0.9797  0.9956  0.9982  0.0426  0.2407
+GHAR-kor                  0.9818  0.9799  1.0001  0.9985  0.5095  0.3538
+GHAR-glasso (ortaksız)    0.9865  0.9874  1.0049  1.0061  0.9165  0.9554
+GHAR-glasso               0.9998  1.0033  1.0184  1.0223  1.0000  1.0000
+GHAR-dy_1 (ortaksız)      0.9854  0.9894  1.0037  1.0081  0.7441  0.9238
+GHAR-dy_1                 0.9830  0.9848  1.0013  1.0035  0.6926  0.8327
+GHAR-dy_4 (ortaksız)      0.9871  0.9895  1.0054  1.0082  0.8870  0.9663
+GHAR-dy_4                 0.9854  0.9868  1.0037  1.0055  0.8354  0.9068
+GHAR-dy_10 (ortaksız)     0.9861  0.9886  1.0045  1.0073  0.8545  0.9524
+GHAR-dy_10                0.9838  0.9848  1.0021  1.0035  0.7542  0.8437
+GHAR-dy_ortak (ortaksız)  0.9859  0.9897  1.0043  1.0084  0.8261  0.9565
+GHAR-dy_ortak             0.9890  0.9879  1.0075  1.0066  0.9997  0.9997
+
+[49sektor · h=1 · test] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.0496  1.0417  0.8411  0.8073
+M2                        0.9528  0.9599  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       0.9431  0.9508  0.9899  0.9905  0.0050  0.0253
+GHAR-kor                  0.9587  0.9657  1.0062  1.0060  0.9653  0.9442
+GHAR-glasso (ortaksız)    0.9598  0.9677  1.0074  1.0080  0.8646  0.8957
+GHAR-glasso               0.9805  0.9887  1.0291  1.0299  1.0000  1.0000
+GHAR-dy_1 (ortaksız)      0.9643  0.9729  1.0121  1.0135  0.7308  0.7345
+GHAR-dy_1                 0.9663  0.9805  1.0142  1.0215  0.9996  1.0000
+GHAR-dy_4 (ortaksız)      0.9613  0.9679  1.0090  1.0083  0.7563  0.7326
+GHAR-dy_4                 0.9834  0.9916  1.0322  1.0329  0.9998  0.9995
+GHAR-dy_10 (ortaksız)     0.9603  0.9671  1.0079  1.0074  0.7102  0.6921
+GHAR-dy_10                0.9750  0.9843  1.0233  1.0254  0.9991  0.9980
+GHAR-dy_ortak (ortaksız)  0.9547  0.9620  1.0020  1.0022  0.5586  0.5616
+GHAR-dy_ortak             0.9712  0.9700  1.0193  1.0105  1.0000  0.9998
+
+[49sektor · h=4 · val] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.0111  1.0162  0.7626  0.8337
+M2                        0.9890  0.9841  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       1.0006  1.0004  1.0117  1.0166  0.9479  0.9713
+GHAR-kor                  0.9912  0.9877  1.0023  1.0037  0.5963  0.6475
+GHAR-glasso (ortaksız)    1.0252  1.0242  1.0366  1.0408  0.9999  0.9999
+GHAR-glasso               1.0420  1.0498  1.0536  1.0668  1.0000  1.0000
+GHAR-dy_1 (ortaksız)      1.0071  1.0100  1.0183  1.0264  0.9441  0.9780
+GHAR-dy_1                 0.9883  0.9857  0.9993  1.0016  0.4656  0.5653
+GHAR-dy_4 (ortaksız)      1.0119  1.0119  1.0232  1.0283  0.9927  0.9946
+GHAR-dy_4                 0.9985  0.9950  1.0096  1.0112  0.9308  0.9439
+GHAR-dy_10 (ortaksız)     1.0084  1.0086  1.0196  1.0249  0.9831  0.9889
+GHAR-dy_10                0.9941  0.9900  1.0052  1.0060  0.8256  0.8418
+GHAR-dy_ortak (ortaksız)  1.0074  1.0098  1.0186  1.0262  0.9718  0.9928
+GHAR-dy_ortak             1.0030  0.9987  1.0142  1.0149  1.0000  0.9999
+
+[49sektor · h=4 · test] QLIKE oranı (<1 daha iyi); p: tek yönlü DM, M2'den (aynı kayıp) iyi mi
+                         oran_M1         oran_M2         p_vs_M2        
+kayip                        mse   qlike     mse   qlike     mse   qlike
+model                                                                   
+M1                        1.0000  1.0000  1.0429  1.0255  0.7020  0.6252
+M2                        0.9588  0.9751  1.0000  1.0000     NaN     NaN
+GHAR-kor (ortaksız)       0.9536  0.9678  0.9945  0.9924  0.3462  0.3149
+GHAR-kor                  0.9617  0.9778  1.0030  1.0027  0.6871  0.6563
+GHAR-glasso (ortaksız)    0.9899  1.0069  1.0324  1.0326  0.9282  0.9187
+GHAR-glasso               1.0148  1.0382  1.0584  1.0647  1.0000  1.0000
+GHAR-dy_1 (ortaksız)      0.9909  1.0039  1.0334  1.0295  0.7550  0.7162
+GHAR-dy_1                 1.0047  1.0294  1.0478  1.0556  0.9934  0.9980
+GHAR-dy_4 (ortaksız)      1.0005  1.0079  1.0435  1.0336  0.8538  0.7862
+GHAR-dy_4                 1.0260  1.0389  1.0700  1.0654  0.9970  0.9893
+GHAR-dy_10 (ortaksız)     0.9973  1.0039  1.0401  1.0295  0.8318  0.7541
+GHAR-dy_10                1.0133  1.0259  1.0568  1.0520  0.9959  0.9857
+GHAR-dy_ortak (ortaksız)  0.9670  0.9795  1.0085  1.0044  0.6077  0.5570
+GHAR-dy_ortak             0.9886  0.9999  1.0310  1.0254  1.0000  1.0000
+
+Plasebo (GHAR ortak ile): gerçek kazanç vs düğüm etiketleri karıştırılmış graflar
+   panel  h kayip     graf bolum  gercek_kazanc  plasebo_ort  plasebo_95  plasebo_p
+  12grup  1   mse      kor   val        -0.0007      -0.0050     -0.0020     0.0198
+  12grup  1   mse      kor  test         0.0025       0.0005      0.0018     0.0099
+  12grup  1   mse   glasso   val        -0.0026      -0.0056      0.0004     0.2277
+  12grup  1   mse   glasso  test         0.0046       0.0002      0.0030     0.0297
+  12grup  1   mse     dy_1   val         0.0021      -0.0050      0.0021     0.0594
+  12grup  1   mse     dy_1  test        -0.0099      -0.0019      0.0021     0.9901
+  12grup  1   mse     dy_4   val         0.0036      -0.0054      0.0014     0.0297
+  12grup  1   mse     dy_4  test        -0.0114      -0.0019      0.0022     0.9901
+  12grup  1   mse    dy_10   val         0.0047      -0.0055      0.0024     0.0198
+  12grup  1   mse    dy_10  test        -0.0127      -0.0017      0.0028     1.0000
+  12grup  1   mse dy_ortak   val        -0.0104      -0.0067      0.0014     0.7723
+  12grup  1   mse dy_ortak  test         0.0034      -0.0020      0.0026     0.0594
+  12grup  1 qlike      kor   val        -0.0006      -0.0031     -0.0007     0.0594
+  12grup  1 qlike      kor  test         0.0044       0.0020      0.0032     0.0099
+  12grup  1 qlike   glasso   val        -0.0031      -0.0042      0.0014     0.3960
+  12grup  1 qlike   glasso  test         0.0060       0.0014      0.0044     0.0297
+  12grup  1 qlike     dy_1   val         0.0014      -0.0074      0.0003     0.0495
+  12grup  1 qlike     dy_1  test        -0.0172      -0.0026      0.0046     0.9901
+  12grup  1 qlike     dy_4   val        -0.0007      -0.0071      0.0003     0.1089
+  12grup  1 qlike     dy_4  test        -0.0151      -0.0013      0.0052     1.0000
+  12grup  1 qlike    dy_10   val        -0.0004      -0.0073      0.0004     0.0891
+  12grup  1 qlike    dy_10  test        -0.0159      -0.0025      0.0048     1.0000
+  12grup  1 qlike dy_ortak   val        -0.0126      -0.0088     -0.0005     0.8119
+  12grup  1 qlike dy_ortak  test         0.0053      -0.0026      0.0034     0.0198
+  12grup  4   mse      kor   val        -0.0021      -0.0095     -0.0034     0.0396
+  12grup  4   mse      kor  test         0.0091       0.0041      0.0067     0.0198
+  12grup  4   mse   glasso   val        -0.0066      -0.0100      0.0014     0.3762
+  12grup  4   mse   glasso  test         0.0102       0.0039      0.0114     0.0693
+  12grup  4   mse     dy_1   val         0.0064      -0.0109      0.0030     0.0297
+  12grup  4   mse     dy_1  test        -0.0201      -0.0030      0.0100     0.9703
+  12grup  4   mse     dy_4   val         0.0083      -0.0126      0.0017     0.0396
+  12grup  4   mse     dy_4  test        -0.0173      -0.0026      0.0083     0.9604
+  12grup  4   mse    dy_10   val         0.0084      -0.0145      0.0004     0.0099
+  12grup  4   mse    dy_10  test        -0.0210      -0.0024      0.0140     0.9703
+  12grup  4   mse dy_ortak   val        -0.0175      -0.0143      0.0040     0.6634
+  12grup  4   mse dy_ortak  test         0.0115      -0.0036      0.0089     0.0297
+  12grup  4 qlike      kor   val         0.0028      -0.0060     -0.0006     0.0099
+  12grup  4 qlike      kor  test         0.0117       0.0076      0.0105     0.0198
+  12grup  4 qlike   glasso   val        -0.0006      -0.0082      0.0053     0.2475
+  12grup  4 qlike   glasso  test         0.0117       0.0058      0.0132     0.0990
+  12grup  4 qlike     dy_1   val         0.0019      -0.0137      0.0048     0.0990
+  12grup  4 qlike     dy_1  test        -0.0318      -0.0057      0.0149     0.9901
+  12grup  4 qlike     dy_4   val         0.0079      -0.0149      0.0072     0.0594
+  12grup  4 qlike     dy_4  test        -0.0173      -0.0036      0.0116     0.9109
+  12grup  4 qlike    dy_10   val         0.0069      -0.0127      0.0053     0.0297
+  12grup  4 qlike    dy_10  test        -0.0196      -0.0023      0.0117     0.9307
+  12grup  4 qlike dy_ortak   val        -0.0173      -0.0137      0.0072     0.6634
+  12grup  4 qlike dy_ortak  test         0.0148      -0.0045      0.0096     0.0495
+49sektor  1   mse      kor   val        -0.0001      -0.0050     -0.0012     0.0392
+49sektor  1   mse      kor  test        -0.0062      -0.0074     -0.0014     0.5098
+49sektor  1   mse   glasso   val        -0.0184      -0.0043     -0.0004     1.0000
+49sektor  1   mse   glasso  test        -0.0291      -0.0068     -0.0010     1.0000
+49sektor  1   mse     dy_1   val        -0.0013      -0.0038      0.0008     0.2157
+49sektor  1   mse     dy_1  test        -0.0142      -0.0070     -0.0009     0.9216
+49sektor  1   mse     dy_4   val        -0.0037      -0.0043     -0.0003     0.3922
+49sektor  1   mse     dy_4  test        -0.0322      -0.0062     -0.0009     1.0000
+49sektor  1   mse    dy_10   val        -0.0021      -0.0043      0.0003     0.3333
+49sektor  1   mse    dy_10  test        -0.0233      -0.0074     -0.0012     1.0000
+49sektor  1   mse dy_ortak   val        -0.0075      -0.0040     -0.0014     0.9216
+49sektor  1   mse dy_ortak  test        -0.0193      -0.0078     -0.0018     0.9804
+49sektor  1 qlike      kor   val         0.0015      -0.0074     -0.0022     0.0196
+49sektor  1 qlike      kor  test        -0.0060      -0.0070     -0.0004     0.4118
+49sektor  1 qlike   glasso   val        -0.0223      -0.0064     -0.0013     1.0000
+49sektor  1 qlike   glasso  test        -0.0299      -0.0073     -0.0015     1.0000
+49sektor  1 qlike     dy_1   val        -0.0035      -0.0067     -0.0018     0.1569
+49sektor  1 qlike     dy_1  test        -0.0215      -0.0079     -0.0020     1.0000
+49sektor  1 qlike     dy_4   val        -0.0055      -0.0069     -0.0021     0.3137
+49sektor  1 qlike     dy_4  test        -0.0329      -0.0071      0.0006     1.0000
+49sektor  1 qlike    dy_10   val        -0.0035      -0.0067     -0.0017     0.1961
+49sektor  1 qlike    dy_10  test        -0.0254      -0.0075      0.0004     1.0000
+49sektor  1 qlike dy_ortak   val        -0.0066      -0.0063     -0.0015     0.5686
+49sektor  1 qlike dy_ortak  test        -0.0105      -0.0091     -0.0019     0.6863
+49sektor  4   mse      kor   val        -0.0023      -0.0094      0.0000     0.1176
+49sektor  4   mse      kor  test        -0.0030      -0.0152      0.0003     0.1569
+49sektor  4   mse   glasso   val        -0.0536      -0.0102      0.0021     1.0000
+49sektor  4   mse   glasso  test        -0.0584      -0.0152     -0.0013     1.0000
+49sektor  4   mse     dy_1   val         0.0007      -0.0107     -0.0016     0.0392
+49sektor  4   mse     dy_1  test        -0.0478      -0.0145      0.0000     1.0000
+49sektor  4   mse     dy_4   val        -0.0096      -0.0099      0.0005     0.5294
+49sektor  4   mse     dy_4  test        -0.0700      -0.0139      0.0010     1.0000
+49sektor  4   mse    dy_10   val        -0.0052      -0.0102     -0.0010     0.2157
+49sektor  4   mse    dy_10  test        -0.0568      -0.0129     -0.0000     1.0000
+49sektor  4   mse dy_ortak   val        -0.0142      -0.0109      0.0005     0.6471
+49sektor  4   mse dy_ortak  test        -0.0310      -0.0151     -0.0039     0.9020
+49sektor  4 qlike      kor   val        -0.0037      -0.0150     -0.0035     0.0784
+49sektor  4 qlike      kor  test        -0.0027      -0.0193      0.0047     0.1765
+49sektor  4 qlike   glasso   val        -0.0668      -0.0141     -0.0004     1.0000
+49sektor  4 qlike   glasso  test        -0.0647      -0.0167     -0.0009     1.0000
+49sektor  4 qlike     dy_1   val        -0.0016      -0.0138     -0.0007     0.0980
+49sektor  4 qlike     dy_1  test        -0.0556      -0.0148      0.0000     1.0000
+49sektor  4 qlike     dy_4   val        -0.0112      -0.0180     -0.0008     0.2353
+49sektor  4 qlike     dy_4  test        -0.0654      -0.0180     -0.0006     0.9608
+49sektor  4 qlike    dy_10   val        -0.0060      -0.0152     -0.0027     0.1569
+49sektor  4 qlike    dy_10  test        -0.0520      -0.0166      0.0052     0.9804
+49sektor  4 qlike dy_ortak   val        -0.0149      -0.0178     -0.0026     0.3725
+49sektor  4 qlike dy_ortak  test        -0.0254      -0.0188     -0.0031     0.7451
+
+Bitti: 2.4 dk

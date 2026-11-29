@@ -1,0 +1,16 @@
+  [12grup] GNN LiNGAM ebeveyn bitti
+  [12grup] GNN yönsüz komşu bitti
+  [12grup] GNN tam graf bitti
+  [12grup] plasebo bitti
+
+[12grup]
+                   oran_C1         p_vs_C1         p_vs_tam        
+bolum                  val    test     val    test      val    test
+model                                                              
+C1 (çıta)           1.0000  1.0000     NaN     NaN      NaN     NaN
+GNN LiNGAM ebeveyn  0.9970  1.0030  0.1021  0.9520   0.5932  0.8982
+GNN yönsüz komşu    0.9814  1.0024  0.0008  0.6876   0.0031  0.6267
+GNN tam graf        0.9965  1.0008  0.0328  0.7140      NaN     NaN
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0007       0.0040      0.0094     0.9524
+ test               -0.0039      -0.0018      0.0039     0.7619

@@ -1,0 +1,36 @@
+
+[12grup · val]  QLIKE oranı < 1 = daha iyi; DM: tek yönlü, model M2'den iyi mi
+model                        ad  QLIKE  QLIKE_oran_M1  QLIKE_oran_M2  MSE_log  DM_vs_M2  p_vs_M2
+   M0         eğitim ortalaması 0.3635         1.5657         1.5735   0.7138   -9.8286   1.0000
+   M1                       HAR 0.2322         1.0000         1.0050   0.4480   -0.3551   0.6386
+   M2               HAR + ortak 0.2310         0.9950         1.0000   0.4419       NaN      NaN
+   M4                 Lasso-VAR 0.2310         0.9950         1.0000   0.4413   -0.0065   0.5026
+   N2 sinir ağı (kendi + ortak) 0.2297         0.9894         0.9944   0.4398    2.2312   0.0132
+   NG            Neural Granger 0.2290         0.9862         0.9912   0.4386    2.4121   0.0082
+
+[12grup · test]  QLIKE oranı < 1 = daha iyi; DM: tek yönlü, model M2'den iyi mi
+model                        ad  QLIKE  QLIKE_oran_M1  QLIKE_oran_M2  MSE_log  DM_vs_M2  p_vs_M2
+   M0         eğitim ortalaması 0.5215         1.9674         2.1326   0.8593   -4.0306   1.0000
+   M1                       HAR 0.2651         1.0000         1.0840   0.4797   -1.3872   0.9169
+   M2               HAR + ortak 0.2446         0.9225         1.0000   0.4548       NaN      NaN
+   M4                 Lasso-VAR 0.2443         0.9215         0.9988   0.4545    0.5033   0.3075
+   N2 sinir ağı (kendi + ortak) 0.2443         0.9214         0.9988   0.4552    0.3283   0.3714
+   NG            Neural Granger 0.2439         0.9200         0.9973   0.4549    0.6346   0.2630
+
+[49sektor · val]  QLIKE oranı < 1 = daha iyi; DM: tek yönlü, model M2'den iyi mi
+model                        ad  QLIKE  QLIKE_oran_M1  QLIKE_oran_M2  MSE_log  DM_vs_M2  p_vs_M2
+   M0         eğitim ortalaması 0.5960         1.3483         1.3743   1.2325  -13.0970   1.0000
+   M1                       HAR 0.4421         1.0000         1.0193   0.8885   -2.2664   0.9879
+   M2               HAR + ortak 0.4337         0.9811         1.0000   0.8717       NaN      NaN
+   M4                 Lasso-VAR 0.4329         0.9793         0.9982   0.8703    1.0189   0.1545
+   N2 sinir ağı (kendi + ortak) 0.4332         0.9799         0.9988   0.8709    1.9984   0.0233
+   NG            Neural Granger 0.4326         0.9786         0.9975   0.8698    2.2348   0.0131
+
+[49sektor · test]  QLIKE oranı < 1 = daha iyi; DM: tek yönlü, model M2'den iyi mi
+model                        ad  QLIKE  QLIKE_oran_M1  QLIKE_oran_M2  MSE_log  DM_vs_M2  p_vs_M2
+   M0         eğitim ortalaması 0.8556         1.7463         1.8328   1.4246   -5.2668   1.0000
+   M1                       HAR 0.4899         1.0000         1.0495   0.9308   -1.0162   0.8449
+   M2               HAR + ortak 0.4668         0.9528         1.0000   0.9048       NaN      NaN
+   M4                 Lasso-VAR 0.4676         0.9545         1.0018   0.9061   -1.0196   0.8457
+   N2 sinir ağı (kendi + ortak) 0.4658         0.9507         0.9978   0.9036    1.2494   0.1061
+   NG            Neural Granger 0.4652         0.9495         0.9965   0.9031    1.5165   0.0651

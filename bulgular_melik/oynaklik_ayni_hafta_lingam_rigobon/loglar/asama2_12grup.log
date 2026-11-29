@@ -1,0 +1,21 @@
+
+[12grup] LiNGAM nedensel sıra (ilk 6): ['Metal/madencilik', 'Sanayi', 'Finans', 'Temel tüketim', 'Teknoloji', 'Piyasa (MKT)'] · MKT sırası: 6/13 · kenar: 35
+  LiNGAM [train] güvenli yön: 8/35
+  LiNGAM [yari1] güvenli yön: 3/35
+  LiNGAM [yari2] güvenli yön: 10/35
+  Rigobon [ADS ≤ −1] güvenli yön: 0/35
+  Rigobon [oynaklık (MKT_{t−1} > %75)] güvenli yön: 0/35
+  güvenli LiNGAM yönleri (eğitim):
+    Temel tüketim → Sağlık
+    Sanayi → Temel tüketim
+    Sanayi → Tüketim (döngüsel)
+    Finans → Tüketim (döngüsel)
+    Teknoloji → Sağlık
+    Sanayi → Malzeme
+    Sanayi → İnşaat
+    Sanayi → Finans
+
+ panel                                           test  kenar  ikisi_de_guvenli  uyusan  oran  binom_p  rigobon_guvenli
+12grup                          LiNGAM yarı1 vs yarı2     35                 2       1   0.5     0.75              NaN
+12grup                   LiNGAM vs Rigobon [ADS ≤ −1]     35                 0       0   NaN      NaN              0.0
+12grup LiNGAM vs Rigobon [oynaklık (MKT_{t−1} > %75)]     35                 0       0   NaN      NaN              0.0

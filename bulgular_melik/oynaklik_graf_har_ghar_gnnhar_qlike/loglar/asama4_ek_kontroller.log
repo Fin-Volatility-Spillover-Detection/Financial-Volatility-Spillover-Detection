@@ -1,0 +1,23 @@
+
+[12grup] S8 — test, QLIKE eğitimi, h=1, seçilen graf dy_1, k=6
+ panel     kontrol                       model graf  k  oran_M1  oran_M2  p_vs_M2
+12grup S8 tam graf                          M1 dy_1  6   1.0000   1.0711   0.9047
+12grup S8 tam graf                          M2 dy_1  6   0.9337   1.0000      NaN
+12grup S8 tam graf     GNNHAR-dy_1 (ortak ile) dy_1  6   0.9243   0.9900   0.2401
+12grup S8 tam graf GNNHAR-tam graf (ortak ile) dy_1  6   0.9223   0.9878   0.1871
+12grup S8 tam graf      GNNHAR-dy_1 (ortaksız) dy_1  6   0.9476   1.0150   0.9697
+12grup S8 tam graf  GNNHAR-tam graf (ortaksız) dy_1  6   0.9290   0.9950   0.3395
+
+[49sektor] S8 — test, QLIKE eğitimi, h=1, seçilen graf dy_ortak, k=3
+   panel     kontrol                       model     graf  k  oran_M1  oran_M2  p_vs_M2
+49sektor S8 tam graf                          M1 dy_ortak  3   1.0000   1.0417   0.8073
+49sektor S8 tam graf                          M2 dy_ortak  3   0.9599   1.0000      NaN
+49sektor S8 tam graf GNNHAR-dy_ortak (ortak ile) dy_ortak  3   0.9548   0.9946   0.0550
+49sektor S8 tam graf GNNHAR-tam graf (ortak ile) dy_ortak  3   0.9536   0.9934   0.0511
+49sektor S8 tam graf  GNNHAR-dy_ortak (ortaksız) dy_ortak  3   0.9345   0.9735   0.0000
+49sektor S8 tam graf  GNNHAR-tam graf (ortaksız) dy_ortak  3   0.9271   0.9658   0.0000
+
+[12grup] S7 bir düğümü çıkarma (graf dy_1, k=6); fark > 0 = çıkarınca kalanların tahmini kötüleşti
+         cikarilan                 tur  net_dy4  QLIKE_tam  QLIKE_cikarilmis  fark_%
+Tüketim (döngüsel) en büyük net yayıcı   0.2274     0.2486            0.2497  0.4632
+  Metal/madencilik  en büyük net alıcı  -0.1940     0.2450            0.2448 -0.0794

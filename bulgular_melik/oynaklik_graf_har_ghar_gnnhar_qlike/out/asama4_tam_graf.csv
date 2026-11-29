@@ -1,0 +1,13 @@
+panel,kontrol,model,graf,k,oran_M1,oran_M2,p_vs_M2
+12grup,S8 tam graf,M1,dy_1,6,1.00000,1.07106,0.90475
+12grup,S8 tam graf,M2,dy_1,6,0.93366,1.00000,
+12grup,S8 tam graf,GNNHAR-dy_1 (ortak ile),dy_1,6,0.92428,0.98996,0.24012
+12grup,S8 tam graf,GNNHAR-tam graf (ortak ile),dy_1,6,0.92225,0.98779,0.18709
+12grup,S8 tam graf,GNNHAR-dy_1 (ortaksız),dy_1,6,0.94764,1.01498,0.96967
+12grup,S8 tam graf,GNNHAR-tam graf (ortaksız),dy_1,6,0.92902,0.99504,0.33954
+49sektor,S8 tam graf,M1,dy_ortak,3,1.00000,1.04174,0.80726
+49sektor,S8 tam graf,M2,dy_ortak,3,0.95994,1.00000,
+49sektor,S8 tam graf,GNNHAR-dy_ortak (ortak ile),dy_ortak,3,0.95479,0.99464,0.05499
+49sektor,S8 tam graf,GNNHAR-tam graf (ortak ile),dy_ortak,3,0.95362,0.99342,0.05108
+49sektor,S8 tam graf,GNNHAR-dy_ortak (ortaksız),dy_ortak,3,0.93452,0.97352,0.00001
+49sektor,S8 tam graf,GNNHAR-tam graf (ortaksız),dy_ortak,3,0.92713,0.96583,0.00000
