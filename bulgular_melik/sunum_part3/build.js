@@ -95,9 +95,11 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
   frame(s, FIRST_PAGE + 1, "Graph models from the literature",
     msg(["Graph models beat HAR as the papers report, "], ["but common volatility alone does the same", 1], ["."]));
   label(s, "ERROR REDUCTION VS HAR · TEST 2019–26 · 12 GROUPS", 0.5, 2.15, 6.6);
-  img(s, "s2_vs_har.png", 0.5, 2.5, 6.4, 3.05, "Bar chart: HAR plus common volatility reduces error by 6.6%, graph models by 5.2 to 7.6%, a full graph by 7.1%.");
+  img(s, "s2_vs_har.png", 0.5, 2.5, 6.4, 2.45, "Bar chart: HAR plus common volatility reduces error by 6.6%, graph models by 5.2 to 7.6%, a full graph by 7.1%.");
   label(s, "REAL GRAPH VS SHUFFLED SECTORS", 7.25, 2.15, 5.5);
   img(s, "s2_placebo.png", 7.25, 2.45, 5.55, 3.15, "Dot chart: real graphs gain no more than graphs with shuffled sectors; DY graphs make forecasts worse.");
+  body(s, [{ text: "Only the full graph beats HAR + common: ", options: { bold: true } },
+    { text: "3.4% less error in 49 sectors (p < 0.001), a nonlinear common factor" }], 0.5, 5.05, 6.6, 0.45, { fontSize: 13 });
   facts(s, [
     ["MAIN TEST", "GNNHAR vs HAR + common: 1.0% better, p = 0.24 → no gain", true],
     ["SHUFFLED GRAPH", "Same gain with sector names shuffled (p = 0.62)"],
@@ -105,7 +107,7 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
   ], 5.68);
   body(s, "Papers report ~3.6% (Son et al., 2023) and ~4% (Zhang et al., 2025) over HAR. Neither tests a common-volatility baseline.",
     0.5, 6.78, 12.33, 0.28, { fontSize: 12, color: MUTED });
-  s.addNotes("[~35 s] The two papers' graph models beat HAR by five to eight percent, just as reported. But adding only common volatility, with no network, gives the same gain, and a graph linking everyone equally does as well. Graphs with shuffled sector names do as well as the real ones, and paper one's spillover graph even hurts. So the gain comes from common volatility, not from specific links.");
+  s.addNotes("[~35 s] The two papers' graph models beat HAR by five to eight percent, just as reported. But adding only common volatility, with no network, gives the same gain, and a graph linking everyone equally does as well. Graphs with shuffled sector names do as well as the real ones, and paper one's spillover graph even hurts. Only a full graph, a nonlinear average, beats our baseline. So the gain comes from common volatility, not from specific links.");
 }
 
 // ------------------------------------------------------------------ 3. Same-week links
@@ -121,13 +123,15 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
     7.1, 2.55, 5.73, 0.95, { fontSize: 14 });
   label(s, "WHICH DIRECTION?", 7.1, 3.62, 5.7);
   rule(s, 7.1, 3.91, 5.73);
-  [["0 / 35", "links with a reliable direction (Rigobon)"], ["1 of 2", "LiNGAM directions that repeat across the two halves"]].forEach(([n, t], i) => {
+  [["35 of 66", "significant same-week links (12 groups)"], ["77%", "of co-movement happens on the same day"]].forEach(([n, t], i) => {
     const x = 7.1 + i * 2.95;
-    s.addText(n, { x, y: 4.02, w: 2.75, h: 0.75, fontFace: MONO, fontSize: 38, bold: true, color: RED, margin: 0, isTextBox: true });
+    s.addText(n, { x, y: 4.02, w: 2.75, h: 0.75, fontFace: MONO, fontSize: 38, bold: true, color: INK, margin: 0, isTextBox: true });
     body(s, t, x, 4.8, 2.7, 0.6, { fontSize: 13, color: LABEL });
   });
-  callout(s, "77% of weekly co-movement happens on the same day: direction needs intraday data.", 6.55);
-  s.addNotes("[~20 s] Inside the same week, sectors of one sub-industry, like banks and finance, clearly move together, in both periods. But which one moves first cannot be identified: most co-movement happens on the same day.");
+  body(s, "So weekly data cannot show which sector moves first: two methods (LiNGAM, Rigobon) give no stable direction.",
+    7.1, 5.5, 5.73, 0.6, { fontSize: 14 });
+  callout(s, "Adding the sub-industry average explains same-week shocks 1.3% better (p < 0.001).", 6.55);
+  s.addNotes("[~20 s] Inside the same week, 35 of 66 group pairs are clearly linked, strongest within sub-industries like banks and finance, and the sub-industry average explains shocks 1.3 percent better. But which one moves first cannot be seen: 77 percent of co-movement happens on the same day.");
 }
 
 // ------------------------------------------------------------------ 4. Transformers
@@ -136,8 +140,9 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
   frame(s, FIRST_PAGE + 3, "Transformers",
     msg(["Transformers are the "], ["first models to beat HAR + common", 1], [", using each sector's own past."]));
   label(s, "ERROR REDUCTION VS HAR + COMMON · TEST · 1 WEEK AHEAD", 0.5, 2.15, 7.2);
-  img(s, "s4_transformer.png", 0.5, 2.5, 6.6, 3.0, "Bar chart: iTransformer reduces error by 3.6 and 4.1%, self-only iTransformer by 3.7 and 2.9%, PatchTST by 4.2 and 3.3%.");
-  body(s, "All p < 0.01 · four weeks ahead: 6–8%", 0.5, 5.4, 6.6, 0.28, { fontSize: 12, color: MUTED });
+  img(s, "s4_transformer.png", 0.5, 2.5, 6.6, 2.75, "Bar chart: iTransformer reduces error by 3.6 and 4.1%, self-only iTransformer by 3.7 and 2.9%, PatchTST by 4.2 and 3.3%.");
+  body(s, "All p < 0.01 · four weeks ahead: 6–8% · best single model: iTransformer alone, 49 sectors, 5.1% (8.3% at four weeks), partly the common factor learned by attention",
+    0.5, 5.3, 6.9, 0.45, { fontSize: 12, color: MUTED });
   label(s, "ITRANSFORMER ATTENTION · 12 GROUPS", 7.75, 2.15, 5.1);
   img(s, "s4_attention.png", 7.75, 2.45, 5.0, 3.25, "Heat map: every attention weight is close to one thirteenth; attention is almost uniform.");
   facts(s, [
@@ -154,14 +159,19 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
   frame(s, FIRST_PAGE + 4, "Conclusion",
     msg(["Sectors share volatility; we found "], ["no stable sector-to-sector channel", 1], ["."]));
   label(s, "TOTAL SPILLOVER OVER TIME · DY · 12 GROUPS", 0.5, 2.15, 7);
-  img(s, "s5_dy_ads.png", 0.5, 2.45, 7.0, 2.85, "Line chart: total spillover rises in weak-economy periods such as 2008 and 2020; after removing the common factor it stays flat near 25%.");
-  const lists = [["WHAT WORKS", ["Own past, up to a year", "Common market volatility", "Nonlinear models: transformer, full-graph GNN"], INK],
+  img(s, "s5_dy_ads.png", 0.5, 2.45, 7.0, 2.35, "Line chart: total spillover rises in weak-economy periods such as 2008 and 2020; after removing the common factor it stays flat near 25%.");
+  body(s, [{ text: "Spillover rises in weak economies: ", options: { bold: true } },
+    { text: "65% → 76% (p ≈ 0.02), correlation with ADS −0.63. Without the common factor it stays flat." }],
+    0.5, 4.88, 7.0, 0.45, { fontSize: 12 });
+  const lists = [["WHAT WORKS", [["Own past: ", "HAR explains 35–44% of test variance"], ["Common volatility: ", "4–8% less error than HAR"], ["Transformers: ", "9–11% less error than HAR"]], INK],
     ["WHAT WE DID NOT FIND", ["Stable pairwise links", "Direction of same-week effects", "A crisis-specific network"], RED]];
   lists.forEach(([lab, items, c], i) => {
     const y = 2.15 + i * 1.6;
     label(s, lab, 7.95, y, 4.9, c === RED ? RED : LABEL);
     rule(s, 7.95, y + 0.29, 4.88);
-    s.addText(items.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < items.length - 1 } })),
+    s.addText(items.flatMap((t, k) => Array.isArray(t)
+      ? [{ text: t[0], options: { bullet: true, bold: true } }, { text: t[1], options: { breakLine: k < items.length - 1 } }]
+      : [{ text: t, options: { bullet: true, breakLine: k < items.length - 1 } }]),
       { x: 7.95, y: y + 0.37, w: 4.88, h: 1.05, fontFace: SANS, fontSize: 14, color: INK, margin: 0, isTextBox: true,
         valign: "top", paraSpaceAfter: 3 });
   });
@@ -174,7 +184,7 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
   });
   body(s, "Challenges: low signal-to-noise · a dominant common factor · few crises · weekly resolution",
     0.5, 6.75, 12.33, 0.28, { fontSize: 12, color: MUTED });
-  s.addNotes("[~15 s] To conclude: sectors share volatility, more in bad times, but almost all of it is the common factor. Next: event studies, a long-HAR baseline and news features. Thank you.");
+  s.addNotes("[~15 s] To conclude: our forecasts are good, transformers cut the error by about ten percent against HAR, and sectors share volatility, more in bad times, but almost all of it is the common factor. Next: event studies, a long-HAR baseline and news features. Thank you.");
 }
 
 pres.writeFile({ fileName: OUT }).then((f) => console.log("written:", f));
