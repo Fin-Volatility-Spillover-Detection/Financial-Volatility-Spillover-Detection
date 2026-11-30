@@ -1,0 +1,62 @@
+# Part 3 (Melik): talk script
+
+> Mid presentation, 02.12.2026. Total ≈ 2 minutes at a normal pace. Bold = stress. Slides: `Volatility Spillover – Part 3 (Melik).pptx`.
+
+## Slide 8 · Graph models (~15 s)
+
+Thank you, [previous speaker]. The linear models found no link between sectors, so I moved to **graph models**: models that are given, or learn, a map of which sector affects which.
+
+I tried every kind of network: learned from data, taken from the papers, same-week links, sector clusters, and transformer attention. Every one had to pass **one fair test**: beat HAR plus common volatility on unseen data.
+
+## Slide 9 · Graph models from the literature (~35 s)
+
+First, the graph models from two recent papers. Like the papers, they beat HAR by **five to eight percent**.
+
+But look at the red bar: adding only the common volatility, **with no network at all**, gives the same gain. A graph that links every sector equally does just as well.
+
+On the right, the black diamonds are the real graphs, and the grey bars are the same graphs with **shuffled sector names**. The real graphs are no better, and the spillover graph from the first paper even makes forecasts worse.
+
+So the gain in these papers comes from **common volatility, not from specific links**.
+
+## Slide 10 · Same-week links (~20 s)
+
+These models only look at past weeks, so I also looked **inside the same week**.
+
+Sectors in the same sub-industry, like banks and finance or steel and mining, **clearly move together**, and they do so in both periods.
+
+But we **cannot tell which one moves first**: most of this co-movement happens on the same day.
+
+## Slide 11 · Transformers (~35 s)
+
+Finally, transformers. They are the **first models to beat HAR plus common**: about four percent one week ahead, and six to eight percent four weeks ahead.
+
+But a version that can only look at itself, and PatchTST, which sees each sector alone, **gain just as much**.
+
+The gain comes from each sector's **own past year**; HAR uses only thirteen weeks.
+
+And the attention map on the right is almost flat: every sector pays about the same attention to every other. The cross-sector part is, again, **just an average**.
+
+## Slide 12 · Conclusion (~15 s)
+
+To conclude: sectors **share volatility**, more in bad times, but almost all of it is the common factor. We found **no stable sector-to-sector channel**.
+
+Next, we will study **sector-specific events with a known source**, a long-HAR baseline, and news features.
+
+Thank you. We are happy to take your questions.
+
+## Delivery tips
+
+- **Point at the charts.** On slides 9 and 11, point to the chart as you say "look at the red bar" and "on the right". These two slides carry the main message.
+- **Round the numbers.** Say "about four percent", not "3.6 percent".
+- **Manage the time.** Keep slide 10 short and give the time to slides 9 and 11. If time runs out, say only the first two sentences of slide 12.
+
+## Likely questions
+
+**"Why didn't graph models work if the papers say they do?"**
+They do beat HAR, as in the papers. We added a stronger baseline with common volatility and a shuffled-graph test. Neither paper does that.
+
+**"So is the transformer result a success?"**
+Yes. It is the first model to beat our baseline. But the gain comes from a longer own history, not from other sectors.
+
+**"Why not daily data?"**
+Most co-movement happens within the same day, so daily data would not reveal the direction either. That would need intraday data.
