@@ -2,15 +2,16 @@
 
 > Bu dosya, ekibin (3 kişi) ortak hafızasıdır. Projeye katılan biri ya da bir yapay zekâ işe buradan başlar.
 > **Sadece kesinleşmiş kararlar ve mevcut durum** yazılır. Tahmin, beklenti veya plan yazılmaz.
-> Son güncelleme: 28 Kasım 2026.
+> Son güncelleme: 15 Aralık 2026.
 
 ---
 
 ## 1. Proje
 
-- **Soru:** Hangi sektör, hangi sektördeki artışı veya düşüşü ne kadar etkiliyor?
+- **Soru:** Hangi sektör, hangi sektördeki oynaklık artışından ne kadar etkileniyor; sektörler arası bilgi (graf, dikkat, metin) oynaklık tahminini, özellikle krizlerde, iyileştiriyor mu?
 - **Kapsam:** ABD'deki 49 sektör (Kenneth R. French sınıflandırması).
-- **Şu anki durum:** Veri hazırlığı tamamlandı. Analiz aşaması başlamadı.
+- **Hedef:** sektörün haftalık ve 2 haftalık log gerçekleşen oynaklığı (log RV), bir dönem ileri (haftalıkta ayrıca 4 hafta).
+- **Şu anki durum:** Veri hazırlığı tamamlandı. Oynaklık deneyleri `bulgular_melik/` altında; geçerli ana tablo `bulgular_melik/oynaklik_anlamlilik_testleri/RAPOR.md`'nin son bölümündedir. Zero / AR / VAR getiri tahmini (eski plan) yapılmadı.
 
 ## 2. Temel kavramlar
 
@@ -19,24 +20,31 @@
 - **Artık (FF3 artığı):** Sektör getirisinden bu üç ortak etkenin payı çıkarıldıktan sonra kalan, **sektöre özgü** hareket:
   `artık = (sektör getirisi − RF) − (α + β₁·Mkt-RF + β₂·SMB + β₃·HML)`
 - **Beta (β):** Sektörün bir etkene duyarlılığı. Örneğin piyasa betası 1,2 ise piyasa %1 oynadığında sektör ortalama %1,2 oynar.
-- **Neden artık?** Ham getirilerde sektörler piyasayla birlikte hareket ettiği için birbirini etkiliyormuş gibi görünür (haftalık ortalama korelasyon 0,54). FF3 artıklarında bu ortak hareket çıkarılır (ortalama korelasyon 0,03). Sektörler arası etki, sektöre özgü hareketler üzerinden incelenir.
+- **Ham ve artık:** Ham getirilerde sektörler piyasayla birlikte hareket ettiği için birbirini etkiliyormuş gibi görünür (haftalık ortalama korelasyon 0,54); FF3 artıklarında bu ortak hareket çıkarılır (0,03). Ana yol **ham** veridir; artıklar yalnız karşılaştırma satırıdır (bölüm 3).
+- **Log RV:** sektörün dönem içi günlük getiri karelerinin ortalaması (×5, haftalık ölçek), logu alınmış. Kayıp ölçüleri MSE (log ölçekte) ve QLIKE (seviyede).
+- **Kriz etiketi:** Alperen'in v0 listesi (`crisis_labels_v0/`, doğrulanmamış). Model girdisi değil; yalnız kayıp ağırlığı ve kırılım.
 
 ## 3. Kesinleşmiş kararlar
 
 | Konu | Karar |
 |---|---|
 | Veri kaynağı | Kenneth R. French Data Library. 49 sektör günlük getirisi (**value-weighted**, teyit edildi) ve FF3 faktörleri |
-| Ana frekans | **Haftalık.** Günlük veri sağlamlık kontrolü içindir |
-| Dönem | Ham veri **1983'ten**, işlenmiş veri (artık, beta, oynaklık) **1985'ten** başlar. Veri 30 Eylül 2026'da biter |
-| Ön işleme | Bütün analizlerin girdisi **FF3 artıklarıdır**, ham getiri değil |
-| Betalar | **Kayan pencereyle, sadece geçmişten** hesaplanır: haftalık 104 hafta, 2 haftalık 52 dönem, aylık 60 ay, günlük 252 gün |
+| Ana frekans | **Haftalık** ve **2 haftalık**. Aylık bırakıldı. Günlük hedef kararı açık |
+| Ana yol | **Ham veri:** ham getiri ve ham oynaklık. FF3 ve CAPM artıkları yalnız karşılaştırma satırı; hiçbir sonuç FF3 üzerinden raporlanmaz |
+| Başlangıç | **1969-07-01** (49 sektörün hepsinin verisi olan ilk gün). Tek kaynak `configs/config.yaml → baslangic`. Artık tabanlı satırlar 252 günlük ısınma yüzünden ilk geçerli günden başlar (yaklaşık 1970-04). Veri 30 Eylül 2026'da biter |
+| Ortak zaman ayrımı | **Eğitim 1969-07–2012 · Doğrulama 2013–2018 · Test 2019–2026-09.** Ek varyant: eğitim 2015'te biter (doğrulama 2016–2018). **Ana sonuç 2012'dir.** Herkes `sektorgraf.data.splits` üzerinden kullanır, tarih elle yazılmaz |
+| Ayar seçimi | Hiperparametre ve kriz ağırlığı W **sadece doğrulamada** seçilir; sonra eğitim + doğrulamada yeniden fit. **Test dönemi her model için bir kez açılır**, sonuca bakıp analiz derinleştirilmez |
+| HAR gecikmesi | **1/4/13 ve 1/4/52 hafta ayrı ayrı raporlanır.** Ekip birini seçecek (karar bekliyor) |
+| Kriz bilgisi | Model girdisi değil, **sadece kayıp ağırlığı** (`w = 1 + (W−1)·kriz`, W ∈ {1,2,3,5}). İstisna: kriz türü 0/1 bayrağı ayrı bir deneydir |
+| Ölçüler ve test | MSE ve QLIKE; Diebold–Mariano (HAC) + Benjamini–Hochberg; p değerinin yanında yüzde iyileşme ve güven aralığı |
+| Betalar | **Kayan pencereyle, sadece geçmişten:** günlük 252 gün (deneyler); eski getiri CSV'lerinde haftalık 104, 2 haftalık 52, aylık 60 |
 | CAPM | Varsayılan olarak üretilmez. Gerekirse `python scripts/00_build_processed_data.py --capm` |
-| Ortak zaman ayrımı | **Eğitim 1985–2012 · Doğrulama 2013–2018 · Test 2019–2026.** Tek kaynak `configs/config.yaml → split`. Herkes `sektorgraf.data.splits` üzerinden kullanır, tarih elle yazılmaz (Tarihler daha sonra değiştirilebilir) |
-| Ayar seçimi | Ayarlar (gecikme sayısı, ceza katsayısı vb.) **sadece doğrulama döneminde** seçilir. Test dönemine ayar seçerken bakılmaz |
-| Kullanılacak yöntemler | **Zero, AR, VAR** (bkz. bölüm 6) ileride deep learning modellerine baseline olması için kullanılacaklar. |
+| Geçersiz bulgular | Transformer sektörler arası dikkat bulgusu ve embedding'in kriz kazancı FF3'e özgüydü (ham veride ve Alperen'in kriz etiketiyle yok): geçerli sonuç sayılmaz |
 | Kısmi son dönem | Haftalık, 2 haftalık ve aylık dosyalarda son satır (2026-09-30) eksik bir dönemdir, atılır (`load_processed` otomatik yapar) |
 
 ## 4. Veriler
+
+> `data/processed/` altındaki `_1983` / `_1985` CSV'leri eski getiri hazırlığıdır (başlangıç 1985). Oynaklık deneyleri ham günlük veriyi doğrudan okur (`data/raw/`, başlangıç `configs/config.yaml → baslangic`).
 
 Bütün CSV'ler `data/` altındadır. İlk sütun `Date` (YYYY-AA-GG). Sektör sütunlarının sırası her dosyada aynıdır (49 sektör: `Agric`, `Food`, … `Fin`, `Other`; Türkçe karşılıkları `data/processed/AI_CONTEXT.md` içinde).
 
@@ -53,8 +61,8 @@ Her dosya grubu dört frekansta vardır (`gunluk`, `haftalik`, `2haftalik`, `ayl
 
 | Dosya | Ne | Neden üretildi | Nasıl kullanılır |
 |---|---|---|---|
-| **`artik_ff3_<frekans>_1985.csv`** | 49 sektörün FF3 artıkları (%) | Sektörler arası etkiyi piyasanın ortak hareketinden ayırmak için | **Ana girdi.** Zero, AR ve VAR bu dosyalarla çalışır. Ana analiz `artik_ff3_haftalik_1985.csv`, günlük dosya sağlamlık kontrolü içindir |
-| `49_sektor_<frekans>_1983.csv` | Ham sektör getirileri, günlükten bileşik olarak birleştirilmiş. Haftalık/2 haftalık/aylıkta her sektör için `<sektör>`, `<sektör>_min`, `<sektör>_max` (dönem içindeki en düşük / en yüksek günlük getiri) | Artıkların hesaplandığı ara veri; ayrıca ham–artık karşılaştırması için | Model girdisi değildir. "FF3 olmadan ne olurdu?" karşılaştırmasında `.loc["1985":]` ile kullanılır |
+| **`artik_ff3_<frekans>_1985.csv`** | 49 sektörün FF3 artıkları (%) | Sektörler arası etkiyi piyasanın ortak hareketinden ayırmak için | Eski getiri planının girdisi. Oynaklık deneylerinde artıklar bu dosyalardan değil, günlük veriden 1969'dan başlayarak yeniden hesaplanır (karşılaştırma satırı) |
+| `49_sektor_<frekans>_1983.csv` | Ham sektör getirileri, günlükten bileşik olarak birleştirilmiş. Haftalık/2 haftalık/aylıkta her sektör için `<sektör>`, `<sektör>_min`, `<sektör>_max` (dönem içindeki en düşük / en yüksek günlük getiri) | Artıkların hesaplandığı ara veri; ayrıca ham–artık karşılaştırması için | Ham getiri. Oynaklık deneyleri bunun yerine `data/raw/` günlük dosyasını okur |
 | `ff3_<frekans>_1983.csv` | `Mkt-RF`, `SMB`, `HML`, `RF` aynı dönemlere birleştirilmiş + `n_gun` (dönemdeki işlem günü sayısı) | Artıkların hesaplandığı faktörler | Model girdisi değildir. Faktör değerlerine veya RF'ye ihtiyaç olduğunda kullanılır |
 | `beta_ff3_<frekans>_1985.csv` | Her artığı hesaplarken kullanılan betalar: `<sektör>_mkt`, `<sektör>_smb`, `<sektör>_hml` | Artık hesabının şeffaflığı ve denetimi için | Model girdisi değildir. Betaların zaman içindeki değişimini incelemek için |
 | `oynaklik_rv_ff3_<frekans>_1985.csv` | Sektöre özgü gerçekleşen varyans (%²): dönem içindeki günlük FF3 artıklarının kareleri toplamı + `n_gun` | Sektöre özgü oynaklığın (yönden bağımsız "çalkantı") ölçüsü | Zero/AR/VAR getiri modellerinde kullanılmaz. Oynaklık incelemesi için mevcuttur |
@@ -79,11 +87,13 @@ artik = load_processed(cfg, "artik_ff3_haftalik_1985.csv")   # son kısmi hafta 
 train, val, test = split(artik, cfg).values()
 ```
 
-## 6. Yöntemler: Zero, AR, VAR
+## 6. Eski plan: Zero, AR, VAR (getiri tahmini; yapılmadı)
+
+> Bu bölüm FF3 artığı getiri tahmini planıydı (`data/processed/artik_ff3_haftalik_1985.csv`, eğitim 1985–2012). Oynaklık hedefine ve ham yola geçildiği için yürütülmedi; geçerli kurallar bölüm 3'tedir. Aşağıdaki metin tarihsel kayıt olarak durur.
 
 ### 6.1 Ortak düzen (üç yöntem için de aynı)
 
-- **Girdi:** `artik_ff3_haftalik_1985.csv` (ana). Aynı uygulama günlük dosyayla sağlamlık kontrolü olarak tekrarlanır.
+- **Girdi (eski plan):** `artik_ff3_haftalik_1985.csv`. Aynı uygulama günlük dosyayla sağlamlık kontrolü olarak tekrarlanırdı.
 - **Hedef:** Her sektörün bir sonraki dönemdeki FF3 artığı, `r[i, t+1]`.
 - **Bir adım ileri tahmin:** Her t için t+1 tahmin edilir, sonra bir dönem ilerlenir. Tahmin her zaman o ana kadar gerçekleşmiş **gerçek** değerlerle yapılır; model kendi tahminini girdi olarak kullanmaz.
 - **Eğitim:** Katsayılar eğitim döneminde tahmin edilir ve tahmin boyunca sabit kalır.

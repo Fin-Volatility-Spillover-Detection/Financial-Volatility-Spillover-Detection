@@ -43,19 +43,20 @@ docs/kararlar.md                    Veriyle ilgili kararlar ve gerekçeleri
 
 ## Ana veri
 
-`data/processed/artik_ff3_haftalik_1985.csv`: 49 sektörün haftalık, piyasa etkisi çıkarılmış (FF3) getirileri, 1985–2026. Bütün dosyalar ve kurallar için `data/processed/AI_CONTEXT.md`.
+Oynaklık deneylerinin ana yolu **ham veridir** (`data/raw/` günlük getiri, başlangıç 1969-07-01). `data/processed/artik_ff3_haftalik_1985.csv` (FF3 artıkları, 1985–2026) eski getiri hazırlığıdır; FF3/CAPM yalnız karşılaştırma satırıdır. Bütün dosyalar için `data/processed/AI_CONTEXT.md`.
 
 ## Ortak zaman ayrımı
 
-Bütün ekip aynı ayrımı kullanır (`configs/config.yaml → split`): **eğitim 1985–2012 · doğrulama 2013–2018 · test 2019–2026.**
+Bütün ekip aynı ayrımı kullanır (`configs/config.yaml → split`): **eğitim 1969-07–2012 · doğrulama 2013–2018 · test 2019–2026.** Varyant: eğitim 2015'te biter (`split_2015`); ana sonuç 2012'dir. Başlangıç tarihi tek yerden (`baslangic`) okunur.
 
 ```python
 from sektorgraf.config import load_config
 from sektorgraf.data.splits import load_processed, split
 
 cfg = load_config()
-artik = load_processed(cfg, "artik_ff3_haftalik_1985.csv")   # son kısmi hafta atılmış
-train, val, test = split(artik, cfg).values()
+df = load_processed(cfg, "49_sektor_haftalik_1983.csv")   # son kısmi hafta atılmış (eski getiri CSV'si)
+train, val, test = split(df, cfg).values()
+train15, val15, test15 = split(df, cfg, varyant="2015").values()
 ```
 
 ## Kurallar

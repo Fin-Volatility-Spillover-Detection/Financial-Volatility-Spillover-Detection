@@ -1,5 +1,9 @@
 # İş bölümü: Zero, AR, VAR, LSTM
 
+> **ESKİ SÖZLEŞME (15 Aralık 2026'da işaretlendi).** Bu belge FF3 artığı **getiri** tahmini içindi ve bu haliyle yürütülmedi.
+> Geçerli deney kuralları (ham veri, log RV hedefi, başlangıç 1969-07-01, ayrım, kriz ağırlığı) `CLAUDE.md` → Kurallar ve
+> `BASLANGIC.md` bölüm 3'tedir. Aşağıdaki dosya biçimi ve git düzeni örnek olarak okunabilir; girdi ve tarih satırları geçersizdir.
+
 > 3 kişilik ekip için. Her parça diğerlerinden **bağımsız** yürür: herkes aynı veriyi aynı şekilde okur,
 > tahminlerini aynı formatta bir dosyaya yazar, karşılaştırmayı tek bir ortak değerlendirme kodu yapar.
 > Ortak bağlam için önce `BASLANGIC.md`.

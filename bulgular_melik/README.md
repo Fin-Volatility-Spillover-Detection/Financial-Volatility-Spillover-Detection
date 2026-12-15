@@ -54,7 +54,7 @@ Makalelerden alınan **GHAR, GNNHAR ve STG-Spillover** graf modelleri de HAR'ı 
 
 ## Kurallar (bütün analizlerde)
 
-- **Ayrım `configs/config.yaml` ile aynı:** eğitim 1985–2012, doğrulama 2013–2018, test 2019–2026. Test dönemine ayar seçerken bakılmadı.
+- **Ayrım `configs/config.yaml` ile aynı:** eğitim 2012'ye kadar, doğrulama 2013–2018, test 2019–2026. Başlangıç: eski FF3 çalışmalarında 1985 (işlenmiş CSV'ler), `oynaklik_anlamlilik_testleri/` altındaki ham veri çalışmalarında config'teki `baslangic` (1969-07-01; ilk koşular 1970-07'ydi). Eski FF3 sonuçları geçerli ana sonuç değildir. Test dönemine ayar seçerken bakılmadı.
 - **Diebold–Yılmaz modele girdi olarak verilmedi.** Yalnızca karşılaştırma ve yorum için kullanıldı.
 - **ADS modele girdi olarak verilmedi.** Yalnızca haftaları etiketlemek için kullanıldı. Testte rejime göre çalışan modelde o gün bilinen sürüm kullanıldı.
 - **Bulgular plasebo testi, iki yarı arasında kararlılık testi ve gerektiğinde güç kontrolüyle sınandı.**
