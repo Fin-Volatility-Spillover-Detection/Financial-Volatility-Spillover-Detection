@@ -1,11 +1,41 @@
-# İşlenmiş veriyi üretme ayarları (scripts/00_build_processed_data.py).
-# Veri birimi yüzde: 0.45 = %0,45. Bileşik getiri hesaplarken 100'e bölün.
+# Ayarlar. Veri birimi yüzde: 0.45 = %0,45. Bileşik getiri hesaplarken 100'e bölün.
 
 paths:
   sectors: data/raw/49_sektor_gunluk_getiri_temiz.csv
   ff3: data/raw/ff3_daily_clean.csv
   processed: data/processed
+  kriz_haftalik: crisis_labels_v0/data/labels/weekly_crisis_labels_v0.csv   # Alperen'in v0 etiketleri (doğrulanmamış)
+  kriz_araliklari: crisis_labels_v0/data/labels/crisis_intervals_v0.csv
+  olay_listesi: crisis_labels_v0/data/merged/events_merged.csv
 
+# --- DENEYLER (oynaklık tahmini) ---------------------------------------------------------------------
+# Bütün deneylerin TEK başlangıç tarihi: 49 sektörün hepsinin günlük verisi olan ilk gün.
+# Hiçbir deney betiğinde tarih elle yazılmaz; config.py bunu split["train"][0]'a yazar.
+# FF3 / CAPM artıkları 252 günlük ısınma ister: artık tabanlı satırlar, ilk geçerli artık gününden başlar
+# (yaklaşık 1970-06). Ham getiri / ham oynaklık satırları tam bu tarihten başlar.
+baslangic: "1969-07-01"
+veri_sonu: "2026-09-30"   # son kısmi dönem (haftalık/2 haftalık) bu tarihte biter, atılır
+
+deney:
+  faktor_isinma: [252, 200]   # FF3/CAPM günlük kayan pencere: [uzunluk, en az gözlem]
+  agirliklar: [1, 2, 3, 5]    # kriz haftası kayıp ağırlığı W; 1 = ağırlıksız. Seçim sadece doğrulamada
+
+# Ortak zaman ayrımı (ana sonuç). Zaman sırasına göre, karıştırmadan. Test dönemine ayar seçerken bakılmaz.
+# Ayarlar (W, gecikme, ceza vb.) doğrulamada seçilir; sonra model eğitim + doğrulamada yeniden fit edilir.
+split:
+  train_son: "2012-12-31"                # eğitim: baslangic .. train_son
+  val:  ["2013-01-01", "2018-12-31"]     # doğrulama: ayar seçimi
+  test: ["2019-01-01", "2026-09-30"]     # test: her model için bir kez açılır
+
+# Varyant: eğitim 2015'te biter. Doğrulama 2016–2018'e kısalır, test aynı. Ana sonuç yukarıdaki ayrımdır.
+split_2015:
+  train_son: "2015-12-31"
+  val:  ["2016-01-01", "2018-12-31"]
+  test: ["2019-01-01", "2026-09-30"]
+
+# --- ESKİ GETİRİ HAZIRLIĞI (Zero / AR / VAR; scripts/00_build_processed_data.py) --------------------
+# data/processed/ altındaki *_1983 / *_1985 CSV'leri bu bölümden üretilir. Oynaklık deneylerinin
+# başlangıcı DEĞİLDİR (onu yukarıdaki `baslangic` belirler); oynaklık deneyleri bu CSV'leri okumaz.
 data_prep:
   raw_start: "1983-01-01"       # ham birleştirilmiş dosyaların başlangıcı
   analysis_start: "1985-01-01"  # artık / beta / oynaklık dosyalarının başlangıcı
@@ -15,10 +45,3 @@ data_prep:
     haftalik: [104, 84]         # 2 yıl
     2haftalik: [52, 42]         # 2 yıl
     aylik: [60, 48]             # 5 yıl
-
-# Ortak zaman ayrımı: bütün ekip bu tarihleri kullanır (src/sektorgraf/data/splits.py).
-# Zaman sırasına göre, karıştırmadan. Test dönemine ayar seçerken bakılmaz.
-split:
-  train: ["1985-01-01", "2012-12-31"]   # eğitim (1987, dot-com, 2008 krizleri dahil)
-  val:   ["2013-01-01", "2018-12-31"]   # doğrulama: ayar (hiperparametre) seçimi
-  test:  ["2019-01-01", "2026-09-30"]   # test (2020, 2022, 2025 krizleri dahil)

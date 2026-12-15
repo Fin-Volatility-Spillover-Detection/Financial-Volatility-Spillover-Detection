@@ -26,7 +26,10 @@ def load_processed(cfg, filename: str, drop_last_partial: bool = True) -> pd.Dat
     return df
 
 
-def split(df: pd.DataFrame, cfg) -> dict[str, pd.DataFrame]:
-    """Tabloyu config'teki tarihlere göre eğitim / doğrulama / test olarak böler."""
-    s = cfg["split"]
+def split(df: pd.DataFrame, cfg, varyant: str | None = None) -> dict[str, pd.DataFrame]:
+    """Tabloyu config'teki tarihlere göre eğitim / doğrulama / test olarak böler.
+
+    varyant=None: ana ayrım (eğitim 2012'ye kadar). varyant="2015": eğitimin 2015'te bittiği ayrım.
+    """
+    s = cfg["split"] if varyant is None else cfg[f"split_{varyant}"]
     return {p: df.loc[s[p][0] : s[p][1]] for p in PARTS}
