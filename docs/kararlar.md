@@ -17,7 +17,7 @@ Ayrıntılı veri sözlüğü: `data/processed/AI_CONTEXT.md`.
 
 ## Ön işleme
 
-9. **Ana veri FF3 artıkları, ham getiri değil.** Ham veride sektörler arası ortalama korelasyon 0,54, FF3 artıklarında 0,03 (haftalık). Ortak piyasa hareketi çıkarılmazsa sektörler birbirini etkiliyormuş gibi görünür. (Günlük ön denemede ham Granger grafında 868, CAPM sonrası 58 kenar vardı.)
+9. **(15 Aralık 2026'da değişti: oynaklık deneylerinde ana yol HAM veridir; FF3/CAPM yalnız karşılaştırma satırı. Aşağıdaki gerekçe eski getiri hazırlığı için geçerlidir.) Ana veri FF3 artıkları, ham getiri değil.** Ham veride sektörler arası ortalama korelasyon 0,54, FF3 artıklarında 0,03 (haftalık). Ortak piyasa hareketi çıkarılmazsa sektörler birbirini etkiliyormuş gibi görünür. (Günlük ön denemede ham Granger grafında 868, CAPM sonrası 58 kenar vardı.)
 10. **Betalar kayan pencereyle, sadece geçmişten.** Haftalık 104 hafta, 2 haftalık 52 dönem, aylık 60 ay, günlük 252 gün. t döneminin betası [t − pencere, t − 1] aralığından tahmin ediliyor. Look-ahead yok (`tests/test_aggregate.py`).
 11. **FF3 seçildi, CAPM varsayılan olarak üretilmiyor.** FF3, CAPM'nin piyasa etkisini zaten içeriyor ve ek olarak küçük şirket (SMB) ve value/growth (HML) etkilerini çıkarıyor. CAPM artıkları gerekirse: `00_build_processed_data.py --capm`.
 12. **Oynaklık serisi:** Günlük FF3 artıklarının dönem içi kareleri toplamı (gerçekleşen varyans, %²). Haftalık, 2 haftalık ve aylık.
@@ -39,3 +39,4 @@ Ayrıntılı veri sözlüğü: `data/processed/AI_CONTEXT.md`.
 - CAPM önce her seferinde üretiliyordu, isteğe bağlı oldu.
 - Eski `scripts/01_make_residuals.py` kaldırıldı, yerini `00_build_processed_data.py` aldı.
 - Henüz başlanmamış analiz aşamasına ait taslak kod ve kararlar repodan çıkarıldı; repo şu an sadece veri hazırlığını içeriyor.
+- **15 Aralık 2026 (deney kuralları):** hedef log RV; ana yol ham veri; tek başlangıç `configs/config.yaml → baslangic` = 1969-07-01 (49 sektörün hepsinin verisi olan ilk gün); ayrım eğitim 2012'ye kadar / doğrulama 2013–2018 / test 2019 sonrası, ek varyant eğitim 2015'e kadar (doğrulama 2016–2018); ayar yalnız doğrulamada, test her model için bir kez; HAR gecikmesi 1/4/13 ve 1/4/52 ayrı raporlanır; kriz etiketi yalnız kayıp ağırlığı ve kırılım. `data/processed/` üretim kuralları DEĞİŞMEDİ (eski getiri hazırlığı 1985'ten başlamaya devam ediyor).
