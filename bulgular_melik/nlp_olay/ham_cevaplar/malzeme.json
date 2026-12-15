@@ -1,0 +1,6 @@
+[
+{"olay_id": "phillips_pasadena_1989", "ad": "Phillips Petroleum chemical plant explosion in Pasadena, Texas", "baslangic": "1989-10-23", "bitis": "", "tur": "kaza_felaket", "kapsam": "birkac_sektor", "sektorler": ["Chems", "Oil"], "kaynak_grup": "malzeme", "aciklama": "Explosion at the Houston Chemical Complex kills 23 workers; polyethylene supply disrupted."},
+{"olay_id": "firestone_recall_2000", "ad": "Bridgestone/Firestone tire recall", "baslangic": "2000-08-09", "bitis": "", "tur": "sirket_skandal_iflas", "kapsam": "birkac_sektor", "sektorler": ["Rubbr", "Autos"], "kaynak_grup": "malzeme", "aciklama": "Firestone recalls 6.5 million tires linked to Ford Explorer rollovers."},
+{"olay_id": "wr_grace_bankruptcy_2001", "ad": "W. R. Grace files for bankruptcy over asbestos claims", "baslangic": "2001-04-02", "bitis": "", "tur": "sirket_skandal_iflas", "kapsam": "tek_grup", "sektorler": ["Chems"], "kaynak_grup": "malzeme", "aciklama": "Chemical maker seeks Chapter 11 protection from asbestos litigation."},
+{"olay_id": "epa_pfas_proposal_2023", "ad": "EPA proposes first national drinking water limits for PFAS", "baslangic": "2023-03-14", "bitis": "", "tur": "duzenleme_hukuk", "kapsam": "tek_grup", "sektorler": ["Chems"], "kaynak_grup": "malzeme", "aciklama": "EPA proposes enforceable limits for six 'forever chemicals'; liability for PFAS makers grows."}
+]

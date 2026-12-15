@@ -1,0 +1,5 @@
+[
+{"olay_id": "owens_corning_bankruptcy_2000", "ad": "Owens Corning files for bankruptcy over asbestos claims", "baslangic": "2000-10-05", "bitis": "", "tur": "sirket_skandal_iflas", "kapsam": "tek_grup", "sektorler": ["BldMt"], "kaynak_grup": "insaat", "aciklama": "Building materials maker files for Chapter 11 under asbestos litigation; part of an asbestos bankruptcy wave."},
+{"olay_id": "softwood_lumber_duties_2017", "ad": "US imposes duties on Canadian softwood lumber", "baslangic": "2017-04-24", "bitis": "", "tur": "ticaret_politikasi", "kapsam": "tek_grup", "sektorler": ["BldMt", "Cnstr"], "kaynak_grup": "insaat", "aciklama": "Commerce Department announces countervailing duties of up to 24% on Canadian softwood lumber."},
+{"olay_id": "infrastructure_act_2021", "ad": "Infrastructure Investment and Jobs Act signed", "baslangic": "2021-11-15", "bitis": "", "tur": "duzenleme_hukuk", "kapsam": "tek_grup", "sektorler": ["Cnstr", "BldMt"], "kaynak_grup": "insaat", "aciklama": "$1.2 trillion infrastructure law signed."}
+]

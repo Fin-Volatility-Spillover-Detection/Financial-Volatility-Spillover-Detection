@@ -1,0 +1,9 @@
+panel,h,model,parca,hafta,oran_M2,oran_iT,karsilastirma,oran_karsi,p_vs_karsi,oran_plasebo,p_vs_plasebo
+12grup,1,iT+sent,val,313,0.93829,0.99747,iT,0.99747,0.24765,0.99481,0.16436
+12grup,1,iT+sent,tum,404,0.96581,1.00257,iT,1.00257,0.76993,1.00406,0.81669
+12grup,1,iT+sent,kriz,86,0.97078,1.00643,iT,1.00643,0.80694,1.00715,0.77932
+12grup,1,iT+sent,normal,318,0.96397,1.00114,iT,1.00114,0.61108,1.00291,0.71436
+12grup,1,iT+sent+emb,val,313,0.93644,0.99551,iT+emb_ikisi,0.99577,0.11634,0.99331,0.12644
+12grup,1,iT+sent+emb,tum,404,0.96228,0.99891,iT+emb_ikisi,0.99803,0.25154,1.00098,0.60420
+12grup,1,iT+sent+emb,kriz,86,0.95093,0.98584,iT+emb_ikisi,0.99598,0.27438,1.00202,0.58168
+12grup,1,iT+sent+emb,normal,318,0.96649,1.00376,iT+emb_ikisi,0.99878,0.35839,1.00060,0.56121

@@ -1,0 +1,32 @@
+  [12grup h=1] iT (0.1 dk)
+  [12grup h=1] iT+emb_ortak (0.3 dk)
+  [12grup h=1] iT+emb_ortak|plasebo (0.4 dk)
+  [12grup h=1] iT+emb_sektor (0.5 dk)
+  [12grup h=1] iT+emb_sektor|plasebo (0.6 dk)
+  [12grup h=1] iT+emb_ikisi (0.7 dk)
+  [12grup h=1] iT+emb_ikisi|plasebo (0.9 dk)
+ panel  h         model       parca  hafta  QLIKE  oran_M2  oran_iT  p_vs_M2  p_vs_iT  oran_plasebo  p_vs_plasebo
+12grup  1            M2         val    313 0.2315   1.0000   1.0631      NaN      NaN           NaN           NaN
+12grup  1            M2         tum    404 0.2468   1.0000   1.0381      NaN      NaN           NaN           NaN
+12grup  1            M2        kriz     86 0.3134   1.0000   1.0367      NaN      NaN           NaN           NaN
+12grup  1            M2      normal    318 0.2288   1.0000   1.0386      NaN      NaN           NaN           NaN
+12grup  1            iT         val    313 0.2178   0.9407   1.0000   0.0000      NaN           NaN           NaN
+12grup  1            iT         tum    404 0.2378   0.9633   1.0000   0.0005      NaN           NaN           NaN
+12grup  1            iT        kriz     86 0.3023   0.9646   1.0000   0.0695      NaN           NaN           NaN
+12grup  1            iT      normal    318 0.2203   0.9629   1.0000   0.0012      NaN           NaN           NaN
+12grup  1  iT+emb_ortak         val    313 0.2172   0.9382   0.9973   0.0000   0.1703        0.9966        0.2128
+12grup  1  iT+emb_ortak         tum    404 0.2380   0.9642   1.0009   0.0011   0.6046        0.9935        0.1004
+12grup  1  iT+emb_ortak        kriz     86 0.2980   0.9508   0.9857   0.0392   0.0526        0.9829        0.0981
+12grup  1  iT+emb_ortak      normal    318 0.2217   0.9692   1.0066   0.0049   0.9764        0.9974        0.2950
+12grup  1  iT+emb_ortak sektor_olay    184 0.2713   0.9229   0.9877      NaN   0.0971           NaN           NaN
+12grup  1 iT+emb_sektor         val    313 0.2177   0.9402   0.9995   0.0000   0.3540        1.0001        0.5327
+12grup  1 iT+emb_sektor         tum    404 0.2379   0.9638   1.0004   0.0007   0.5736        0.9984        0.0926
+12grup  1 iT+emb_sektor        kriz     86 0.3026   0.9653   1.0008   0.0651   0.5405        0.9912        0.0019
+12grup  1 iT+emb_sektor      normal    318 0.2204   0.9632   1.0003   0.0022   0.5830        1.0011        0.8318
+12grup  1 iT+emb_sektor sektor_olay    184 0.2677   0.9106   0.9745      NaN   0.0313           NaN           NaN
+12grup  1  iT+emb_ikisi         val    313 0.2177   0.9404   0.9997   0.0000   0.4665        1.0005        0.5540
+12grup  1  iT+emb_ikisi         tum    404 0.2380   0.9642   1.0009   0.0004   0.6242        0.9946        0.1048
+12grup  1  iT+emb_ikisi        kriz     86 0.2993   0.9548   0.9898   0.0245   0.0168        0.9841        0.0739
+12grup  1  iT+emb_ikisi      normal    318 0.2214   0.9677   1.0050   0.0026   0.9378        0.9985        0.3624
+12grup  1  iT+emb_ikisi sektor_olay    184 0.2694   0.9161   0.9805      NaN   0.0921           NaN           NaN
+Bitti: 0.9 dk

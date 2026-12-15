@@ -1,0 +1,12 @@
+  [12grup h=4] kaydirma=0 (2.8 dk)
+  [12grup h=4] kaydirma=52 (3.7 dk)
+ panel  h       model  parca  hafta  oran_M2  oran_iT karsilastirma  oran_karsi  p_vs_karsi  oran_plasebo  p_vs_plasebo
+12grup  4     iT+sent    val    313   0.8718   0.9927            iT      0.9927      0.2125        0.9891        0.1717
+12grup  4     iT+sent    tum    404   0.9222   0.9807            iT      0.9807      0.0672        0.9547        0.0459
+12grup  4     iT+sent   kriz    101   0.9448   0.9760            iT      0.9760      0.1371        0.9378        0.1012
+12grup  4     iT+sent normal    303   0.9020   0.9851            iT      0.9851      0.1295        0.9711        0.0656
+12grup  4 iT+sent+emb    val    313   0.8744   0.9957  iT+emb_ikisi      0.9925      0.1688        0.9753        0.0343
+12grup  4 iT+sent+emb    tum    404   0.9002   0.9573  iT+emb_ikisi      0.9850      0.0718        0.9690        0.0100
+12grup  4 iT+sent+emb   kriz    101   0.8942   0.9238  iT+emb_ikisi      0.9899      0.1491        0.9734        0.0686
+12grup  4 iT+sent+emb normal    303   0.9056   0.9890  iT+emb_ikisi      0.9807      0.1309        0.9650        0.0342
+Bitti: 3.7 dk

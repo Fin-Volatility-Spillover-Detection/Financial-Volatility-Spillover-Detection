@@ -1,0 +1,12 @@
+  [49sektor h=4] kaydirma=0 (6.3 dk)
+  [49sektor h=4] kaydirma=52 (9.0 dk)
+   panel  h       model  parca  hafta  oran_M2  oran_iT karsilastirma  oran_karsi  p_vs_karsi  oran_plasebo  p_vs_plasebo
+49sektor  4     iT+sent    val    313   0.9007   0.9980            iT      0.9980      0.1900        0.9965        0.2024
+49sektor  4     iT+sent    tum    404   0.9256   0.9933            iT      0.9933      0.0544        0.9715        0.0093
+49sektor  4     iT+sent   kriz    101   0.9330   0.9977            iT      0.9977      0.3498        0.9617        0.0680
+49sektor  4     iT+sent normal    303   0.9209   0.9905            iT      0.9905      0.0540        0.9779        0.0113
+49sektor  4 iT+sent+emb    val    313   0.9018   0.9992  iT+emb_ikisi      0.9992      0.3792        0.9986        0.3279
+49sektor  4 iT+sent+emb    tum    404   0.9259   0.9936  iT+emb_ikisi      0.9909      0.0926        0.9844        0.1392
+49sektor  4 iT+sent+emb   kriz    101   0.9212   0.9850  iT+emb_ikisi      0.9845      0.1537        0.9643        0.1457
+49sektor  4 iT+sent+emb normal    303   0.9289   0.9990  iT+emb_ikisi      0.9950      0.1730        0.9975        0.3408
+Bitti: 9.0 dk

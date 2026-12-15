@@ -1,0 +1,185 @@
+opec_market_share_1985|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=OPEC+Geneva+December+1985+market+share|no page states a Dec 1985 Geneva OPEC meeting
+firrea_1989|dogru||https://en.wikipedia.org/wiki/Financial_Institutions_Reform,_Recovery,_and_Enforcement_Act_of_1989|"Signed into law by President George H. W. Bush on August 9, 1989"
+hurricane_andrew_1992|dogru||https://en.wikipedia.org/wiki/Hurricane_Andrew|"making landfall in Florida on Elliott Key and then Homestead on August 24"
+telecom_act_1996|dogru||https://en.wikipedia.org/wiki/Telecommunications_Act_of_1996|"signed into law by President Bill Clinton on February 8, 1996"
+russia_default_1998|dogru||https://en.wikipedia.org/wiki/1998_Russian_financial_crisis|"began in Russia on 17 August 1998" (search snippet)
+engle_verdict_2000|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Engle+v.+R.J.+Reynolds|no Engle verdict page found
+enron_2001|dogru||https://en.wikipedia.org/wiki/Enron_scandal|Oct 16, 2001 (model summary); $1.2B equity verbatim
+iraq_war_2003|dogru||https://en.wikipedia.org/wiki/2003_invasion_of_Iraq|"The invasion began on 20 March 2003" (search snippet)
+bp_texas_city_2005|dogru||https://en.wikipedia.org/wiki/Texas_City_refinery_explosion|"On 23 March 2005" (search snippet)
+westland_beef_recall_2008|dogru||https://en.wikipedia.org/w/index.php?search=2008+beef+recall+Hallmark+Westland|"February 17, 2008" with "143 million pounds" (search snippet)
+chrysler_bankruptcy_2009|dogru||https://en.wikipedia.org/w/index.php?search=Chrysler+Chapter+11+bankruptcy+2009|"petition for bankruptcy on April 30, 2009" (search snippet)
+volcanic_ash_2010|dogru||https://en.wikipedia.org/wiki/2010_eruptions_of_Eyjafjallaj%C3%B6kull|eruption began 20 March; ash-cloud phase that closed airspace began 14 April
+tohoku_earthquake_2011|dogru||https://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami|"On 11 March 2011, at 14:46:24 local time"
+taper_tantrum_2013|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Bernanke+May+22+2013+taper|page gives 19 June 2013; no May 22 testimony
+vw_dieselgate_2015|dogru||https://en.wikipedia.org/wiki/Volkswagen_emissions_scandal|EPA notice of violation September 2015; 18 Sept per summary
+softwood_lumber_duties_2017|dogru||https://en.wikipedia.org/wiki/Canada%E2%80%93United_States_softwood_lumber_dispute|"On April 24, 2017, U.S. Commerce Secretary Wilbur Ross said his agency will impose"
+cambridge_analytica_2018|dogrulanamadi||https://en.wikipedia.org/wiki/Cambridge_Analytica|page gives only "In March 2018"
+abqaiq_attack_2019|dogru||https://en.wikipedia.org/wiki/Abqaiq%E2%80%93Khurais_attack|infobox "Date 14 September 2019"
+ever_given_2021|dogru||https://en.wikipedia.org/wiki/Ever_Given|"On 23 March 2021 ... ran aground in the Suez Canal"
+ira_drug_negotiation_2022|dogru||https://en.wikipedia.org/wiki/Inflation_Reduction_Act_of_2022|"Signed into law by President Joe Biden on August 16, 2022"
+bud_light_boycott_2023|dogru||https://en.wikipedia.org/wiki/Bud_Light_boycott|"On April 1, 2023, as part of a larger campaign"
+alaska_door_plug_2024|dogru||https://en.wikipedia.org/wiki/Alaska_Airlines_Flight_1282|infobox "Date January 5, 2024"
+liberation_day_tariffs_2025|dogru||https://en.wikipedia.org/wiki/Liberation_Day_tariffs|"announced a broad package of import duties on April 2, 2025"
+ai_agents_software_selloff_2026|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Anthropic+Claude+Cowork+launch+2026|2026-02-03 not found; snippet mentions 24 February reports
+challenger_1986|dogru||https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster|"On January 28, 1986, Space Shuttle Challenger broke apart"
+phillips_pasadena_1989|dogru||https://en.wikipedia.org/wiki/Phillips_disaster_of_1989|"On 23 October 1989 at approximately 1:05 PM"
+jack_in_the_box_1993|dogru||https://en.wikipedia.org/wiki/1992%E2%80%931993_Jack_in_the_Box_E._coli_outbreak|"On January 18, 1993, the DOH announced the source"
+bse_vcjd_uk_1996|dogrulanamadi||https://en.wikipedia.org/wiki/Variant_Creutzfeldt-Jakob_disease|no 1996 announcement day found
+ltcm_rescue_1998|dogru||https://en.wikipedia.org/wiki/Long-Term_Capital_Management|"an agreement on September 23, 1998, among 14 financial institutions"
+firestone_recall_2000|dogru||https://en.wikipedia.org/w/index.php?search=Firestone+tire+recall+2000|"On August 9, 2000, Firestone issued a recall covering 6.5 million" (snippet)
+kmart_bankruptcy_2002|dogru||https://en.wikipedia.org/wiki/Kmart|Chapter 11 filing 2002; exact date from model summary
+bse_canada_2003|dogru||https://en.wikipedia.org/wiki/2003_in_Canada|"May 20 – An Alberta cow is found to have been infected" (snippet)
+hurricane_katrina_2005|dogru||https://en.wikipedia.org/wiki/Hurricane_Katrina|"landfalls on August 29 near Buras-Triumph, Louisiana"
+bear_stearns_2008|dogru||https://en.wikipedia.org/wiki/Bear_Stearns|infobox "Defunct March 16, 2008"
+stress_test_results_2009|dogru||https://en.wikipedia.org/wiki/2009_Supervisory_Capital_Assessment_Program|"The results of the tests were released on May 7, 2009"
+deepwater_horizon_2010|dogru||https://en.wikipedia.org/wiki/Deepwater_Horizon_oil_spill|"Beginning on 20 April 2010, an explosion"
+budget_control_act_2011|dogru||https://en.wikipedia.org/wiki/Budget_Control_Act_of_2011|"signed into law ... on August 2, 2011"
+gm_ignition_recall_2014|duzeltildi|2014-02-07|https://en.wikipedia.org/wiki/General_Motors_ignition_switch_recalls|"The first recall was announced on February 7, 2014"
+drug_price_gouging_2015|dogrulanamadi||https://en.wikipedia.org/wiki/Turing_Pharmaceuticals|Daraprim hike September 2015; no Clinton date found
+amazon_whole_foods_2017|dogrulanamadi||https://en.wikipedia.org/wiki/Whole_Foods_Market|"In June 2017, Amazon announced"; day not stated
+us_china_tariffs_2018|dogru||https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war|"March 22: Trump asked the" USTR (summary)
+uaw_gm_strike_2019|duzeltildi|2019-09-15|https://en.wikipedia.org/wiki/2019_General_Motors_strike|"The 2019 General Motors strike began September 15, 2019"
+infrastructure_act_2021|dogru||https://en.wikipedia.org/wiki/Infrastructure_Investment_and_Jobs_Act|"signed into law ... on November 15, 2021"
+chip_export_controls_2022|dogru||https://en.wikipedia.org/w/index.php?search=October+7+2022+export+controls+China|"Effective October 7, 2022 ... new export controls" (snippet)
+opec_surprise_cut_2023|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=OPEC+April+2023+cut|no page found
+nycb_2024|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=New+York+Community+Bancorp+January+2024|no page found
+nvidia_h20_license_2025|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Nvidia+H20+export+license+April+2025|H20 "banned in April 2025"; no day
+tylenol_1986|dogrulanamadi||https://en.wikipedia.org/wiki/Chicago_Tylenol_murders|only "Three more deaths occurred in 1986"
+berlin_wall_1989|dogru||https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall|infobox "Date 9 November 1989"
+sumitomo_epoxy_fire_1993|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Sumitomo+Chemical+epoxy+explosion|no page found
+bre_x_fraud_1997|dogrulanamadi||https://en.wikipedia.org/wiki/Bre-X|Freeport received results March 10, 1997; public date unclear
+tobacco_msa_1998|dogrulanamadi||https://en.wikipedia.org/wiki/Tobacco_Master_Settlement_Agreement|"entered on November 23, 1998"; announcement date unclear
+owens_corning_bankruptcy_2000|dogrulanamadi||https://en.wikipedia.org/wiki/Owens_Corning|year only
+global_crossing_2002|dogru||https://en.wikipedia.org/wiki/Global_Crossing|CNN "Global files for bankruptcy" dated January 28, 2002
+northeast_blackout_2003|dogru||https://en.wikipedia.org/wiki/Northeast_blackout_of_2003|"on Thursday, August 14, 2003"
+delta_northwest_bankruptcy_2005|dogru||https://en.wikipedia.org/wiki/Northwest_Airlines|"on September 14, 2005" (Delta filed same day)
+fannie_freddie_2008|dogru||https://en.wikipedia.org/w/index.php?search=Fannie+Mae+Freddie+Mac+conservatorship+2008|"On September 7, 2008, Fannie Mae and Freddie Mac" (snippet)
+gm_bankruptcy_2009|dogru||https://en.wikipedia.org/wiki/General_Motors_Chapter_11_reorganization|"on June 1, 2009, at approximately 8:00 am EDT"
+greek_bailout_2010|dogru||https://en.wikipedia.org/w/index.php?search=First+Greek+bailout+2010|"On 2 May 2010, the IMF, Papandreou" (snippet; article also says 3 May)
+sp_us_downgrade_2011|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=S%26P+US+downgrade+2011|"Friday night credit rating downgrade"; no date
+corinthian_colleges_2014|dogrulanamadi||https://en.wikipedia.org/wiki/Corinthian_Colleges|shutdown agreement July 3, 2014; no June 19 statement
+chipotle_ecoli_2015|dogru||https://en.wikipedia.org/w/index.php?search=Chipotle+E.+coli+2015|NBC citation dated October 31, 2015
+aca_repeal_fails_2017|dogrulanamadi||https://en.wikipedia.org/wiki/Efforts_to_repeal_the_Affordable_Care_Act|introduced July 27, 2017; defeat date not given
+china_soybean_tariff_2018|dogru||https://en.wikipedia.org/w/index.php?search=China+25%25+tariffs+soybeans+2018|"April 4 China announces 25% tariffs on 106 US Products"
+covid19_2020|duzeltildi|2020-01-20|https://en.wikipedia.org/wiki/COVID-19_pandemic_in_the_United_States|"The first American case of COVID-19 was reported on January 20"
+avian_flu_2022|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=avian+influenza+Indiana+turkey+February+2022|no page found
+ftx_collapse_2022|duzeltildi|2022-11-09|https://en.wikipedia.org/wiki/Bankruptcy_of_FTX|"On 9 November, FTX's website said that it was not processing withdrawals"
+first_republic_2023|dogru||https://en.wikipedia.org/w/index.php?search=First+Republic+Bank+seized+2023|citation "First Republic Bank Is Seized ... Sold to JPMorgan Chase" dated May 1, 2023
+crowdstrike_outage_2024|dogru||https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages|"On 19 July 2024 ... CrowdStrike distributed a faulty update"
+us_china_geneva_truce_2025|dogru||https://en.wikipedia.org/w/index.php?search=Geneva+US+China+tariff+May+2025|"On May 12, the United States and China announced"
+japan_chip_sanctions_1987|dogrulanamadi||https://en.wikipedia.org/wiki/Ministry_of_International_Trade_and_Industry|100 percent tariff in 1987; no day
+drexel_bankruptcy_1990|dogru||https://en.wikipedia.org/wiki/Drexel_Burnham_Lambert|filed for Chapter 11 the night of February 13
+clinton_health_plan_1993|dogru||https://en.wikipedia.org/wiki/Clinton_health_care_plan_of_1993|"joint session of the U.S. Congress on September 22, 1993"
+tobacco_deal_1997|dogru||https://en.wikipedia.org/wiki/Mike_Moore_(American_politician)|"announced a settlement was reached in a press conference on June 20"
+uk_gold_sales_1999|dogru||https://en.wikipedia.org/wiki/Gold_reserves_of_the_United_Kingdom|citations dated 7 May 1999 (Independent, BBC)
+california_blackouts_2001|dogru||https://en.wikipedia.org/wiki/California_energy_crisis|"January 17, 2001 Governor Davis declares a state of emergency"
+steel_safeguard_tariffs_2002|dogru||https://en.wikipedia.org/wiki/2002_United_States_steel_tariff|"On March 5, 2002, George W. Bush placed tariffs on imported steel"
+steel_tariffs_lifted_2003|dogru||https://en.wikipedia.org/wiki/2002_United_States_steel_tariff|"were lifted by Bush on December 4, 2003"
+spinach_ecoli_2006|dogru||https://en.wikipedia.org/wiki/2006_North_American_E._coli_outbreak_in_spinach|"First reported September 14, 2006"
+lehman_2008|dogru||https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers|"filed for Chapter 11 ... on Monday, September 15, 2008"
+tobacco_fda_act_2009|dogru||https://en.wikipedia.org/wiki/Family_Smoking_Prevention_and_Tobacco_Control_Act|"signed into law ... on June 22, 2009"
+flash_crash_2010|dogru||https://en.wikipedia.org/wiki/2010_flash_crash|"flash crash of May 6, 2010"
+thailand_floods_2011|dogrulanamadi||https://en.wikipedia.org/wiki/2011_Thailand_floods|floods 25 July 2011 – 16 January 2012; industrial estate flooding date not checked
+ebola_us_2014|dogru||https://en.wikipedia.org/wiki/Ebola_virus_cases_in_the_United_States|"On September 30, 2014, the CDC announced"
+peabody_bankruptcy_2016|dogru||https://en.wikipedia.org/wiki/Peabody_Energy|"filed for Chapter 11 bankruptcy protection on April 13, 2016"
+hurricane_harvey_2017|dogru||https://en.wikipedia.org/wiki/Hurricane_Harvey|landfall 03:00 UTC August 26 = evening of August 25 local time
+amazon_pillpack_2018|dogru||https://en.wikipedia.org/wiki/PillPack|reference dated June 28, 2018 (TechCrunch)
+oil_price_war_2020|duzeltildi|2020-03-08|https://en.wikipedia.org/wiki/2020_Russia%E2%80%93Saudi_Arabia_oil_price_war|"On 8 March 2020, Saudi Arabia announced unexpected price discounts"
+russia_ukraine_2022|dogru||https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine|"On 24 February 2022, Russia invaded Ukraine"
+chatgpt_launch_2022|dogru||https://en.wikipedia.org/wiki/ChatGPT|"Released on November 30, 2022"
+wga_strike_2023|dogru||https://en.wikipedia.org/wiki/2023_Writers_Guild_of_America_strike|infobox "May 2 – September 27, 2023"
+boeing_machinists_strike_2024|dogru||https://en.wikipedia.org/wiki/2024_Boeing_machinists%27_strike|"The strike began on September 13"
+mfn_drug_pricing_2025|dogru||https://en.wikipedia.org/wiki/Prescription_drug_prices_in_the_United_States|"On May 12, 2025, Trump signed an Executive Order"
+black_monday_1987|dogru||https://en.wikipedia.org/wiki/Black_Monday_(1987)|infobox "Date: October 19, 1987"
+iraq_invades_kuwait_1990|dogru||https://en.wikipedia.org/wiki/Iraqi_invasion_of_Kuwait|"began on 2 August 1990"
+northridge_earthquake_1994|dogru||https://en.wikipedia.org/wiki/1994_Northridge_earthquake|"on January 17, 1994, at 04:30:55 PST"
+asian_crisis_1997|dogru||https://en.wikipedia.org/wiki/1997_Asian_financial_crisis|"Originating in Thailand on 2 July"
+taiwan_earthquake_1999|dogru||https://en.wikipedia.org/wiki/1999_Jiji_earthquake|"on September 21, 1999, at 01:47:12 local time"
+wr_grace_bankruptcy_2001|dogru||https://en.wikipedia.org/wiki/Grace_(company)|April 2, 2001 filing (summary-derived)
+worldcom_fraud_2002|dogru||https://en.wikipedia.org/wiki/WorldCom_scandal|"On June 25, after confirming the amount of illicit entries"
+medicare_part_d_2003|dogru||https://en.wikipedia.org/wiki/Medicare_Prescription_Drug,_Improvement,_and_Modernization_Act|"signed by President George W. Bush on December 8, 2003"
+new_century_2007|duzeltildi|2007-03-08|https://en.wikipedia.org/wiki/New_Century_Financial|"On March 8 it announced it would stop accepting loan applications."
+aig_rescue_2008|dogru||https://en.wikipedia.org/wiki/American_International_Group|"liquidity crisis that began on September 16, 2008"
+cash_for_clunkers_2009|duzeltildi|2009-07-01|https://en.wikipedia.org/wiki/Car_Allowance_Rebate_System|"The program officially started on July 1, 2009"
+dodd_frank_2010|dogru||https://en.wikipedia.org/wiki/Dodd%E2%80%93Frank_Act|"signed by President Barack Obama on July 21, 2010"
+london_whale_2012|dogru||https://en.wikipedia.org/wiki/2012_JPMorgan_Chase_trading_loss|"On May 10, 2012, Dimon announced that there was a loss"
+opec_no_cut_2014|dogrulanamadi||https://en.wikipedia.org/wiki/2014%E2%80%932016_world_oil_market_chronology|page says "first week of December"; no 27 November
+brexit_vote_2016|dogru||https://en.wikipedia.org/wiki/Results_of_the_2016_United_Kingdom_European_Union_membership_referendum|"declared ... at 0720 BST on Friday 24 June 2016"
+opioid_emergency_2017|dogrulanamadi||https://en.wikipedia.org/wiki/Domestic_policy_of_the_first_Trump_administration|"In October 2017"; no day
+pge_wildfire_bankruptcy_2019|dogru||https://en.wikipedia.org/wiki/Pacific_Gas_and_Electric_Company|"on January 14, 2019, began the process of filing for bankruptcy" (summary)
+wti_negative_2020|dogru||https://en.wikipedia.org/wiki/West_Texas_Intermediate|"On April 20, 2020, WTI's May contract closed at -$37.63"
+lme_nickel_squeeze_2022|dogru||https://en.wikipedia.org/wiki/LME_Nickel|"On 8 March 2022, the LME suspended trading in all nickel contracts"
+east_palestine_2023|dogru||https://en.wikipedia.org/wiki/East_Palestine,_Ohio,_train_derailment|"On February 3, 2023, at 8:55 p.m. EST"
+lead_cables_2023|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=WSJ+lead+cables+2023|no page found
+ila_port_strike_2024|dogru||https://en.wikipedia.org/wiki/2024_United_States_port_strike|"The strike began at midnight EST on October 1, 2024"
+unitedhealth_ceo_exit_2025|dogrulanamadi||https://en.wikipedia.org/wiki/UnitedHealth_Group|page does not mention CEO exit
+alar_1989|dogru||https://en.wikipedia.org/wiki/Daminozide|"report on February 26, 1989"
+bank_of_new_england_1991|dogrulanamadi||https://en.wikipedia.org/wiki/Bank_of_New_England|"In January 1991 the FDIC seized"; no day
+fed_tightening_1994|dogru||https://en.wikipedia.org/wiki/1994_bond_market_crisis|FOMC February 3 and 4, 1994; release February 4, 1994
+fen_phen_withdrawal_1997|dogru||https://en.wikipedia.org/wiki/Fenfluramine|"15 September 1997" (FDA reference)
+washington_gold_agreement_1999|dogru||https://en.wikipedia.org/wiki/Washington_Agreement_on_Gold|"signed on 26 September 1999 in Washington, D.C."
+pge_bankruptcy_2001|dogru||https://en.wikipedia.org/wiki/Pacific_Gas_and_Electric_Company|"April 6, 2001" Chapter 11 (summary)
+united_airlines_bankruptcy_2002|dogru||https://en.wikipedia.org/wiki/UAL_Corporation|"On Dec. 9, UAL and its subsidiaries filed for Chapter 11"
+bse_us_2003|dogru||https://en.wikipedia.org/w/index.php?search=first+US+BSE+case+2003|"December 23, 2003" announcement (snippet)
+mattel_recall_2007|dogru||https://en.wikipedia.org/w/index.php?search=Mattel+lead+paint+recall+2007|"August 2, 2007" citation (snippet)
+tarp_2008|dogrulanamadi||https://en.wikipedia.org/wiki/Emergency_Economic_Stabilization_Act_of_2008|no signing date shown
+toyota_recall_2010|dogru||https://en.wikipedia.org/w/index.php?search=Toyota+recall+2010+accelerator|"21 January 2010" recall (snippet)
+forprofit_college_gao_2010|duzeltildi|2010-08-05|https://en.wikipedia.org/w/index.php?search=GAO+for-profit+college+2010|"August 5, 2010" Washington Post citation; hearing date not confirmed
+aca_scotus_2012|dogru||https://en.wikipedia.org/wiki/National_Federation_of_Independent_Business_v._Sebelius|"June 28, 2012: The Court announced its ruling"
+avian_flu_2015|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=2015+H5N2+outbreak|"In 2015, an outbreak of avian influenza subtype H5N2"; no day
+wells_fargo_accounts_2016|dogru||https://en.wikipedia.org/wiki/Wells_Fargo_cross-selling_scandal|"2016-09-08" CFPB fine citation (snippet)
+amazon_berkshire_jpm_health_2018|dogru||https://en.wikipedia.org/wiki/Haven_(healthcare_company)|"January 30, 2018" citation
+boeing_737max_2019|dogru||https://en.wikipedia.org/wiki/Ethiopian_Airlines_Flight_302|"March 10, 2019" (snippet)
+covid_vaccine_2020|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Pfizer+BioNTech+vaccine+efficacy+announcement|efficacy announcement day not shown
+fed_hikes_2022|dogru||https://en.wikipedia.org/w/index.php?search=Federal+Reserve+March+2022+rate+hike|"March 16, 2022" citation
+svb_2023|dogrulanamadi||https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank|SVB March 10 closure not shown in fetched text
+sag_aftra_strike_2023|dogru||https://en.wikipedia.org/wiki/2023_SAG-AFTRA_strike|"July 14 – November 9, 2023"
+deepseek_r1_2025|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=DeepSeek+R1|"In January 2025, DeepSeek released R1"; no day
+israel_iran_2025|dogru||https://en.wikipedia.org/wiki/Twelve-Day_War|"13 to 24 June 2025"
+chile_grapes_1989|duzeltildi|1989-03-12|https://en.wikipedia.org/wiki/1989_Chilean_grape_scare|"On March 12, inspectors found two grapes that tested positive for cyanide"
+desert_storm_1991|dogru||https://en.wikipedia.org/wiki/Gulf_War_air_campaign|infobox "17 January – 23 February 1991"
+assault_weapons_ban_1994|dogru||https://en.wikipedia.org/wiki/Violent_Crime_Control_and_Law_Enforcement_Act|"Signed into law ... on September 13, 1994."
+microsoft_antitrust_suit_1998|dogru||https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp.|"The suit began on May 18, 1998"
+glba_1999|dogru||https://en.wikipedia.org/wiki/Gramm%E2%80%93Leach%E2%80%93Bliley_Act|"signed into law ... on November 12, 1999"
+september_11_2001|dogru||https://en.wikipedia.org/wiki/September_11_attacks|infobox "Date: September 11, 2001"
+columbia_2003|dogru||https://en.wikipedia.org/wiki/Space_Shuttle_Columbia_disaster|"On February 1, 2003, Space Shuttle Columbia disintegrated"
+vioxx_withdrawal_2004|dogru||https://en.wikipedia.org/wiki/Rofecoxib|"Then on 30 September Merck gave out a news release" (snippet)
+bnp_paribas_funds_2007|dogru||https://en.wikipedia.org/w/index.php?search=BNP+Paribas+August+9+2007|"On August 9, 2007, French bank BNP Paribas announced" (snippet)
+detroit_bailout_hearing_2008|duzeltildi|2008-11-19|https://en.wikipedia.org/wiki/Effects_of_the_2008%E2%80%932010_automotive_industry_crisis_on_the_United_States|section "November 19, 2008 congressional hearing"
+aca_signed_2010|dogru||https://en.wikipedia.org/wiki/Affordable_Care_Act|"signed into law ... on March 23, 2010."
+egg_recall_2010|dogrulanamadi||https://en.wikipedia.org/wiki/Wright_County_Egg|"In August, 2010, the company recalled 380 million eggs"; no day
+hurricane_sandy_2012|dogru||https://en.wikipedia.org/wiki/Hurricane_Sandy|landfall "October 29, 2012" (summary)
+clean_power_plan_2015|dogrulanamadi||https://en.wikipedia.org/wiki/Clean_Power_Plan|no August 3, 2015 date found
+opec_vienna_cut_2016|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=OPEC+Vienna+November+2016+cut|Nov 30 not confirmed
+section232_steel_2018|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Section+232+steel+aluminum+tariffs+2018|proclamation March 8, 2018; March 1 announcement not found
+huawei_entity_list_2019|dogru||https://en.wikipedia.org/w/index.php?search=Huawei+Entity+List+May+2019|"on 15 May 2019, the Department of Commerce added Huawei" (snippet)
+solarwinds_hack_2020|dogrulanamadi||https://en.wikipedia.org/wiki/2020_United_States_federal_government_data_breach|only "December" 2020
+menthol_ban_proposal_2022|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=FDA+menthol+ban+2022|"In April 2022, FDA proposed"; no day
+epa_pfas_proposal_2023|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=EPA+PFAS+drinking+water+2023|year only
+uaw_big3_strike_2023|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=2023+UAW+strike|no start date found
+steel_tariffs_2025|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=steel+aluminum+tariffs+February+2025|no signing date
+copper_tariff_2025|duzeltildi|2025-07-09|https://en.wikipedia.org/w/index.php?search=Trump+50%25+copper+tariff+July+2025|"On July 9, Trump announced a 50% tariff on copper imports" (summary)
+exxon_valdez_1989|dogru||https://en.wikipedia.org/wiki/Exxon_Valdez_oil_spill|"Date March 24, 1989"
+breast_implant_moratorium_1992|dogrulanamadi||https://en.wikipedia.org/wiki/Breast_implant|"In 1992, the FDA placed silicone-gel breast implants in moratorium"
+orange_county_1994|dogru||https://en.wikipedia.org/wiki/History_of_Orange_County,_California|"On December 6, 1994, the County of Orange declared Chapter 9 bankruptcy"
+tobacco_bill_dies_1998|dogrulanamadi||https://en.wikipedia.org/wiki/John_McCain|bill "failed to gain cloture"; no date
+microsoft_ruling_2000|dogru||https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp.|"On April 3, 2000, Jackson issued his conclusions of law"
+bethlehem_steel_bankruptcy_2001|dogrulanamadi||https://en.wikipedia.org/wiki/Bethlehem_Steel|"In 2001, Bethlehem Steel filed for bankruptcy"
+sars_2003|dogru||https://en.wikipedia.org/wiki/2002%E2%80%932004_SARS_outbreak|"On 12 March, WHO issued a global alert"
+textile_quota_end_2005|dogru||https://en.wikipedia.org/wiki/Agreement_on_Textiles_and_Clothing|"On January 1, 2005, the ATC ... came to an end"
+wga_strike_2007|dogru||https://en.wikipedia.org/wiki/2007%E2%80%9308_Writers_Guild_of_America_strike|infobox "November 5, 2007 – February 12, 2008"
+h1n1_2009|dogrulanamadi||https://en.wikipedia.org/wiki/2009_swine_flu_pandemic|"first isolated in late April"; no day
+upper_big_branch_2010|dogru||https://en.wikipedia.org/wiki/Upper_Big_Branch_Mine_disaster|"occurred on April 5, 2010"
+borders_bankruptcy_2011|dogru||https://en.wikipedia.org/wiki/Borders_(retailer)|"On February 16, 2011, the company announced that it had filed for Chapter 11"
+sandy_hook_2012|dogru||https://en.wikipedia.org/wiki/Sandy_Hook_Elementary_School_shooting|"On December 14, 2012, a mass shooting occurred"
+yuan_devaluation_2015|dogru||https://en.wikipedia.org/wiki/2015%E2%80%932016_Chinese_stock_market_turbulence|"On 11 August ... the People's Bank of China devalued the RMB"
+trump_pharma_remark_2017|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Trump+getting+away+with+murder+drug+companies|no page found
+toys_r_us_liquidation_2018|dogru||https://en.wikipedia.org/wiki/Toys_%22R%22_Us|"On March 15, 2018 ... approval ... to liquidate"
+flavored_ecig_ban_2019|dogrulanamadi||https://en.wikipedia.org/wiki/Regulation_of_electronic_cigarettes|no September 11, 2019 date found
+texas_winter_storm_2021|dogru||https://en.wikipedia.org/wiki/2021_Texas_power_crisis|"ERCOT initiated rotating outages at 1:25am on February 15"
+juul_ban_2022|dogru||https://en.wikipedia.org/wiki/Juul|"On June 23, 2022, the FDA denied authorization"
+credit_suisse_2023|dogru||https://en.wikipedia.org/wiki/Acquisition_of_Credit_Suisse_by_UBS|"On 19 March 2023, Swiss bank UBS Group AG agreed to buy Credit Suisse"
+red_sea_shipping_2023|dogru||https://en.wikipedia.org/wiki/2023_in_Yemen|"15 December – Shipping firms Hapag-Lloyd and Maersk announce a suspension"
+auto_tariffs_2025|dogru||https://en.wikipedia.org/wiki/2025%E2%80%932026_Mexico%E2%80%93United_States_trade_war|announced evening of March 26 (cited AP article dated March 26); page text says March 27
+pharma_tariff_2025|dogrulanamadi||https://en.wikipedia.org/w/index.php?search=Trump+100%25+pharmaceutical+tariff+September+2025|no page found
