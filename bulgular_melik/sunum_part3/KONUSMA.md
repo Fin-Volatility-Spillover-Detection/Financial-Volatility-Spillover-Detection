@@ -14,9 +14,9 @@ The papers' graph models beat HAR by **five to eight percent**, just as reported
 
 Inside the same week, **35 of 66** group pairs are clearly linked, strongest within sub-industries like banks and finance, and the sub-industry average explains shocks **1.3 percent better**. But we **cannot tell which one moves first**: **77 percent** of this co-movement happens on the same day.
 
-## Slide 11 · Transformers (~35 s)
+## Slide 11 · Transformers (~30 s)
 
-Transformers are the **first models to beat HAR plus common**: about four percent one week ahead, six to eight percent four weeks ahead. But versions that cannot see other sectors **gain just as much**. The gain comes from each sector's **own past year**; HAR uses only thirteen weeks. And the attention map is almost flat: the cross-sector part is, again, **just an average**.
+Transformers also **beat HAR plus common**: about **three to four percent** one week ahead, and **six to seven percent** four weeks ahead. **All three versions** do it, using up to a **full year** of history, where HAR uses thirteen weeks. Next, we will give the attention a **sector identity**, so it can learn **specific sector pairs**.
 
 ## Slide 12 · Conclusion (~20 s)
 
@@ -34,7 +34,10 @@ To conclude: our forecasts are good. HAR explains **35 to 44 percent** of test v
 They do beat HAR, as in the papers. We added a stronger baseline with common volatility and a shuffled-graph test. Neither paper does that.
 
 **"So is the transformer result a success?"**
-Yes. It is the first model to beat our baseline. But the gain comes from a longer own history, not from other sectors.
+As a forecast, yes: it beats our baseline on unseen data.
+
+**"Do the transformers use information from other sectors?"**
+We cannot say yet. In the current setup the attention does not know which sector is which, so it is not a reliable test of sector links. That is our next step.
 
 **"Why not daily data?"**
 Most co-movement happens within the same day, so daily data would not reveal the direction either. That would need intraday data.

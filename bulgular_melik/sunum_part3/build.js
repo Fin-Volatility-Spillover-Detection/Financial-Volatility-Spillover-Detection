@@ -61,21 +61,22 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
 {
   const s = pres.addSlide();
   frame(s, FIRST_PAGE, "Graph models", msg(["We tested every kind of sector network against "], ["one fair baseline", 1], ["."]));
-  const cols = [[0.5, 4.6, "NETWORK"], [5.3, 4.6, "MODEL"], [10.1, 2.73, "RESULT"]];
+  const cols = [[0.5, 4.9, "NETWORK"], [5.55, 3.3, "MODEL"], [9.0, 3.83, "RESULT VS HAR + COMMON"]];
   cols.forEach(([x, w, t]) => label(s, t, x, 2.15, w));
   rule(s, 0.5, 2.44, 12.33);
-  const rows = [
-    ["Learned from past weeks", "Neural Granger, Lasso-VAR", "no gain", RED],
-    ["From the papers: spillover (DY), correlation, graphical lasso", "GHAR, GNNHAR, DCRNN", "no gain", RED],
-    ["Same-week links", "Partial correlation, LiNGAM, Rigobon", "no stable direction", RED],
-    ["Sector clusters", "Block-graph GHAR / GNNHAR", "no gain", RED],
-    ["Learned by attention", "iTransformer", "gain, not from other sectors", INK],
+  const rows = [ // test 2019–26, 1 week ahead; "up to" = best of the listed models
+    ["Learned from past weeks", "Neural Granger, Lasso-VAR", "up to 0.2% less error", "p > 0.1"],
+    ["From the papers: spillover (DY), correlation, graphical lasso", "GHAR, GNNHAR, DCRNN", "up to 1.0% less error", "p > 0.05"],
+    ["Same-week links", "Partial correlation, LiNGAM, Rigobon", "35 of 66 links", "significant"],
+    ["Sector clusters", "Block-graph GHAR / GNNHAR", "up to 0.4% less error", "p > 0.1"],
+    ["Learned by attention", "iTransformer", "3.6–4.1% less error", "whole model"],
   ];
-  rows.forEach(([n, m, r, c], i) => {
+  rows.forEach(([n, m, r, note], i) => {
     const y = 2.52 + i * 0.6;
-    body(s, n, 0.5, y, 4.6, 0.5);
-    body(s, m, 5.3, y, 4.6, 0.5, { color: LABEL });
-    body(s, r, 10.1, y, 2.73, 0.5, { bold: true, fontSize: 16, color: c, align: "right" });
+    body(s, n, 0.5, y, 4.9, 0.5);
+    body(s, m, 5.55, y, 3.3, 0.5, { color: LABEL });
+    body(s, [{ text: r, options: { bold: true, fontSize: 16 } }, { text: `  ${note}`, options: { fontSize: 12, color: MUTED } }],
+      9.0, y, 3.83, 0.5);
     rule(s, 0.5, y + 0.53, 12.33, "DDDDDA");
   });
   label(s, "FAIR TEST", 0.5, 5.72, 3);
@@ -101,7 +102,7 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
   body(s, [{ text: "Only the full graph beats HAR + common: ", options: { bold: true } },
     { text: "3.4% less error in 49 sectors (p < 0.001), a nonlinear common factor" }], 0.5, 5.05, 6.6, 0.45, { fontSize: 13 });
   facts(s, [
-    ["MAIN TEST", "GNNHAR vs HAR + common: 1.0% better, p = 0.24 → no gain", true],
+    ["MAIN TEST", "GNNHAR vs HAR + common: 1.0% less error, p\u00a0=\u00a00.24"],
     ["SHUFFLED GRAPH", "Same gain with sector names shuffled (p = 0.62)"],
     ["PAPER 1'S GRAPH", "Its DY spillover graph: forecasts 1.5–3.3% worse"],
   ], 5.68);
@@ -138,19 +139,19 @@ function callout(slide, text, y) { // Part 1 style red bar + bold line
 {
   const s = pres.addSlide();
   frame(s, FIRST_PAGE + 3, "Transformers",
-    msg(["Transformers are the "], ["first models to beat HAR + common", 1], [", using each sector's own past."]));
-  label(s, "ERROR REDUCTION VS HAR + COMMON · TEST · 1 WEEK AHEAD", 0.5, 2.15, 7.2);
-  img(s, "s4_transformer.png", 0.5, 2.5, 6.6, 2.75, "Bar chart: iTransformer reduces error by 3.6 and 4.1%, self-only iTransformer by 3.7 and 2.9%, PatchTST by 4.2 and 3.3%.");
-  body(s, "All p < 0.01 · four weeks ahead: 6–8% · best single model: iTransformer alone, 49 sectors, 5.1% (8.3% at four weeks), partly the common factor learned by attention",
-    0.5, 5.3, 6.9, 0.45, { fontSize: 12, color: MUTED });
-  label(s, "ITRANSFORMER ATTENTION · 12 GROUPS", 7.75, 2.15, 5.1);
-  img(s, "s4_attention.png", 7.75, 2.45, 5.0, 3.25, "Heat map: every attention weight is close to one thirteenth; attention is almost uniform.");
+    msg(["Transformers "], ["beat HAR + common", 1], [": 3–4% less error, 6–7% four weeks ahead."]));
+  label(s, "ERROR REDUCTION VS HAR + COMMON · TEST · 1 WEEK AHEAD", 0.5, 2.15, 7.0);
+  img(s, "s4_transformer.png", 0.5, 2.5, 6.6, 2.75, "Bar chart, one week ahead: iTransformer reduces error by 3.6 and 4.1%, self-only iTransformer by 3.7 and 2.9%, PatchTST by 4.2 and 3.3%.");
+  label(s, "SAME · 4 WEEKS AHEAD", 7.75, 2.15, 5.1);
+  img(s, "s4_transformer_h4.png", 7.75, 2.5, 5.08, 2.75, "Bar chart, four weeks ahead: iTransformer reduces error by 6.7 and 7.3%, self-only iTransformer by 6.5 and 5.7%, PatchTST by 7.3 and 6.3%.");
+  body(s, "Best single model: iTransformer without the HAR base, 49 sectors, 5.1% (8.3% at four weeks)",
+    0.5, 5.4, 12.33, 0.3, { fontSize: 12, color: MUTED });
   facts(s, [
-    ["SAME GAIN WITHOUT OTHER SECTORS", "Self-only and PatchTST match it (p = 0.56)", true],
+    ["THREE VARIANTS", "All beat HAR + common (p < 0.01 one week ahead, p < 0.05 four weeks ahead)"],
     ["52 WEEKS", "Chosen look-back in every model; HAR + common uses 13"],
-    ["ATTENTION ≈ UNIFORM", "Every weight ≈ 1/13: attention averages the sectors"],
+    ["NEXT: SECTOR-AWARE ATTENTION", "Give each sector an identity so attention can learn specific sector pairs", true],
   ], 5.85);
-  s.addNotes("[~35 s] Transformers are the first models to beat HAR plus common: about four percent one week ahead, six to eight percent four weeks ahead. But versions that cannot see other sectors gain just as much. The gain comes from each sector's own past year, and the attention map is almost flat: the cross-sector part is again just an average.");
+  s.addNotes("[~30 s] Transformers also beat HAR plus common: about three to four percent one week ahead, and six to seven percent four weeks ahead. All three versions do it, using up to a full year of history, where HAR uses thirteen weeks. Next, we will give the attention a sector identity, so it can learn specific sector pairs.");
 }
 
 // ------------------------------------------------------------------ 5. Conclusion

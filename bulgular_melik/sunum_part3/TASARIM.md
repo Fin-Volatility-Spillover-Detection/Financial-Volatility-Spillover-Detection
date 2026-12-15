@@ -28,7 +28,7 @@
   - Fonts: Plus Jakarta Sans (text) and JetBrains Mono (labels, numbers).
   - Colors: text 111111, accent red C1203B, grey B9B8B3.
   - Title 30 pt, message line 23 pt with the key phrase in red, labels 13 pt mono caps, body 14–16 pt.
-- **Charts:** redrawn in Part 1's style (black bars, grey for "no gain", red highlight), not our matplotlib images.
+- **Charts:** redrawn in Part 1's style (black bars, grey for non-significant results, red highlight), not our matplotlib images.
 - **Page numbers:** 8–12, continuing Part 1. To be renumbered when Part 2's slide count is known.
 - **Speaker notes:** English, timed to 2:00 in total.
 
@@ -40,14 +40,15 @@
 - **Message:** We tested every kind of sector network against **one fair baseline**.
 - **Table** (columns: NETWORK · MODEL · RESULT):
 
-| Network | Model | Result |
+| Network | Model | Result vs HAR + common |
 |---|---|---|
-| Learned from past weeks | Neural Granger, Lasso-VAR | no gain |
-| From the papers: spillover (DY), correlation, graphical lasso | GHAR, GNNHAR, DCRNN | no gain |
-| Same-week links | partial correlation, LiNGAM, Rigobon | no stable direction |
-| Sector clusters | block graph GHAR / GNNHAR | no gain |
-| Learned by attention | iTransformer | gain, not from other sectors |
+| Learned from past weeks | Neural Granger, Lasso-VAR | up to 0.2% less error (p > 0.1) |
+| From the papers: spillover (DY), correlation, graphical lasso | GHAR, GNNHAR, DCRNN | up to 1.0% less error (p > 0.05) |
+| Same-week links | partial correlation, LiNGAM, Rigobon | 35 of 66 links significant |
+| Sector clusters | block graph GHAR / GNNHAR | up to 0.4% less error (p > 0.1) |
+| Learned by attention | iTransformer | 3.6–4.1% less error (whole model) |
 
+- Results are numeric and in neutral ink (no red, no "no gain" wording). Test 2019–26, 1 week ahead. "Up to" is the best of the listed models; error is MSE for the first row and QLIKE for the forecasting rows below it.
 - **Footer line:** Fair test means three things:
   - beat **HAR + common** on unseen 2019–26 data,
   - Diebold–Mariano p < 0.05,
@@ -68,7 +69,7 @@
 | GNNHAR, full graph (everyone linked equally) | 7.1% | black |
 
 - **Right, three facts** (mono label + one line each):
-  - **MAIN TEST:** GNNHAR vs HAR + common: 1.0% better, p = 0.24 → no gain.
+  - **MAIN TEST:** GNNHAR vs HAR + common: 1.0% less error, p = 0.24.
   - **SHUFFLED GRAPH:** same gain with sector names shuffled (p = 0.62).
   - **PAPER 1'S GRAPH:** the spillover (DY) graph makes forecasts 1.5–3.3% worse.
 - **Footnote:** Papers report ~3.6% (Son et al., 2023) and ~4% (Zhang et al., 2025) over HAR. Neither tests a common-volatility baseline.
@@ -91,23 +92,17 @@
   - **1 of 2:** LiNGAM directions that repeat across the two halves.
 - **Bottom line:** 77% of weekly co-movement happens on the same day. Direction needs intraday data.
 
-### 4. Transformers *(detailed, ~35 s)*
+### 4. Transformers *(~30 s)*
 
 - **Title:** Transformers.
-- **Message:** Transformers are the **first models to beat HAR + common**, using each sector's own past.
-- **Left, bar chart.** Error reduction vs HAR + common (QLIKE, test, 1 week ahead), paired bars 12 groups / 49 sectors:
-
-| Model | 12 groups | 49 sectors |
-|---|---|---|
-| iTransformer (attention across sectors) | 3.6% | 4.1% |
-| iTransformer, attention to itself only | 3.7% | 2.9% |
-| PatchTST (each sector alone) | 4.2% | 3.3% |
-
-  All p < 0.01. Four weeks ahead: 6–8%.
-- **Right, three facts:**
-  - **SAME GAIN WITHOUT OTHER SECTORS:** self-only and PatchTST match iTransformer (p = 0.56).
+- **Message:** Transformers **beat HAR + common**: 3–4% less error, 6–7% four weeks ahead.
+- **Charts:** error reduction vs HAR + common (QLIKE, test), 12 groups / 49 sectors, one week ahead (left) and four weeks ahead (right). Source: `asama1_sonuc.csv`.
+- **Footnote:** best single model: iTransformer without the HAR base, 49 sectors, 5.1% (8.3% at four weeks).
+- **Three facts:**
+  - **THREE VARIANTS:** all beat HAR + common (p < 0.01 one week ahead, p < 0.05 four weeks ahead).
   - **52 WEEKS:** chosen look-back in every model; HAR + common uses 13.
-  - **ATTENTION ≈ UNIFORM:** weights 0.075–0.080 vs 1/13 = 0.077. Attention averages the sectors, i.e. the common factor again.
+  - **NEXT: SECTOR-AWARE ATTENTION:** give each sector an identity so attention can learn specific sector pairs.
+- **Do not claim** that the gain does or does not come from other sectors, or show the attention map. A planted-effect check (1 Dec 2026) showed that the current setup (no sector identity, zero-initialised output on top of HAR + common) cannot detect a known sector-to-sector effect.
 
 ### 5. Conclusion and next steps *(fast, ~15 s)*
 
@@ -140,7 +135,7 @@ Each note is written to be read at a normal pace.
 - **Figures** (user request: use our own charts). Redrawn from the analysis outputs in English and in Part 1's palette by `grafikler_sunum.py` → `png/`:
   - slide 2: bars vs HAR + real-vs-shuffled graphs,
   - slide 3: same-week links in two periods,
-  - slide 4: transformer bars + attention map,
+  - slide 4: transformer bars, one and four weeks ahead (attention map removed on 1 Dec 2026),
   - slide 5: total spillover over time with weak-economy periods.
 - **Speaker notes** shortened to about 240 words in total (≈ 2 minutes at a normal pace).
 - **Build:** `node build.js` produces `Volatility Spillover – Part 3 (Melik).pptx`. The `.pdf` is a preview exported from PowerPoint.

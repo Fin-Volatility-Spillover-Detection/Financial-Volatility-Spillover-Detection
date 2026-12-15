@@ -12,7 +12,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 B = HERE.parent
@@ -24,10 +23,6 @@ plt.rcParams.update({
     "axes.edgecolor": RULE, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": INK,
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": False, "figure.dpi": 220,
     "savefig.facecolor": "white", "figure.facecolor": "white"})
-GROUPS_EN = {"Temel tüketim": "Staples", "Tüketim (döngüsel)": "Discretionary", "Sağlık": "Health",
-             "Malzeme": "Materials", "Metal/madencilik": "Metals & mining", "Enerji": "Energy",
-             "Altyapı (Util/Telcm)": "Utilities & telecom", "Sanayi": "Industrials", "İnşaat": "Construction",
-             "Teknoloji": "Technology", "Taşıma/toptan": "Transport", "Finans": "Finance"}
 
 
 def save(fig, name):
@@ -115,46 +110,26 @@ ax.text(0.27, -0.105, "each dot: one pair of 49 sectors\n(partial correlation of
         ha="right", fontsize=12.3, color=MUTED)
 save(fig, "s3_pairs.png")
 
-# ---------------------------------------------------------------- slide 4a: transformers vs HAR + common
-t = pd.read_csv(B / "oynaklik_transformer_itransformer_patchtst/out/asama1_sonuc.csv")
-t = t[(t.h == 1) & (t.bolum == "test")]
+# ---------------------------------------------------------------- slide 4: transformers vs HAR + common, h = 1 and h = 4
+t_all = pd.read_csv(B / "oynaklik_transformer_itransformer_patchtst/out/asama1_sonuc.csv")
 mods = [("iT|M2", "iTransformer\n(attention across sectors)"), ("iT-oz|M2", "iTransformer\n(attention to itself only)"),
         ("PatchTST|M2", "PatchTST\n(each sector alone)")]
-fig, ax = plt.subplots(figsize=(6.3, 3.4))
-y = np.arange(len(mods))[::-1]
-for k, (panel, col, lab, dy) in enumerate((("12grup", INK, "12 groups", 0.18), ("49sektor", GREY, "49 sectors", -0.18))):
-    v = [(1 - t[(t.panel == panel) & (t.model == m)].oran_M2.iloc[0]) * 100 for m, _ in mods]
-    ax.barh(y + dy, v, height=0.34, color=col, label=lab)
-    for yi, vi in zip(y + dy, v):
-        ax.text(vi + 0.06, yi, f"{vi:.1f}%", va="center", fontsize=15.0, color=INK)
-ax.set_yticks(y, [m[1] for m in mods])
-ax.tick_params(axis="y", length=0, labelsize=15.0)
-ax.set_xlim(0, 5.2)
-ax.set_xticks([])
-ax.spines["bottom"].set_visible(False)
-ax.legend(frameon=False, fontsize=13.7, loc="lower right", ncol=2, bbox_to_anchor=(1.0, -0.14))
-save(fig, "s4_transformer.png")
-
-# ---------------------------------------------------------------- slide 4b: attention map (12 groups)
-A = pd.read_csv(B / "oynaklik_transformer_itransformer_patchtst/out/asama3_dikkat_12grup.csv", index_col=0)
-M = A.to_numpy().copy()
-np.fill_diagonal(M, np.nan)
-cmap = LinearSegmentedColormap.from_list("ink", ["#FFFFFF", INK])
-cmap.set_bad("#F2F2F0")
-fig, ax = plt.subplots(figsize=(4.6, 3.9))
-im = ax.imshow(M, cmap=cmap, vmin=0, vmax=2 / 13)
-lab = [GROUPS_EN[c] for c in A.columns]
-ax.set_xticks([])
-ax.set_xlabel("same 12 groups, same order", fontsize=12.3, color=MUTED)
-ax.set_yticks(range(12), lab, fontsize=13.7)
-ax.tick_params(length=0)
-for s in ax.spines.values():
-    s.set_visible(False)
-cb = fig.colorbar(im, ax=ax, shrink=0.75, ticks=[0, 1 / 13, 2 / 13])
-cb.ax.set_yticklabels(["0", "1/13", "2/13"], fontsize=13.7)
-cb.outline.set_visible(False)
-ax.set_title("attention weight, test 2019–26", fontsize=13.7, color=MUTED, loc="left")
-save(fig, "s4_attention.png")
+for h, name, size, xmax in ((1, "s4_transformer.png", (6.3, 3.4), 5.2), (4, "s4_transformer_h4.png", (4.7, 3.4), 9.0)):
+    t = t_all[(t_all.h == h) & (t_all.bolum == "test")]
+    fig, ax = plt.subplots(figsize=size)
+    y = np.arange(len(mods))[::-1]
+    for panel, col, lab, dy in (("12grup", INK, "12 groups", 0.18), ("49sektor", GREY, "49 sectors", -0.18)):
+        v = [(1 - t[(t.panel == panel) & (t.model == m)].oran_M2.iloc[0]) * 100 for m, _ in mods]
+        ax.barh(y + dy, v, height=0.34, color=col, label=lab)
+        for yi, vi in zip(y + dy, v):
+            ax.text(vi + xmax * 0.012, yi, f"{vi:.1f}%", va="center", fontsize=15.0, color=INK)
+    ax.set_yticks(y, [m[1] if h == 1 else m[1].split("\n")[0] if m[0] != "iT-oz|M2" else "self-only" for m in mods])
+    ax.tick_params(axis="y", length=0, labelsize=15.0)
+    ax.set_xlim(0, xmax)
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.legend(frameon=False, fontsize=13.7, loc="lower right", ncol=2, bbox_to_anchor=(1.0, -0.14))
+    save(fig, name)
 
 # ---------------------------------------------------------------- slide 5: spillover over time vs bad economy
 d = pd.read_csv(B / "oynaklik_ads_rejim_dy_neural_granger/out/D_kayan_dy.csv", parse_dates=["Date"])
