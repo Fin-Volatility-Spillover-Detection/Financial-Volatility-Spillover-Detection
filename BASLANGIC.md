@@ -40,6 +40,7 @@
 | Betalar | **Kayan pencereyle, sadece geçmişten:** günlük 252 gün (deneyler); eski getiri CSV'lerinde haftalık 104, 2 haftalık 52, aylık 60 |
 | CAPM | Varsayılan olarak üretilmez. Gerekirse `python scripts/00_build_processed_data.py --capm` |
 | Geçersiz bulgular | Transformer sektörler arası dikkat bulgusu ve embedding'in kriz kazancı FF3'e özgüydü (ham veride ve Alperen'in kriz etiketiyle yok): geçerli sonuç sayılmaz |
+| Mevcut durum (16 Aralık) | Ham veride tek tablo koşuldu: hiçbir model HAR + ortak'ı bütün testte BH sonrası anlamlı geçmiyor; kriz ağırlıklı kayıp kriz haftalarında nokta kazanç, normal haftalarda kayıp veriyor; kriz türü bayrağı, sözlük ve embedding kazanç vermedi. Ayrıntı: `bulgular_melik/oynaklik_anlamlilik_testleri/RAPOR.md` bölüm 15 |
 | Kısmi son dönem | Haftalık, 2 haftalık ve aylık dosyalarda son satır (2026-09-30) eksik bir dönemdir, atılır (`load_processed` otomatik yapar) |
 
 ## 4. Veriler

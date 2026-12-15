@@ -1,5 +1,7 @@
 # Bulgular (Melik)
 
+> **16 Aralık 2026:** geçerli ana tablo `oynaklik_anlamlilik_testleri/RAPOR.md` bölüm 15'tedir (ham veri ana yol, FF3 karşılaştırma satırı). Aşağıdaki özet 28 Kasım tarihli ilk keşiftir.
+
 > 28 Kasım 2026. Bu klasör keşif amaçlı analizlerin bulgularını, kodunu, sonuç tablolarını ve grafiklerini içerir. **Ekibin kesinleşmiş kararı değildir.** `BASLANGIC.md` güncellenmedi.
 
 ## Tek paragrafta
