@@ -1,0 +1,38 @@
+crisis_cluster_id,name,label,start,end,days,type,origin_sector,n_models,window_rule
+CR03,1968-70 bear market / 1969-70 recession,crisis,1969-12-01,1970-05-26,177,financial,Market,3,common window of the models
+CR05,Bretton Woods collapse,background_stress,1971-08-15,1973-03-19,583,monetary_policy,Market,2,Bretton Woods: structural monetary regime change
+CR07,1973-74 oil embargo,crisis,1973-10-17,1974-03-18,153,energy_oil,Oil,3,common window of the models
+CR06,1973-74 crash / 1973-75 recession,crisis,1974-06-07,1974-12-06,183,financial,Market,2,"manual: last 6 months of the bear market to its trough (Herstatt, Franklin)"
+CR10,Iranian Revolution / second oil shock,crisis,1979-01-16,1979-07-17,183,energy_oil,Oil,3,first 182 days of the common window
+CR11,Volcker tightening 1979-82,background_stress,1979-10-06,1982-11-30,1152,monetary_policy,Market,2,Volcker era: 3-year policy regime (acute parts are CR12/CR13)
+CR12,1980 credit controls / 1980 recession,crisis,1980-02-13,1980-03-27,44,monetary_policy,Market,2,common window of the models
+CR13,1980-82 bear market / 1981-82 recession,crisis,1982-02-12,1982-08-12,182,monetary_policy,Market,2,manual: last 6 months of the bear market to its trough
+CR14,Latin American debt crisis,background_stress,1982-08-12,1989-03-10,2403,financial,Banks,3,Latin American debt crisis: slow-moving bank exposure
+CR16,Savings and loan crisis,background_stress,1985-01-01,1995-12-31,4017,financial,Banks,3,Savings and loan crisis: 5-10 year slow crisis
+CR17,1986 oil price collapse,crisis,1985-12-09,1986-06-09,183,energy_oil,Oil,3,first 182 days of the common window
+CR18,1987 crash,crisis,1987-10-14,1987-10-30,17,financial,Market,3,common window of the models
+CR22,Gulf War oil shock,crisis,1990-08-02,1991-01-31,183,geopolitical_war,Oil,3,first 182 days of the common window
+CR23,ERM crisis,excluded,1992-09-16,1992-10-31,46,monetary_policy,Market,2,"ERM crisis: European currency crisis, weak US impact"
+CR24,1994 bond market crisis,crisis,1994-02-04,1994-08-05,183,monetary_policy,Market,3,first 182 days of the common window
+CR25,Mexican peso (Tequila) crisis,crisis,1994-12-20,1995-01-31,43,financial,Market,3,common window of the models
+CR26,Asian financial crisis,crisis,1997-07-02,1997-12-31,183,financial,Market,3,first 182 days of the common window
+CR27,Russian default / LTCM,crisis,1998-08-17,1998-10-15,60,financial,Fin,3,common window of the models
+CR28,Dot-com collapse,crisis,2000-03-10,2000-09-08,183,tech_bubble,Softw,3,first 182 days of the common window
+CR30,September 11 market disruption,crisis,2001-09-11,2001-09-21,11,geopolitical_war,Market,2,common window of the models
+CR32,SARS outbreak,crisis,2003-03-15,2003-07-05,113,pandemic_health,Market,2,common window of the models
+CR34,Global financial crisis,crisis,2008-09-09,2009-03-09,182,financial,Banks,3,manual: acute phase: Lehman to the S&P 500 trough
+CR36,European sovereign debt crisis,crisis,2010-05-02,2010-10-31,183,financial,Banks,3,first 182 days of the common window
+CR37,2011 debt ceiling / US downgrade,crisis,2011-07-22,2011-10-03,74,political,Market,3,common window of the models
+CR38,Taper tantrum,crisis,2013-05-22,2013-09-18,120,monetary_policy,Market,2,common window of the models
+CR39,2014-16 oil price collapse,crisis,2014-06-20,2014-12-19,183,energy_oil,Oil,3,first 182 days of the common window
+CR40,2015-16 China turbulence,crisis,2015-08-11,2016-02-11,185,financial,Market,3,manual: US impact starts with the yuan devaluation
+CR43,US-China trade war,background_stress,2018-03-22,2020-01-15,665,trade_tariff,Market,3,US-China trade war: 2-year process (acute days are in the events table)
+CR46,COVID-19 crash,crisis,2020-02-20,2020-03-23,33,pandemic_health,Market,3,common window of the models
+CR47,2020 oil price war / demand collapse,crisis,2020-03-08,2020-04-12,36,energy_oil,Oil,2,common window of the models
+CR50,Russia-Ukraine war energy shock,crisis,2022-02-24,2022-08-25,183,geopolitical_war,Oil,3,first 182 days of the common window
+CR49,2022 inflation bear market / Fed tightening,crisis,2022-03-16,2022-09-14,183,monetary_policy,Market,3,first 182 days of the common window
+CR51,UK gilt crisis,excluded,2022-09-23,2022-10-14,22,financial,Market,2,"UK gilt crisis: UK-specific, weak US impact"
+CR52,2023 US regional banking crisis,crisis,2023-03-08,2023-05-01,55,financial,Banks,3,common window of the models
+CR54,2025 tariff shock,crisis,2025-04-02,2025-04-30,29,trade_tariff,Market,3,common window of the models
+CR57,2026 AI software selloff,crisis,2026-02-03,2026-02-23,21,tech_bubble,Softw,2,common window of the models
+CR58,2026 Iran war / Strait of Hormuz,crisis,2026-02-28,2026-04-07,39,geopolitical_war,Oil,3,common window of the models
