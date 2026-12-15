@@ -1,0 +1,112 @@
+{
+ "val": {
+  "HAR|1": {
+   "ayar": null,
+   "val_hata": 0.8696957221105757,
+   "val_mse": 0.8696957221105757
+  },
+  "HAR+ortak|1": {
+   "ayar": null,
+   "val_hata": 0.8493444678200344,
+   "val_mse": 0.8493444678200344
+  },
+  "HAR+Lasso|1": {
+   "ayar": 0.03,
+   "val_hata": 0.8537395093389576,
+   "val_mse": 0.8537395093389576
+  },
+  "HAR+ortak+Lasso|1": {
+   "ayar": 0.03,
+   "val_hata": 0.8492722479386173,
+   "val_mse": 0.8492722479386173
+  },
+  "HAR+DY|1": {
+   "ayar": 48,
+   "val_hata": 0.8490087565301244,
+   "val_mse": 0.8490087565301244
+  },
+  "HAR+ortak+DY|1": {
+   "ayar": 48,
+   "val_hata": 0.8566449769295683,
+   "val_mse": 0.8566449769295683
+  },
+  "iTransformer|1": {
+   "ayar": [
+    52,
+    32,
+    2
+   ],
+   "val_hata": 0.8400975417025646,
+   "val_mse": 0.8400975417025646,
+   "epoch": [
+    2,
+    4,
+    10
+   ]
+  }
+ },
+ "W_secilen": {
+  "HAR": 1,
+  "HAR+ortak": 1,
+  "HAR+Lasso": 1,
+  "HAR+ortak+Lasso": 1,
+  "HAR+DY": 1,
+  "HAR+ortak+DY": 1,
+  "iTransformer": 1
+ },
+ "sektorler": [
+  "Agric",
+  "Food",
+  "Soda",
+  "Beer",
+  "Smoke",
+  "Toys",
+  "Fun",
+  "Books",
+  "Hshld",
+  "Clths",
+  "Hlth",
+  "MedEq",
+  "Drugs",
+  "Chems",
+  "Rubbr",
+  "Txtls",
+  "BldMt",
+  "Cnstr",
+  "Steel",
+  "FabPr",
+  "Mach",
+  "ElcEq",
+  "Autos",
+  "Aero",
+  "Ships",
+  "Guns",
+  "Gold",
+  "Mines",
+  "Coal",
+  "Oil",
+  "Util",
+  "Telcm",
+  "PerSv",
+  "BusSv",
+  "Hardw",
+  "Softw",
+  "Chips",
+  "LabEq",
+  "Paper",
+  "Boxes",
+  "Trans",
+  "Whlsl",
+  "Rtail",
+  "Meals",
+  "Banks",
+  "Insur",
+  "RlEst",
+  "Fin",
+  "Other"
+ ],
+ "n_test": 404,
+ "n_val": 313,
+ "n_egitim": 2217,
+ "sure_dk": 1.108256701628367
+}

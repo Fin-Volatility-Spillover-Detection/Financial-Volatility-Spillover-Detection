@@ -1,0 +1,156 @@
+{
+ "val": {
+  "HAR|1": {
+   "ayar": null,
+   "val_hata": 0.8885826410188437,
+   "val_mse": 0.8885826410188437
+  },
+  "HAR|2": {
+   "ayar": null,
+   "val_hata": 0.8886117345203881,
+   "val_mse": 0.8902714471462125
+  },
+  "HAR|3": {
+   "ayar": null,
+   "val_hata": 0.8894024029973886,
+   "val_mse": 0.8919202141071756
+  },
+  "HAR|5": {
+   "ayar": null,
+   "val_hata": 0.8910472212349567,
+   "val_mse": 0.8947014546459808
+  },
+  "HAR+ortak|1": {
+   "ayar": null,
+   "val_hata": 0.8682135176773601,
+   "val_mse": 0.8682135176773601
+  },
+  "HAR+ortak|2": {
+   "ayar": null,
+   "val_hata": 0.8609681719684343,
+   "val_mse": 0.8697276319046247
+  },
+  "HAR+ortak|3": {
+   "ayar": null,
+   "val_hata": 0.8624456177607738,
+   "val_mse": 0.8715285880307345
+  },
+  "HAR+ortak|5": {
+   "ayar": null,
+   "val_hata": 0.8656046998012832,
+   "val_mse": 0.8750406244255854
+  },
+  "PatchTST|1": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8482607762085651,
+   "val_mse": 0.8482607762085651,
+   "epoch": [
+    14,
+    19
+   ]
+  },
+  "PatchTST|2": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8431566538604379,
+   "val_mse": 0.8512410903644725,
+   "epoch": [
+    14,
+    19
+   ]
+  },
+  "PatchTST|3": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8457343688539604,
+   "val_mse": 0.8539221009173795,
+   "epoch": [
+    44,
+    19
+   ]
+  },
+  "PatchTST|5": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8508601925605286,
+   "val_mse": 0.8587106910385999,
+   "epoch": [
+    23,
+    2
+   ]
+  }
+ },
+ "W_secilen": {
+  "HAR": 2,
+  "HAR+ortak": 2,
+  "PatchTST": 2
+ },
+ "sektorler": [
+  "Agric",
+  "Food",
+  "Soda",
+  "Beer",
+  "Smoke",
+  "Toys",
+  "Fun",
+  "Books",
+  "Hshld",
+  "Clths",
+  "Hlth",
+  "MedEq",
+  "Drugs",
+  "Chems",
+  "Rubbr",
+  "Txtls",
+  "BldMt",
+  "Cnstr",
+  "Steel",
+  "FabPr",
+  "Mach",
+  "ElcEq",
+  "Autos",
+  "Aero",
+  "Ships",
+  "Guns",
+  "Gold",
+  "Mines",
+  "Coal",
+  "Oil",
+  "Util",
+  "Telcm",
+  "PerSv",
+  "BusSv",
+  "Hardw",
+  "Softw",
+  "Chips",
+  "LabEq",
+  "Paper",
+  "Boxes",
+  "Trans",
+  "Whlsl",
+  "Rtail",
+  "Meals",
+  "Banks",
+  "Insur",
+  "RlEst",
+  "Fin",
+  "Other"
+ ],
+ "n_test": 404,
+ "n_val": 313,
+ "n_egitim": 2176,
+ "sure_dk": 58.31121809879939
+}

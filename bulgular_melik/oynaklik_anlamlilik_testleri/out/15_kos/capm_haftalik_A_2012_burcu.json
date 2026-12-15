@@ -1,0 +1,88 @@
+{
+ "val": {
+  "HAR|1": {
+   "ayar": null,
+   "val_hata": 0.8928406893820084,
+   "val_mse": 0.8928406893820084
+  },
+  "HAR+ortak|1": {
+   "ayar": null,
+   "val_hata": 0.8764678965093191,
+   "val_mse": 0.8764678965093191
+  },
+  "iTransformer|1": {
+   "ayar": [
+    52,
+    32,
+    2
+   ],
+   "val_hata": 0.8443078052985866,
+   "val_mse": 0.8443078052985866,
+   "epoch": [
+    8,
+    19,
+    14
+   ]
+  }
+ },
+ "W_secilen": {
+  "HAR": 1,
+  "HAR+ortak": 1,
+  "iTransformer": 1
+ },
+ "sektorler": [
+  "Agric",
+  "Food",
+  "Soda",
+  "Beer",
+  "Smoke",
+  "Toys",
+  "Fun",
+  "Books",
+  "Hshld",
+  "Clths",
+  "Hlth",
+  "MedEq",
+  "Drugs",
+  "Chems",
+  "Rubbr",
+  "Txtls",
+  "BldMt",
+  "Cnstr",
+  "Steel",
+  "FabPr",
+  "Mach",
+  "ElcEq",
+  "Autos",
+  "Aero",
+  "Ships",
+  "Guns",
+  "Gold",
+  "Mines",
+  "Coal",
+  "Oil",
+  "Util",
+  "Telcm",
+  "PerSv",
+  "BusSv",
+  "Hardw",
+  "Softw",
+  "Chips",
+  "LabEq",
+  "Paper",
+  "Boxes",
+  "Trans",
+  "Whlsl",
+  "Rtail",
+  "Meals",
+  "Banks",
+  "Insur",
+  "RlEst",
+  "Fin",
+  "Other"
+ ],
+ "n_test": 404,
+ "n_val": 313,
+ "n_egitim": 2176,
+ "sure_dk": 1.8161840359369914
+}

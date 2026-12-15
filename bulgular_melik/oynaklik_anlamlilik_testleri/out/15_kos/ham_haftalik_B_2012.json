@@ -1,0 +1,297 @@
+{
+ "val": {
+  "HAR|1": {
+   "ayar": null,
+   "val_hata": 0.878468194412676,
+   "val_mse": 0.878468194412676
+  },
+  "HAR|2": {
+   "ayar": null,
+   "val_hata": 0.8666304132709253,
+   "val_mse": 0.8823840812922565
+  },
+  "HAR|3": {
+   "ayar": null,
+   "val_hata": 0.8680417494303374,
+   "val_mse": 0.8861189915289405
+  },
+  "HAR|5": {
+   "ayar": null,
+   "val_hata": 0.8710630058636533,
+   "val_mse": 0.892047064448556
+  },
+  "HAR+ortak|1": {
+   "ayar": null,
+   "val_hata": 0.8510185460722846,
+   "val_mse": 0.8510185460722846
+  },
+  "HAR+ortak|2": {
+   "ayar": null,
+   "val_hata": 0.8307225095980012,
+   "val_mse": 0.8514743658267664
+  },
+  "HAR+ortak|3": {
+   "ayar": null,
+   "val_hata": 0.830314400744731,
+   "val_mse": 0.8528440444162916
+  },
+  "HAR+ortak|5": {
+   "ayar": null,
+   "val_hata": 0.831114793812027,
+   "val_mse": 0.8559719573890994
+  },
+  "HAR+Lasso|1": {
+   "ayar": 0.03,
+   "val_hata": 0.8594470358724462,
+   "val_mse": 0.8594470358724462
+  },
+  "HAR+Lasso|2": {
+   "ayar": 0.03,
+   "val_hata": 0.8394349060322817,
+   "val_mse": 0.8589278804554182
+  },
+  "HAR+Lasso|3": {
+   "ayar": 0.03,
+   "val_hata": 0.838431235376637,
+   "val_mse": 0.8596073915452671
+  },
+  "HAR+Lasso|5": {
+   "ayar": 0.03,
+   "val_hata": 0.8392415466555396,
+   "val_mse": 0.862793625777867
+  },
+  "HAR+ortak+Lasso|1": {
+   "ayar": 0.1,
+   "val_hata": 0.8510185460722846,
+   "val_mse": 0.8510185460722846
+  },
+  "HAR+ortak+Lasso|2": {
+   "ayar": 0.03,
+   "val_hata": 0.8306433531616606,
+   "val_mse": 0.8519358729698984
+  },
+  "HAR+ortak+Lasso|3": {
+   "ayar": 0.1,
+   "val_hata": 0.830314400744731,
+   "val_mse": 0.8528440444162916
+  },
+  "HAR+ortak+Lasso|5": {
+   "ayar": 0.1,
+   "val_hata": 0.831114793812027,
+   "val_mse": 0.8559719573890994
+  },
+  "HAR+DY|1": {
+   "ayar": 48,
+   "val_hata": 0.8520348364706596,
+   "val_mse": 0.8520348364706596
+  },
+  "HAR+DY|2": {
+   "ayar": 48,
+   "val_hata": 0.8341864912848309,
+   "val_mse": 0.8527088616459285
+  },
+  "HAR+DY|3": {
+   "ayar": 48,
+   "val_hata": 0.8336278801837875,
+   "val_mse": 0.8540201406417172
+  },
+  "HAR+DY|5": {
+   "ayar": 48,
+   "val_hata": 0.8339586762495855,
+   "val_mse": 0.8567621166971725
+  },
+  "HAR+ortak+DY|1": {
+   "ayar": 48,
+   "val_hata": 0.8543634180796671,
+   "val_mse": 0.8543634180796671
+  },
+  "HAR+ortak+DY|2": {
+   "ayar": 48,
+   "val_hata": 0.8338647185445195,
+   "val_mse": 0.8562604847216599
+  },
+  "HAR+ortak+DY|3": {
+   "ayar": 48,
+   "val_hata": 0.8344466647702317,
+   "val_mse": 0.8589477861196312
+  },
+  "HAR+ortak+DY|5": {
+   "ayar": 48,
+   "val_hata": 0.8370508312646759,
+   "val_mse": 0.8643982050973976
+  },
+  "iTransformer|1": {
+   "ayar": [
+    52,
+    32,
+    2
+   ],
+   "val_hata": 0.8447462475340248,
+   "val_mse": 0.8447462475340248,
+   "epoch": [
+    2,
+    4,
+    1
+   ]
+  },
+  "iTransformer|2": {
+   "ayar": [
+    52,
+    32,
+    2
+   ],
+   "val_hata": 0.8226519978291984,
+   "val_mse": 0.8453106046493762,
+   "epoch": [
+    4,
+    2,
+    1
+   ]
+  },
+  "iTransformer|3": {
+   "ayar": [
+    52,
+    32,
+    2
+   ],
+   "val_hata": 0.8244750873742225,
+   "val_mse": 0.8470613749158633,
+   "epoch": [
+    2,
+    2,
+    1
+   ]
+  },
+  "iTransformer|5": {
+   "ayar": [
+    52,
+    32,
+    2
+   ],
+   "val_hata": 0.8274753390497498,
+   "val_mse": 0.8518662405613714,
+   "epoch": [
+    2,
+    1,
+    1
+   ]
+  },
+  "PatchTST|1": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8426753316561928,
+   "val_mse": 0.8426753316561928,
+   "epoch": [
+    12,
+    9
+   ]
+  },
+  "PatchTST|2": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8198161568747278,
+   "val_mse": 0.8433265745250446,
+   "epoch": [
+    13,
+    22
+   ]
+  },
+  "PatchTST|3": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8237713643911639,
+   "val_mse": 0.8459481212554737,
+   "epoch": [
+    14,
+    9
+   ]
+  },
+  "PatchTST|5": {
+   "ayar": [
+    52,
+    64,
+    2
+   ],
+   "val_hata": 0.8229488284861184,
+   "val_mse": 0.8505090115074453,
+   "epoch": [
+    6,
+    23
+   ]
+  }
+ },
+ "W_secilen": {
+  "HAR": 2,
+  "HAR+ortak": 3,
+  "HAR+Lasso": 3,
+  "HAR+ortak+Lasso": 3,
+  "HAR+DY": 3,
+  "HAR+ortak+DY": 2,
+  "iTransformer": 2,
+  "PatchTST": 2
+ },
+ "sektorler": [
+  "Agric",
+  "Food",
+  "Soda",
+  "Beer",
+  "Smoke",
+  "Toys",
+  "Fun",
+  "Books",
+  "Hshld",
+  "Clths",
+  "Hlth",
+  "MedEq",
+  "Drugs",
+  "Chems",
+  "Rubbr",
+  "Txtls",
+  "BldMt",
+  "Cnstr",
+  "Steel",
+  "FabPr",
+  "Mach",
+  "ElcEq",
+  "Autos",
+  "Aero",
+  "Ships",
+  "Guns",
+  "Gold",
+  "Mines",
+  "Coal",
+  "Oil",
+  "Util",
+  "Telcm",
+  "PerSv",
+  "BusSv",
+  "Hardw",
+  "Softw",
+  "Chips",
+  "LabEq",
+  "Paper",
+  "Boxes",
+  "Trans",
+  "Whlsl",
+  "Rtail",
+  "Meals",
+  "Banks",
+  "Insur",
+  "RlEst",
+  "Fin",
+  "Other"
+ ],
+ "n_test": 404,
+ "n_val": 313,
+ "n_egitim": 2217,
+ "sure_dk": 173.76159034967424
+}
