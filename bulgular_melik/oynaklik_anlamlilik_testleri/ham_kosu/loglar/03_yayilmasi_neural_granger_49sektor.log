@@ -1,0 +1,107 @@
+[49sektor] 49 düğüm · eğitim 2205 · doğrulama 313 · test 404 hafta · cihaz cpu
+M4 Lasso-VAR alpha (doğrulamada seçildi): 0.03
+
+N2 (kendi + ortak, doğrusal olmayan) ayar ızgarası:
+  N2 K=2 H=  8 λ=0      doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (2.4 sn)
+  N2 K=2 H= 32 λ=0      doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (5.4 sn)
+  N2 K=4 H=  8 λ=0      doğrulama MSE 0.84889  en iyi epoch 4980  kenar    0  (22.0 sn)
+  N2 K=4 H= 32 λ=0      doğrulama MSE 0.84751  en iyi epoch 4980  kenar    0  (67.6 sn)
+
+NG (Neural Granger) ayar ızgarası:
+  NG K=2 H=  8 λ=0      doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (2.2 sn)
+  NG K=2 H=  8 λ=0.0001 doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (2.4 sn)
+  NG K=2 H=  8 λ=0.0003 doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (2.3 sn)
+  NG K=2 H=  8 λ=0.0006 doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (2.4 sn)
+  NG K=2 H=  8 λ=0.001  doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (2.4 sn)
+  NG K=2 H=  8 λ=0.003  doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (2.4 sn)
+  NG K=2 H= 32 λ=0      doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (7.3 sn)
+  NG K=2 H= 32 λ=0.0001 doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (7.6 sn)
+  NG K=2 H= 32 λ=0.0003 doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (7.8 sn)
+  NG K=2 H= 32 λ=0.0006 doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (7.7 sn)
+  NG K=2 H= 32 λ=0.001  doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (7.7 sn)
+  NG K=2 H= 32 λ=0.003  doğrulama MSE 0.84993  en iyi epoch    0  kenar    0  (7.8 sn)
+  NG K=4 H=  8 λ=0      doğrulama MSE 0.84761  en iyi epoch 4980  kenar 2352  (28.4 sn)
+  NG K=4 H=  8 λ=0.0001 doğrulama MSE 0.84874  en iyi epoch 4980  kenar 1354  (29.8 sn)
+  NG K=4 H=  8 λ=0.0003 doğrulama MSE 0.84888  en iyi epoch 4980  kenar    8  (29.4 sn)
+  NG K=4 H=  8 λ=0.0006 doğrulama MSE 0.84889  en iyi epoch 4980  kenar    0  (30.2 sn)
+  NG K=4 H=  8 λ=0.001  doğrulama MSE 0.84889  en iyi epoch 4980  kenar    0  (30.6 sn)
+  NG K=4 H=  8 λ=0.003  doğrulama MSE 0.84889  en iyi epoch 4980  kenar    0  (52.2 sn)
+  NG K=4 H= 32 λ=0      doğrulama MSE 0.84705  en iyi epoch 3710  kenar 2352  (121.2 sn)
+  NG K=4 H= 32 λ=0.0001 doğrulama MSE 0.84720  en iyi epoch 4980  kenar 2225  (127.5 sn)
+  NG K=4 H= 32 λ=0.0003 doğrulama MSE 0.84750  en iyi epoch 4980  kenar   95  (137.8 sn)
+  NG K=4 H= 32 λ=0.0006 doğrulama MSE 0.84751  en iyi epoch 4980  kenar    0  (136.5 sn)
+  NG K=4 H= 32 λ=0.001  doğrulama MSE 0.84751  en iyi epoch 4980  kenar    0  (136.4 sn)
+  NG K=4 H= 32 λ=0.003  doğrulama MSE 0.84751  en iyi epoch 4980  kenar    0  (137.4 sn)
+
+Seçilen: N2 K=4 H=32 · NG K=4 H=32 λ=0.0
+Graf analizi: λ=0.0 · seçilen model
+
+========================================================================
+DOĞRULAMA 2013–2018 (313 hafta), log oynaklık
+             model    MSE  R2_vs_ort  R2_vs_HAR  R2_vs_M2
+       M0 ortalama 1.1741     0.0000    -0.3498   -0.3814
+            M1 HAR 0.8698     0.2591     0.0000   -0.0234
+      M2 HAR+ortak 0.8499     0.2761     0.0229    0.0000
+      M4 Lasso-VAR 0.8493     0.2766     0.0236    0.0008
+N2 MLP kendi+ortak 0.8475     0.2781     0.0256    0.0028
+ NG Neural Granger 0.8470     0.2786     0.0263    0.0035
+
+TEST 2019–2026 (404 hafta) — tek sefer, seçilen ayarlarla
+             model    MSE  R2_vs_ort  R2_vs_HAR  R2_vs_M2
+       M0 ortalama 1.4822     0.0000    -0.6757   -0.7391
+            M1 HAR 0.8845     0.4032     0.0000   -0.0378
+      M2 HAR+ortak 0.8523     0.4250     0.0365    0.0000
+      M4 Lasso-VAR 0.8519     0.4252     0.0369    0.0004
+N2 MLP kendi+ortak 0.8486     0.4275     0.0407    0.0043
+ NG Neural Granger 0.8471     0.4285     0.0423    0.0061
+NG tohumlar arası test MSE: ort 0.8473, min 0.8471, max 0.8475
+
+Diebold–Mariano (tek yönlü: sağdaki daha iyi mi), Newey-West 4 gecikme:
+  M0 ortalama          → M1 HAR                doğrulama DM=  7.65 p=0.0000 | test DM=  5.57 p=0.0000
+  M1 HAR               → M2 HAR+ortak          doğrulama DM=  2.74 p=0.0032 | test DM=  1.34 p=0.0911
+  M2 HAR+ortak         → M4 Lasso-VAR          doğrulama DM=  0.76 p=0.2228 | test DM=  0.67 p=0.2521
+  M2 HAR+ortak         → N2 MLP kendi+ortak    doğrulama DM=  1.38 p=0.0841 | test DM=  1.03 p=0.1520
+  M2 HAR+ortak         → NG Neural Granger     doğrulama DM=  1.03 p=0.1507 | test DM=  1.03 p=0.1523
+  N2 MLP kendi+ortak   → NG Neural Granger     doğrulama DM=  0.43 p=0.3320 | test DM=  0.99 p=0.1617
+  M4 Lasso-VAR         → NG Neural Granger     doğrulama DM=  0.84 p=0.2014 | test DM=  0.94 p=0.1748
+NG, M2'yi testte 46/49 düğümde geçiyor
+
+Plasebo (20 kaydırma, tohum 0):
+  val  : gerçek kazanç (M2'ye göre R²) 0.0030 | plasebo ort 0.0024, max 0.0046 | p ≈ 0.286
+  test : gerçek kazanç (M2'ye göre R²) 0.0058 | plasebo ort 0.0039, max 0.0056 | p ≈ 0.048
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/neural_granger.py:358: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho_half = stats.spearmanr(H1[off], H2_[off])[0]
+
+Kenar kararlılığı (1985–98 vs 1999–2012): güç Spearman nan · en güçlü 235 kenar örtüşmesi 10 (rastgele beklenen 23.5) · kenar sayısı 0 / 2352
+
+Graf karşılaştırması (rastgele beklenen top235 örtüşme ≈ 23.5):
+                    graf                    DY  kenar_Spearman  top235_ortusme  net_yayici_Spearman
+       NG λ=0.0 (eğitim)       standart/egitim          -0.090              13               -0.743
+       NG λ=0.0 (eğitim)         standart/test          -0.011              21               -0.315
+       NG λ=0.0 (eğitim) ortak_ayrilmis/egitim           0.158              51                0.023
+       NG λ=0.0 (eğitim)   ortak_ayrilmis/test           0.014              22               -0.048
+   Lasso-VAR M4 (eğitim)       standart/egitim          -0.131              22               -0.226
+   Lasso-VAR M4 (eğitim)         standart/test          -0.096              15                0.089
+   Lasso-VAR M4 (eğitim) ortak_ayrilmis/egitim           0.231              64                0.193
+   Lasso-VAR M4 (eğitim)   ortak_ayrilmis/test          -0.012              22                0.166
+      DY standart/eğitim         standart/test           0.544              94                0.625
+DY ortak_ayrilmis/eğitim   ortak_ayrilmis/test           0.074              48                0.260
+
+NG grafı (seçilen model, λ=0.0) kenar sayısı (tohumların en az yarısında): 2352 / 2352
+En güçlü NG kenarları (etkileyen → etkilenen, giriş ağırlığı normu):
+  Hlth                   → Insur                  0.041
+  Softw                  → Mach                   0.041
+  Hlth                   → Mach                   0.040
+  Hlth                   → Banks                  0.038
+  Softw                  → Autos                  0.037
+  Softw                  → BldMt                  0.036
+  Softw                  → Banks                  0.036
+  Hlth                   → BldMt                  0.035
+  MedEq                  → Banks                  0.035
+  Softw                  → Steel                  0.034
+  Hlth                   → Boxes                  0.034
+  Softw                  → Cnstr                  0.033
+NG net yayıcılar: {'Softw': 0.5849999785423279, 'Hlth': 0.5830000042915344, 'FabPr': 0.34700000286102295, 'Beer': 0.33399999141693115}
+NG net alıcılar : {'Insur': -0.3449999988079071, 'Mach': -0.3880000114440918, 'Banks': -0.515999972820282}
+
+Bitti: 48.3 dk · çıktılar /Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/out/ng_49sektor

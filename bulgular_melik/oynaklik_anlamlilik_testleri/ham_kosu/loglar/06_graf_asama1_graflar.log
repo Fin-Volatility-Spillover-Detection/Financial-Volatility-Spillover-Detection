@@ -1,0 +1,34 @@
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+
+[12grup] VAR derecesi 2, glasso ceza 0.1855
+  kor       kenar yoğunluğu 100.0% · iki yarı arası Spearman +0.524
+  glasso    kenar yoğunluğu 81.8% · iki yarı arası Spearman +0.211
+  dy_1      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.762
+  dy_4      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.726
+  dy_10     kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.694
+  dy_ortak  kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.176
+  dy_4 net yayıcılar: {'Tüketim (döngüsel)': 0.25, 'Finans': 0.18, 'Sanayi': 0.17} · net alıcılar: {'Temel tüketim': -0.14, 'Enerji': -0.21, 'Metal/madencilik': -0.22}
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/sklearn/covariance/_graph_lasso.py:197: ConvergenceWarning: graphical_lasso: did not converge after 500 iteration: dual gap: -1.321e-02
+  warnings.warn(
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/sklearn/covariance/_graph_lasso.py:197: ConvergenceWarning: graphical_lasso: did not converge after 500 iteration: dual gap: -3.834e-02
+  warnings.warn(
+
+[49sektor] VAR derecesi 1, glasso ceza 0.2342
+  kor       kenar yoğunluğu 100.0% · iki yarı arası Spearman +0.590
+  glasso    kenar yoğunluğu 45.6% · iki yarı arası Spearman +0.172
+  dy_1      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.694
+  dy_4      kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.607
+  dy_10     kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.587
+  dy_ortak  kenar yoğunluğu 50.0% · iki yarı arası Spearman +0.105
+  dy_4 net yayıcılar: {'Fin': 0.57, 'Mach': 0.52, 'BusSv': 0.46} · net alıcılar: {'Ships': -0.38, 'Agric': -0.42, 'Gold': -0.47}

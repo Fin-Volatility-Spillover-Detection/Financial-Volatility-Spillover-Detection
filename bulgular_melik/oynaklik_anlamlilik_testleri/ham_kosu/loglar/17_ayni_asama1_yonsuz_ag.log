@@ -1,0 +1,55 @@
+
+  [12grup] en güçlü anlamlı kenarlar (eğitim kısmi kor. → 2013–2026):
+    Tüketim (döngüsel)     – Finans                 +0.187 → +0.112
+    Temel tüketim          – Sağlık                 +0.174 → +0.125
+    Tüketim (döngüsel)     – Taşıma/toptan          +0.172 → -0.001
+    İnşaat                 – Finans                 +0.158 → +0.152
+    Malzeme                – İnşaat                 +0.148 → +0.157
+    Temel tüketim          – Altyapı (Util/Telcm)   +0.136 → +0.280
+    Temel tüketim          – Malzeme                +0.135 → +0.166
+    Tüketim (döngüsel)     – Teknoloji              +0.134 → +0.209
+    Malzeme                – Taşıma/toptan          +0.133 → +0.179
+    Metal/madencilik       – Enerji                 +0.128 → +0.296
+    Tüketim (döngüsel)     – Malzeme                +0.126 → +0.240
+    Metal/madencilik       – Sanayi                 +0.125 → +0.130
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+
+  [49sektor] en güçlü anlamlı kenarlar (eğitim kısmi kor. → 2013–2026):
+    Hardw                  – Chips                  +0.245 → +0.187
+    Banks                  – Fin                    +0.228 → +0.374
+    MedEq                  – Drugs                  +0.203 → +0.098
+    Steel                  – Mines                  +0.166 → +0.205
+    Banks                  – Insur                  +0.160 → +0.127
+    Food                   – Beer                   +0.149 → +0.177
+    Steel                  – Mach                   +0.143 → +0.142
+    Chems                  – Paper                  +0.136 → +0.124
+    Clths                  – Txtls                  +0.131 → +0.058
+    Clths                  – Rtail                  +0.127 → +0.080
+    BldMt                  – Paper                  +0.126 → +0.019
+    BusSv                  – Whlsl                  +0.125 → +0.033
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/sklearn/covariance/_graph_lasso.py:197: ConvergenceWarning: graphical_lasso: did not converge after 500 iteration: dual gap: 5.059e-03
+  warnings.warn(
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+
+   panel                         varyant  kenar_sayisi(sektor)  olasi_kenar  MKT_kenari  spearman_yarilar  spearman_egitim_vs_sonra  isaret_uyumu_anlamli_kenar(egitim_vs_sonra)  ort_|kismi_kor|_anlamli
+  12grup         ana (VAR şokları + MKT)                    36           66        10.0             0.567                     0.617                                        0.806                    0.106
+  12grup                         MKT yok                    44           66         NaN             0.653                     0.679                                        0.886                    0.112
+  12grup              M2 artıkları + MKT                    34           66        10.0             0.604                     0.535                                        0.824                    0.101
+49sektor ana (VAR şokları + MKT, glasso)                   531         1176        42.0             0.438                     0.449                                        0.548                    0.034
+49sektor      M2 artıkları + MKT, glasso                   559         1176        45.0             0.358                     0.427                                        0.569                    0.031
+
+H1′ (12 grup, ana): SAĞLANDI

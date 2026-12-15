@@ -1,0 +1,158 @@
+[12grup h=1] bitti (0.9 dk)
+[12grup h=4] bitti (1.9 dk)
+[49sektor h=1] bitti (4.7 dk)
+[49sektor h=4] bitti (7.5 dk)
+
+[12grup · h=1 · mse] seçilen graf dy_10, k=6
+                               oran_M1         oran_M2         p_vs_M2        
+bolum                              val    test     val    test     val    test
+model                                                                         
+M1                              1.0000  1.0000  1.0207  1.0868  0.9767  0.8755
+M2                              0.9797  0.9201  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_10 (seçilen)          0.9630  0.8779  0.9830  0.9541  0.0345  0.1754
+GNNHAR-dy_10 ortaksız           0.9806  0.8908  1.0009  0.9682  0.5330  0.2048
+GNNHAR-kor (k=6, 1 tohum)       0.9651  0.8911  0.9851  0.9685  0.1206  0.1877
+GNNHAR-glasso (k=6, 1 tohum)    0.9647  0.8878  0.9847  0.9649  0.0846  0.1909
+GNNHAR-dy_1 (k=6, 1 tohum)      0.9685  0.8849  0.9886  0.9618  0.0599  0.1706
+GNNHAR-dy_4 (k=6, 1 tohum)      0.9649  0.8859  0.9849  0.9628  0.0200  0.1747
+GNNHAR-dy_10 (k=6, 1 tohum)     0.9542  0.8921  0.9740  0.9696  0.0147  0.1944
+GNNHAR-dy_ortak (k=6, 1 tohum)  0.9710  0.8692  0.9911  0.9447  0.0639  0.1422
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0260       0.0095      0.0156     0.0476
+ test                0.0304       0.0473      0.0598     0.9524
+
+[12grup · h=1 · qlike] seçilen graf dy_4, k=6
+                                oran_M1         oran_M2         p_vs_M2        
+bolum                               val    test     val    test     val    test
+model                                                                          
+M1                               1.0000  1.0000  1.0124  1.0621  0.7908  0.8326
+M2                               0.9878  0.9415  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_4 (seçilen)            0.9734  0.9136  0.9855  0.9703  0.0536  0.2189
+GNNHAR-dy_4 ortaksız             0.9867  0.9123  0.9989  0.9690  0.4747  0.2257
+GNNHAR-kor (k=16, 1 tohum)       0.9802  0.9097  0.9923  0.9662  0.1852  0.1823
+GNNHAR-glasso (k=16, 1 tohum)    0.9819  0.9107  0.9940  0.9672  0.2430  0.1886
+GNNHAR-dy_1 (k=6, 1 tohum)       0.9726  0.9052  0.9846  0.9614  0.0455  0.2188
+GNNHAR-dy_4 (k=6, 1 tohum)       0.9731  0.9047  0.9851  0.9609  0.0437  0.2068
+GNNHAR-dy_10 (k=6, 1 tohum)      0.9748  0.8961  0.9868  0.9518  0.1245  0.1950
+GNNHAR-dy_ortak (k=16, 1 tohum)  0.9813  0.9090  0.9934  0.9654  0.1814  0.1858
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0149       0.0086      0.0125     0.0476
+ test                0.0391       0.0431      0.0507     0.7619
+
+[12grup · h=4 · mse] seçilen graf dy_1, k=6
+                                oran_M1         oran_M2         p_vs_M2        
+bolum                               val    test     val    test     val    test
+model                                                                          
+M1                               1.0000  1.0000  1.0339  1.0826  0.9853  0.8651
+M2                               0.9672  0.9237  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_1 (seçilen)            0.9388  0.9896  0.9707  1.0713  0.0183  0.8510
+GNNHAR-dy_1 ortaksız             0.9762  0.9475  1.0093  1.0258  0.6908  0.7467
+GNNHAR-kor (k=3, 1 tohum)        0.9584  0.9048  0.9909  0.9796  0.1164  0.1750
+GNNHAR-glasso (k=3, 1 tohum)     0.9600  0.9048  0.9926  0.9796  0.1357  0.1807
+GNNHAR-dy_1 (k=6, 1 tohum)       0.9398  1.0274  0.9717  1.1122  0.0397  0.8677
+GNNHAR-dy_4 (k=6, 1 tohum)       0.9400  1.0386  0.9719  1.1244  0.0321  0.8693
+GNNHAR-dy_10 (k=6, 1 tohum)      0.9466  1.0402  0.9787  1.1261  0.0322  0.8718
+GNNHAR-dy_ortak (k=16, 1 tohum)  0.9615  0.9697  0.9942  1.0497  0.3489  0.8289
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0283       0.0037      0.0166     0.0476
+ test               -0.1122      -0.0592      0.0001     0.8571
+
+[12grup · h=4 · qlike] seçilen graf dy_1, k=9
+                                oran_M1         oran_M2         p_vs_M2        
+bolum                               val    test     val    test     val    test
+model                                                                          
+M1                               1.0000  1.0000  1.0077  1.0543  0.6556  0.8099
+M2                               0.9924  0.9485  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_1 (seçilen)            0.9632  0.9801  0.9705  1.0333  0.0194  0.8578
+GNNHAR-dy_1 ortaksız             0.9875  0.9980  0.9951  1.0522  0.4171  0.8661
+GNNHAR-kor (k=3, 1 tohum)        0.9825  0.9411  0.9900  0.9921  0.0599  0.2021
+GNNHAR-glasso (k=16, 1 tohum)    0.9862  1.1032  0.9938  1.1631  0.4002  0.9031
+GNNHAR-dy_1 (k=9, 1 tohum)       0.9739  0.9409  0.9813  0.9920  0.1631  0.4013
+GNNHAR-dy_4 (k=3, 1 tohum)       0.9798  0.9365  0.9873  0.9873  0.0742  0.1892
+GNNHAR-dy_10 (k=32, 1 tohum)     0.9747  1.1009  0.9822  1.1607  0.2000  0.8923
+GNNHAR-dy_ortak (k=16, 1 tohum)  0.9813  0.9382  0.9888  0.9892  0.0695  0.1054
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0187       0.0091      0.0181     0.0952
+ test                0.0080      -0.0166      0.0101     0.2381
+
+[49sektor · h=1 · mse] seçilen graf dy_4, k=6
+                                oran_M1         oran_M2         p_vs_M2        
+bolum                               val    test     val    test     val    test
+model                                                                          
+M1                               1.0000  1.0000  1.0270  1.1061  0.9969  0.8815
+M2                               0.9737  0.9041  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_4 (seçilen)            0.9588  0.8720  0.9847  0.9645  0.0077  0.1728
+GNNHAR-dy_4 ortaksız             0.9773  0.8817  1.0037  0.9752  0.6792  0.2282
+GNNHAR-kor (k=6, 1 tohum)        0.9642  0.8618  0.9902  0.9533  0.0620  0.1534
+GNNHAR-glasso (k=6, 1 tohum)     0.9642  0.8746  0.9903  0.9674  0.0935  0.1697
+GNNHAR-dy_1 (k=6, 1 tohum)       0.9599  0.8889  0.9858  0.9832  0.0055  0.2310
+GNNHAR-dy_4 (k=6, 1 tohum)       0.9590  0.8793  0.9849  0.9726  0.0089  0.1846
+GNNHAR-dy_10 (k=6, 1 tohum)      0.9594  0.8766  0.9853  0.9696  0.0120  0.1799
+GNNHAR-dy_ortak (k=16, 1 tohum)  0.9668  0.8721  0.9930  0.9647  0.1095  0.1745
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0151       0.0082      0.0126     0.0476
+ test                0.0274       0.0340      0.0436     0.8095
+
+[49sektor · h=1 · qlike] seçilen graf dy_4, k=9
+                               oran_M1         oran_M2         p_vs_M2        
+bolum                              val    test     val    test     val    test
+model                                                                         
+M1                              1.0000  1.0000  1.0248  1.0870  0.9790  0.8482
+M2                              0.9758  0.9200  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_4 (seçilen)           0.9671  0.8977  0.9912  0.9758  0.0364  0.1811
+GNNHAR-dy_4 ortaksız            0.9824  0.8943  1.0068  0.9721  0.7076  0.2159
+GNNHAR-kor (k=6, 1 tohum)       0.9697  0.8874  0.9938  0.9646  0.1636  0.1782
+GNNHAR-glasso (k=6, 1 tohum)    0.9712  0.8933  0.9953  0.9710  0.1959  0.2029
+GNNHAR-dy_1 (k=3, 1 tohum)      0.9691  0.8894  0.9932  0.9667  0.1086  0.1537
+GNNHAR-dy_4 (k=9, 1 tohum)      0.9690  0.8923  0.9931  0.9699  0.2362  0.2359
+GNNHAR-dy_10 (k=3, 1 tohum)     0.9695  0.8988  0.9936  0.9769  0.0746  0.1616
+GNNHAR-dy_ortak (k=3, 1 tohum)  0.9707  0.8915  0.9948  0.9690  0.1724  0.1395
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0069       0.0024      0.0052     0.0952
+ test                0.0301       0.0073      0.0284     0.0952
+
+[49sektor · h=4 · mse] seçilen graf dy_1, k=16
+                               oran_M1         oran_M2         p_vs_M2        
+bolum                              val    test     val    test     val    test
+model                                                                         
+M1                              1.0000  1.0000  1.0321  1.1253  0.9743  0.8611
+M2                              0.9689  0.8886  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_1 (seçilen)           0.9371  0.9632  0.9672  1.0839  0.0137  0.8727
+GNNHAR-dy_1 ortaksız            0.9743  0.9458  1.0056  1.0643  0.6179  0.8623
+GNNHAR-kor (k=16, 1 tohum)      0.9490  0.9284  0.9795  1.0448  0.0900  0.8280
+GNNHAR-glasso (k=9, 1 tohum)    0.9531  0.9916  0.9837  1.1158  0.1211  0.8697
+GNNHAR-dy_1 (k=16, 1 tohum)     0.9429  0.9417  0.9731  1.0597  0.0196  0.8730
+GNNHAR-dy_4 (k=3, 1 tohum)      0.9486  0.9744  0.9791  1.0965  0.0360  0.8682
+GNNHAR-dy_10 (k=32, 1 tohum)    0.9494  0.9328  0.9799  1.0497  0.0502  0.8618
+GNNHAR-dy_ortak (k=6, 1 tohum)  0.9508  0.9930  0.9814  1.1175  0.1012  0.8703
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0269       0.0172      0.0238     0.0952
+ test               -0.0597      -0.0495      0.0177     0.6190
+
+[49sektor · h=4 · qlike] seçilen graf dy_1, k=16
+                               oran_M1         oran_M2         p_vs_M2        
+bolum                              val    test     val    test     val    test
+model                                                                         
+M1                              1.0000  1.0000  1.0118  1.0921  0.7349  0.8120
+M2                              0.9884  0.9156  1.0000  1.0000     NaN     NaN
+GNNHAR-dy_1 (seçilen)           0.9566  1.0483  0.9678  1.1449  0.0265  0.9025
+GNNHAR-dy_1 ortaksız            0.9910  0.9883  1.0026  1.0794  0.5482  0.8798
+GNNHAR-kor (k=6, 1 tohum)       0.9672  1.1008  0.9786  1.2022  0.2121  0.8922
+GNNHAR-glasso (k=16, 1 tohum)   0.9788  1.0553  0.9903  1.1526  0.3060  0.8836
+GNNHAR-dy_1 (k=16, 1 tohum)     0.9595  1.1155  0.9707  1.2183  0.0852  0.9004
+GNNHAR-dy_4 (k=32, 1 tohum)     0.9633  1.0371  0.9747  1.1326  0.0461  0.9137
+GNNHAR-dy_10 (k=32, 1 tohum)    0.9632  1.0192  0.9746  1.1131  0.0390  0.9145
+GNNHAR-dy_ortak (k=6, 1 tohum)  0.9669  1.1294  0.9783  1.2334  0.1265  0.8884
+plasebo:
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0293       0.0089      0.0199     0.0476
+ test               -0.2183      -0.0795      0.0026     0.9524
+
+Bitti: 7.5 dk

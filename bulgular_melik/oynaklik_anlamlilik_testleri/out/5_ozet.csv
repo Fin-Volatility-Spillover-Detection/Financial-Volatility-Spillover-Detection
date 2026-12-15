@@ -1,0 +1,30 @@
+satir,kaynak,girdi,model,taban,panel,h,siklik,parca,oran,p,q,p_005,q_005
+HAR+ortak,girdi_turu,ham,M2 HAR+ortak,HAR,49sektor,1,haftalik,tum,0.90580,0.12243,0.26313,hayir,hayir
+HAR+ortak,girdi_turu,ff3,M2 HAR+ortak,HAR,49sektor,1,haftalik,tum,0.93830,0.10479,0.26313,hayir,hayir
+"HAR+ortak, COVID",girdi_turu,ham,M2 HAR+ortak,HAR,49sektor,1,haftalik,covid_2020,0.62029,0.10581,0.13160,hayir,hayir
+"HAR+ortak, COVID",girdi_turu,ff3,M2 HAR+ortak,HAR,49sektor,1,haftalik,covid_2020,0.50799,0.08747,0.13160,hayir,hayir
+iTransformer,eski,ff3,Transformer | iT__M2,HAR,49sektor,1,haftalik,tum,0.91379,0.03883,0.25784,evet,hayir
+"iTransformer, COVID",eski,ff3,Transformer | iT__M2,HAR,49sektor,1,haftalik,covid_2020,0.50034,0.08475,0.10029,hayir,hayir
+uzun HAR+ortak,girdi_turu,ham,M2U uzun HAR+ortak,HAR+ortak,49sektor,1,haftalik,tum,0.99397,0.05202,0.36414,hayir,hayir
+uzun HAR+ortak,girdi_turu,ff3,M2U uzun HAR+ortak,HAR+ortak,49sektor,1,haftalik,tum,0.97963,0.00000,0.00000,evet,evet
+iTransformer h=1,transformer_1970,ham,iT,HAR+ortak,49sektor,1,haftalik,tum,0.98259,0.03198,0.04428,evet,evet
+iTransformer h=1,transformer_1970,capm,iT,HAR+ortak,49sektor,1,haftalik,tum,0.97235,0.00012,0.00020,evet,evet
+iTransformer h=1,transformer_1970,ff3,iT,HAR+ortak,49sektor,1,haftalik,tum,0.95821,0.00000,0.00000,evet,evet
+iTransformer h=4,transformer_1970,ham,iT,HAR+ortak,49sektor,4,haftalik,tum,0.94323,0.08736,0.09828,hayir,hayir
+iTransformer h=4,transformer_1970,ff3,iT,HAR+ortak,49sektor,4,haftalik,tum,0.92723,0.00000,0.00000,evet,evet
+iTransformer,transformer_1970,ff3,iT,uzun HAR+ortak,49sektor,1,haftalik,tum,0.97813,0.00179,0.02148,evet,evet
+Lasso diger sektorler,girdi_turu,ham,M2+Lasso(diger sektorler),HAR+ortak,49sektor,1,haftalik,tum,0.99969,0.30608,1.00000,hayir,hayir
+Lasso diger sektorler,girdi_turu,ff3,M2+Lasso(diger sektorler),HAR+ortak,49sektor,1,haftalik,tum,1.00122,0.85436,1.00000,hayir,hayir
+DY grafi,girdi_turu,ham,M2+graf_dy,HAR+ortak,49sektor,1,haftalik,tum,1.00517,0.98472,1.00000,hayir,hayir
+DY grafi,girdi_turu,ff3,M2+graf_dy,HAR+ortak,49sektor,1,haftalik,tum,1.03042,0.99990,1.00000,hayir,hayir
+Neural Granger,neural_granger,ff3,NG Neural Granger,M2 HAR+ortak,49sektor,1,haftalik,tum,,0.12218,0.40917,hayir,hayir
+Lasso-VAR,neural_granger,ff3,M4 Lasso-VAR,M2 HAR+ortak,49sektor,1,haftalik,tum,,0.88840,0.88840,hayir,hayir
+olay 0/1 bayrak,deney_olay_bayrak,ff3,M2+tur,HAR+ortak,49sektor,1,haftalik,tum,1.06075,0.99293,0.99293,hayir,hayir
+embedding,deney_embedding_m2,ff3,M2+emb_ortak_havuz,HAR+ortak,49sektor,1,haftalik,tum,0.99817,0.12166,0.61956,hayir,hayir
+"embedding, kriz",deney_embedding_m2,ff3,M2+emb_ortak_havuz,HAR+ortak,49sektor,1,haftalik,kriz,0.98999,0.03299,0.14184,evet,hayir
+iT+embedding (12 grup h=4),deney_embedding_it,ff3,iT+emb_ikisi,iT,12grup,4,haftalik,tum,0.97192,0.14283,0.62924,hayir,hayir
+sentiment h=4,deney_sentiment_m2,ff3,M2+sent_havuz,HAR+ortak,49sektor,4,haftalik,tum,0.99273,0.07880,0.33811,hayir,hayir
+dikkat acik vs kapali h=1,transformer_1970,ham,iT,dikkat kapali iT,49sektor,1,haftalik,tum,1.00188,0.73251,0.73251,hayir,hayir
+dikkat acik vs kapali h=1,transformer_1970,ff3,iT,dikkat kapali iT,49sektor,1,haftalik,tum,0.98839,0.02428,0.14568,evet,hayir
+dikkat acik vs plasebo h=1,transformer_1970,ff3,iT,plasebo,49sektor,1,haftalik,tum,0.98569,0.01144,0.02288,evet,evet
+dikkat acik vs plasebo h=4,transformer_1970,ff3,iT,plasebo,49sektor,4,haftalik,tum,0.98941,0.27323,0.27323,hayir,hayir

@@ -1,0 +1,7 @@
+  iT L=13 bitti
+  PatchTST L=13 bitti
+   model  L bolum  R2_vs_zero  yon_isabeti
+      iT 13   val     -0.0024       0.5392
+      iT 13  test      0.0010       0.5216
+PatchTST 13   val     -0.0001       0.5476
+PatchTST 13  test      0.0044       0.5335

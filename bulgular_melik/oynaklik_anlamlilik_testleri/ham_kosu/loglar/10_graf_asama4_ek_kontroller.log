@@ -1,0 +1,25 @@
+
+[12grup] S8 — test, QLIKE eğitimi, h=1, seçilen graf dy_4, k=6
+ panel     kontrol                       model graf  k  oran_M1  oran_M2  p_vs_M2
+12grup S8 tam graf                          M1 dy_4  6   1.0000   1.0621   0.8326
+12grup S8 tam graf                          M2 dy_4  6   0.9415   1.0000      NaN
+12grup S8 tam graf     GNNHAR-dy_4 (ortak ile) dy_4  6   0.9136   0.9703   0.2189
+12grup S8 tam graf GNNHAR-tam graf (ortak ile) dy_4  6   0.9139   0.9707   0.1870
+12grup S8 tam graf      GNNHAR-dy_4 (ortaksız) dy_4  6   0.9123   0.9690   0.2257
+12grup S8 tam graf  GNNHAR-tam graf (ortaksız) dy_4  6   0.9160   0.9729   0.1606
+
+[49sektor] S8 — test, QLIKE eğitimi, h=1, seçilen graf dy_4, k=9
+   panel     kontrol                       model graf  k  oran_M1  oran_M2  p_vs_M2
+49sektor S8 tam graf                          M1 dy_4  9   1.0000   1.0870   0.8482
+49sektor S8 tam graf                          M2 dy_4  9   0.9200   1.0000      NaN
+49sektor S8 tam graf     GNNHAR-dy_4 (ortak ile) dy_4  9   0.8977   0.9758   0.1811
+49sektor S8 tam graf GNNHAR-tam graf (ortak ile) dy_4  9   0.9155   0.9952   0.0993
+49sektor S8 tam graf      GNNHAR-dy_4 (ortaksız) dy_4  9   0.8943   0.9721   0.2159
+49sektor S8 tam graf  GNNHAR-tam graf (ortaksız) dy_4  9   0.8959   0.9738   0.1535
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_graf_har_ghar_gnnhar_qlike/asama4_ek_kontroller.py:69: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  net = (dy4.sum(0) - dy4.sum(1)).sort_values()
+
+[12grup] S7 bir düğümü çıkarma (graf dy_4, k=6); fark > 0 = çıkarınca kalanların tahmini kötüleşti
+         cikarilan                 tur  net_dy4  QLIKE_tam  QLIKE_cikarilmis  fark_%
+Tüketim (döngüsel) en büyük net yayıcı   0.2454     0.2851            0.2842 -0.2925
+  Metal/madencilik  en büyük net alıcı  -0.2159     0.2824            0.2816 -0.2621

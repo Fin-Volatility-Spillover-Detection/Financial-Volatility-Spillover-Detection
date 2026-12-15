@@ -1,0 +1,10 @@
+ff3 deney_olay_bayrak: 12 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 0, oran 0.997–1.218
+ff3 deney_embedding_m2: 32 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 0, oran 0.988–128.935
+ff3 deney_sentiment_m2: 12 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 1, oran 0.972–0.997
+ panel  h   model  oran_M2  p_vs_M2  p_vs_plasebo
+12grup  4 M2+sent    0.988    0.018         0.081
+ff3 deney_embedding_it: 12 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 0, oran 0.934–1.023
+ham deney_olay_bayrak: 12 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 0, oran 1.002–1.270
+ham deney_embedding_m2: 32 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 0, oran 0.994–10.333
+ham deney_sentiment_m2: 12 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 0, oran 0.991–1.014
+ham deney_embedding_it: 12 kriz karşılaştırması, hafta [np.int64(63), np.int64(78)], p<0,05 kazanç 0, oran 0.951–1.009

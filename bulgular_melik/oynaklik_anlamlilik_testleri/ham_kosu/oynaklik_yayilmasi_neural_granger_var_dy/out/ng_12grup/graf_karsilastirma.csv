@@ -1,0 +1,11 @@
+graf,DY,kenar_Spearman,top13_ortusme,net_yayici_Spearman
+NG λ=0.0006 (eğitim),standart/egitim,-0.28458219251843236,1,-0.8321678321678322
+NG λ=0.0006 (eğitim),standart/test,-0.06649371877896677,1,-0.4755244755244756
+NG λ=0.0006 (eğitim),ortak_ayrilmis/egitim,0.07735980393445861,3,0.9300699300699302
+NG λ=0.0006 (eğitim),ortak_ayrilmis/test,-0.08010652338169023,0,-0.16083916083916086
+Lasso-VAR M4 (eğitim),standart/egitim,,2,
+Lasso-VAR M4 (eğitim),standart/test,,2,
+Lasso-VAR M4 (eğitim),ortak_ayrilmis/egitim,,3,
+Lasso-VAR M4 (eğitim),ortak_ayrilmis/test,,2,
+DY standart/eğitim,standart/test,0.6856349757113115,5,0.7762237762237763
+DY ortak_ayrilmis/eğitim,ortak_ayrilmis/test,0.3750684831440154,1,-0.17482517482517487

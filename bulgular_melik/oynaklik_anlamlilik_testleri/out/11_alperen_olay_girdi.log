@@ -1,0 +1,26 @@
+hepsi: 155 olay
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: hepsi 12grup h=1
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: hepsi 12grup h=4
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: hepsi 49sektor h=1
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: hepsi 49sektor h=4
+en az 2 model: 71 olay
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: en az 2 model 12grup h=1
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: en az 2 model 12grup h=4
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: en az 2 model 49sektor h=1
+  cuma = Y.index + pd.to_timedelta((4 - Y.index.dayofweek) % 7, unit="D")
+bitti: en az 2 model 49sektor h=4
+
+== kriz: 64 karşılaştırma · M2'den iyi ve p<0,05: 0 · q<0,05: 0 · plaseboyu da geçen: 0 · oran aralığı 0.919–1.147
+
+== normal: 64 karşılaştırma · M2'den iyi ve p<0,05: 1 · q<0,05: 0 · plaseboyu da geçen: 0 · oran aralığı 0.999–1.139
+        liste    panel  h     model  K  hafta  oran_M2  p_vs_M2  oran_plasebo  p_vs_plasebo   q
+en az 2 model 49sektor  4 M2+sektor  4    326   0.9994   0.0187        0.9996        0.0617 1.0
+
+== tum: 64 karşılaştırma · M2'den iyi ve p<0,05: 0 · q<0,05: 0 · plaseboyu da geçen: 0 · oran aralığı 0.998–1.075

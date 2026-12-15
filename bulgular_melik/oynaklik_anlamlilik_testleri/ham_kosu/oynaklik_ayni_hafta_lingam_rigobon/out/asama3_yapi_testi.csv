@@ -1,0 +1,29 @@
+panel,bolum,model,MSE,R2_vs_sifir,oran_C1,p_vs_C1,gercek_kazanc,plasebo_ort,plasebo_95,plasebo_p
+12grup,val,C1 (çıta: MKT + ortalama),0.56107,0.52789,1.00000,,,,,
+12grup,val,C2 (LiNGAM ebeveyn),0.54657,0.54009,0.97414,0.00001,,,,
+12grup,val,C2r (LiNGAM çocuk),0.55213,0.53541,0.98407,0.00130,,,,
+12grup,val,C4 (yönsüz komşu),0.53448,0.55026,0.95260,0.00000,,,,
+12grup,val,C5 (bütün sektörler),0.53315,0.55138,0.95023,0.00000,,,,
+12grup,val,C0 (sıfır),1.18843,0.00000,2.11814,1.00000,,,,
+12grup,test,C1 (çıta: MKT + ortalama),0.56481,0.51618,1.00000,,,,,
+12grup,test,C2 (LiNGAM ebeveyn),0.56880,0.51277,1.00706,0.90368,,,,
+12grup,test,C2r (LiNGAM çocuk),0.56017,0.52016,0.99178,0.03381,,,,
+12grup,test,C4 (yönsüz komşu),0.55888,0.52126,0.98951,0.13034,,,,
+12grup,test,C5 (bütün sektörler),0.56264,0.51805,0.99615,0.34152,,,,
+12grup,test,C0 (sıfır),1.16741,0.00000,2.06690,1.00000,,,,
+12grup,val,"PLASEBO (C2, karıştırılmış)",,,,,0.02586,0.02674,0.03395,0.56436
+12grup,test,"PLASEBO (C2, karıştırılmış)",,,,,-0.00706,0.00494,0.01533,0.92079
+49sektor,val,C1 (çıta: MKT + ortalama),0.70129,0.39997,1.00000,,,,,
+49sektor,val,C2 (LiNGAM ebeveyn),0.66296,0.43276,0.94534,0.00000,,,,
+49sektor,val,C2r (LiNGAM çocuk),0.66552,0.43057,0.94900,0.00000,,,,
+49sektor,val,C4 (yönsüz komşu),0.63435,0.45724,0.90455,0.00000,,,,
+49sektor,val,C5 (bütün sektörler),0.63682,0.45513,0.90807,0.00000,,,,
+49sektor,val,C0 (sıfır),1.16874,0.00000,1.66657,1.00000,,,,
+49sektor,test,C1 (çıta: MKT + ortalama),0.77413,0.36501,1.00000,,,,,
+49sektor,test,C2 (LiNGAM ebeveyn),0.74147,0.39180,0.95781,0.00000,,,,
+49sektor,test,C2r (LiNGAM çocuk),0.73969,0.39326,0.95551,0.00000,,,,
+49sektor,test,C4 (yönsüz komşu),0.71264,0.41544,0.92058,0.00000,,,,
+49sektor,test,C5 (bütün sektörler),0.72099,0.40860,0.93136,0.00000,,,,
+49sektor,test,C0 (sıfır),1.21912,0.00000,1.57483,1.00000,,,,
+49sektor,val,"PLASEBO (C2, karıştırılmış)",,,,,0.05466,0.03118,0.03790,0.00990
+49sektor,test,"PLASEBO (C2, karıştırılmış)",,,,,0.04219,0.02563,0.03249,0.00990

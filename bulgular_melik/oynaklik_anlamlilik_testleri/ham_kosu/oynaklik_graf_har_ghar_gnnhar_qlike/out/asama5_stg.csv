@@ -1,0 +1,29 @@
+panel,kayip,bolum,model,QLIKE,oran_M1,oran_M2,p_vs_M2,p_vs_M1,gercek_kazanc_tohum0,plasebo_ort,plasebo_95,plasebo_p
+12grup,qlike,val,M1,0.27000,1.00000,1.01238,0.79084,,,,,
+12grup,qlike,val,M2,0.26670,0.98777,1.00000,,0.20916,,,,
+12grup,qlike,val,"STG makale gibi, DY (dy_4)",0.27405,1.01500,1.02757,0.89468,0.83419,,,,
+12grup,qlike,val,"STG makale gibi, tam graf",0.31198,1.15549,1.16980,1.00000,1.00000,,,,
+12grup,qlike,val,"STG M2 üstüne, DY (dy_4)",0.26330,0.97520,0.98727,0.00893,0.05834,,,,
+12grup,qlike,val,"STG M2 üstüne, tam graf",0.26474,0.98052,0.99266,0.01387,0.10352,,,,
+12grup,qlike,test,M1,0.30568,1.00000,1.06211,0.83263,,,,,
+12grup,qlike,test,M2,0.28781,0.94153,1.00000,,0.16737,,,,
+12grup,qlike,test,"STG makale gibi, DY (dy_4)",0.27591,0.90261,0.95867,0.26422,0.20715,,,,
+12grup,qlike,test,"STG makale gibi, tam graf",0.33518,1.09649,1.16459,0.99782,0.80745,,,,
+12grup,qlike,test,"STG M2 üstüne, DY (dy_4)",0.28987,0.94828,1.00717,0.76325,0.20911,,,,
+12grup,qlike,test,"STG M2 üstüne, tam graf",0.28516,0.93286,0.99079,0.20647,0.17091,,,,
+12grup,qlike,val,"PLASEBO (M2 üstüne, DY)",,,,,,0.01130,0.00666,0.01217,0.27273
+12grup,qlike,test,"PLASEBO (M2 üstüne, DY)",,,,,,0.00426,0.00447,0.00888,0.45455
+12grup,mse,val,M1,0.27035,1.00000,1.02072,0.97665,,,,,
+12grup,mse,val,M2,0.26486,0.97970,1.00000,,0.02335,,,,
+12grup,mse,val,"STG makale gibi, DY (dy_4)",0.26488,0.97977,1.00007,0.50157,0.10526,,,,
+12grup,mse,val,"STG makale gibi, tam graf",0.31900,1.17996,1.20441,1.00000,1.00000,,,,
+12grup,mse,val,"STG M2 üstüne, DY (dy_4)",0.26059,0.96393,0.98390,0.05134,0.01060,,,,
+12grup,mse,val,"STG M2 üstüne, tam graf",0.26230,0.97024,0.99034,0.06754,0.01421,,,,
+12grup,mse,test,M1,0.32050,1.00000,1.08684,0.87553,,,,,
+12grup,mse,test,M2,0.29489,0.92010,1.00000,,0.12447,,,,
+12grup,mse,test,"STG makale gibi, DY (dy_4)",0.26880,0.83868,0.91151,0.12814,0.12427,,,,
+12grup,mse,test,"STG makale gibi, tam graf",0.35876,1.11938,1.21659,1.00000,0.89362,,,,
+12grup,mse,test,"STG M2 üstüne, DY (dy_4)",0.28414,0.88655,0.96354,0.21051,0.15208,,,,
+12grup,mse,test,"STG M2 üstüne, tam graf",0.28865,0.90062,0.97883,0.22735,0.14625,,,,
+12grup,mse,val,"PLASEBO (M2 üstüne, DY)",,,,,,0.01802,0.01013,0.01544,0.09091
+12grup,mse,test,"PLASEBO (M2 üstüne, DY)",,,,,,0.02837,0.02750,0.03547,0.72727

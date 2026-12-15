@@ -1,0 +1,3 @@
+panel,L,d,katman,en_iyi_epochlar,spearman_tohumlar,spearman_val_test,spearman_kismi_kor,grup_ici_ort,gruplar_arasi_ort,grup_ici_p
+12grup,52,32,1,"[1, 0, 1, 1, 1]",0.5442,0.4336,-0.2890,,,
+49sektor,52,32,2,"[1, 2, 1, 0, 1]",0.5258,0.0024,-0.2973,0.0200,0.0200,0.9500

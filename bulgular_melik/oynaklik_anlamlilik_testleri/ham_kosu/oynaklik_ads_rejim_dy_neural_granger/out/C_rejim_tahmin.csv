@@ -1,0 +1,37 @@
+panel,bolum,etiket,rejim,hafta,model,R2_vs_M2,DM,p
+12grup,val,sonradan ADS,iyi,313,M4,0.00000,,
+12grup,val,sonradan ADS,iyi,313,N2,0.00261,0.62234,0.26709
+12grup,val,sonradan ADS,iyi,313,NG,0.00261,0.62169,0.26730
+12grup,val,gerçek zamanlı ADS,iyi,313,M4,0.00000,,
+12grup,val,gerçek zamanlı ADS,iyi,313,N2,0.00261,0.62234,0.26709
+12grup,val,gerçek zamanlı ADS,iyi,313,NG,0.00261,0.62169,0.26730
+12grup,test,sonradan ADS,kötü,13,M4,0.00000,,
+12grup,test,sonradan ADS,kötü,13,N2,0.08890,1.25763,0.11622
+12grup,test,sonradan ADS,kötü,13,NG,0.08895,1.25761,0.11623
+12grup,test,sonradan ADS,iyi,391,M4,0.00000,,
+12grup,test,sonradan ADS,iyi,391,N2,-0.00107,-0.29740,0.61684
+12grup,test,sonradan ADS,iyi,391,NG,-0.00107,-0.29710,0.61673
+12grup,test,gerçek zamanlı ADS,kötü,11,M4,0.00000,,
+12grup,test,gerçek zamanlı ADS,kötü,11,N2,-0.03333,-1.31810,0.89157
+12grup,test,gerçek zamanlı ADS,kötü,11,NG,-0.03337,-1.31902,0.89172
+12grup,test,gerçek zamanlı ADS,iyi,393,M4,0.00000,,
+12grup,test,gerçek zamanlı ADS,iyi,393,N2,0.00848,0.98146,0.16349
+12grup,test,gerçek zamanlı ADS,iyi,393,NG,0.00848,0.98165,0.16344
+49sektor,val,sonradan ADS,iyi,313,M4,0.00076,0.76379,0.22278
+49sektor,val,sonradan ADS,iyi,313,N2,0.00281,1.38137,0.08408
+49sektor,val,sonradan ADS,iyi,313,NG,0.00346,1.03500,0.15073
+49sektor,val,gerçek zamanlı ADS,iyi,313,M4,0.00076,0.76379,0.22278
+49sektor,val,gerçek zamanlı ADS,iyi,313,N2,0.00281,1.38137,0.08408
+49sektor,val,gerçek zamanlı ADS,iyi,313,NG,0.00346,1.03500,0.15073
+49sektor,test,sonradan ADS,kötü,13,M4,-0.00108,-0.59893,0.71982
+49sektor,test,sonradan ADS,kötü,13,N2,0.06071,1.20798,0.12516
+49sektor,test,sonradan ADS,kötü,13,NG,0.08586,1.22779,0.12153
+49sektor,test,sonradan ADS,iyi,391,M4,0.00054,0.79569,0.21335
+49sektor,test,sonradan ADS,iyi,391,N2,0.00009,0.05360,0.47864
+49sektor,test,sonradan ADS,iyi,391,NG,0.00008,0.03241,0.48708
+49sektor,test,gerçek zamanlı ADS,kötü,11,M4,0.00379,0.81336,0.21747
+49sektor,test,gerçek zamanlı ADS,kötü,11,N2,-0.02374,-1.57441,0.92676
+49sektor,test,gerçek zamanlı ADS,kötü,11,NG,-0.03121,-1.35979,0.89812
+49sektor,test,gerçek zamanlı ADS,iyi,393,M4,0.00037,0.58075,0.28087
+49sektor,test,gerçek zamanlı ADS,iyi,393,N2,0.00481,1.11071,0.13369
+49sektor,test,gerçek zamanlı ADS,iyi,393,NG,0.00672,1.09273,0.13759

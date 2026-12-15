@@ -1,0 +1,8 @@
+[12grup] 12 düğüm · eğitim 2205 · doğrulama 313 · test 404 hafta · cihaz cpu
+M4 Lasso-VAR alpha (doğrulamada seçildi): 0.1
+
+[12grup] sabit 630 epoch, K=4 H=32 λ=0.0006, erken durdurma yok
+  kenar sayısı 123 / 131 (olası 132)
+  kenar gücü Spearman (1985–98 vs 1999–2012): 0.226
+  en güçlü 13 kenar örtüşmesi: 3 (rastgele beklenen 1.3)
+  net yayıcı sıralaması Spearman: 0.643

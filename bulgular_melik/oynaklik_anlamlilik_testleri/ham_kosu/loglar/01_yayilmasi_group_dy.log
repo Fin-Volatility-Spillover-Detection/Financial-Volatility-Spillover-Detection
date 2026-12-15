@@ -1,0 +1,59 @@
+
+======================================================================
+[12grup] 12 düğüm · eğitim 2205 · doğrulama 313 hafta
+seçilen alpha: M3 0.001, M4 0.003  (kenarda mı? False)
+       model    MSE  R2_vs_ort  R2_vs_HAR  R2_vs_M2
+ M0 ortalama 0.7834     0.0000    -0.4923   -0.5234
+      M1 HAR 0.5250     0.3299     0.0000   -0.0208
+M2 HAR+ortak 0.5143     0.3436     0.0204    0.0000
+   M3 VAR|M1 0.5206     0.3355     0.0083   -0.0123
+   M4 VAR|M2 0.5163     0.3410     0.0166   -0.0039
+DM (tek yönlü, sağdaki daha iyi mi):
+  M0 ortalama   → M1 HAR         DM=  7.23  p=0.0000
+  M1 HAR        → M2 HAR+ortak   DM=  2.20  p=0.0142
+  M1 HAR        → M3 VAR|M1      DM=  0.86  p=0.1959
+  M2 HAR+ortak  → M4 VAR|M2      DM= -0.57  p=0.7142
+M4, M2'yi 3/12 düğümde geçiyor
+Plasebo (50 kaydırma), doğrulama R² kazancı:
+  M3|M1: gerçek 0.0083 | plasebo ort -0.0083, %95 0.0015, max 0.0058 | plasebo p ≈ 0.020
+  M4|M2: gerçek -0.0039 | plasebo ort -0.0049, %95 0.0024, max 0.0029 | plasebo p ≈ 0.353
+Kenar kararlılığı (M4, 1985–98 vs 1999–2012): kenar 124 / 126, ortak 118 (rastgele beklenen 118.4), işaret uyumu 0.58, katsayı korelasyonu 0.197
+En güçlü kenarlar (etkileyen → etkilenen):
+  Taşıma/toptan          → İnşaat                 -0.111
+  Sanayi                 → Altyapı (Util/Telcm)   +0.109
+  Taşıma/toptan          → Finans                 -0.097
+  Sağlık                 → Altyapı (Util/Telcm)   -0.096
+  Taşıma/toptan          → Malzeme                -0.088
+  Temel tüketim          → Taşıma/toptan          -0.078
+  Sağlık                 → Enerji                 -0.072
+  Sanayi                 → Enerji                 -0.071
+  Taşıma/toptan          → Temel tüketim          -0.068
+  Metal/madencilik       → Enerji                 +0.064
+
+======================================================================
+[DY 12grup] eğitim dönemi, H = 10 hafta · ortak faktör (PC1) varyans payı: 70.2%
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py:278: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  net_rho = np.corrcoef(h1.sum(0) - h1.sum(1), h2.sum(0) - h2.sum(1))[0, 1]
+  standart        VAR(2)  toplam bağlantılılık  80.2%  (1985–98 79.5%, 1999–2012 81.4%) | ikili tablo yarılar arası korelasyon 0.61 (Spearman 0.63), net yayıcı sıralaması korelasyonu 0.73
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py:278: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  net_rho = np.corrcoef(h1.sum(0) - h1.sum(1), h2.sum(0) - h2.sum(1))[0, 1]
+  ortak_ayrilmis  VAR(6)  toplam bağlantılılık  16.0%  (1985–98 18.5%, 1999–2012 18.6%) | ikili tablo yarılar arası korelasyon 0.17 (Spearman 0.18), net yayıcı sıralaması korelasyonu 0.14
+  standart: en büyük net yayıcılar {'Tüketim (döngüsel)': 26.0, 'Finans': 23.2, 'Sanayi': 18.5, 'Malzeme': 14.3}
+  standart: en büyük net alıcılar  {'Temel tüketim': -13.5, 'Enerji': -18.4, 'Metal/madencilik': -19.3}
+  ortak_ayrilmis: en büyük net yayıcılar {'Metal/madencilik': 4.0, 'Sağlık': 2.7, 'Teknoloji': 1.9, 'Temel tüketim': 1.3}
+  ortak_ayrilmis: en büyük net alıcılar  {'Tüketim (döngüsel)': -1.6, 'Malzeme': -2.2, 'İnşaat': -3.2}
+
+======================================================================
+[DY 49sektor] eğitim dönemi, H = 10 hafta · ortak faktör (PC1) varyans payı: 52.1%
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py:278: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  net_rho = np.corrcoef(h1.sum(0) - h1.sum(1), h2.sum(0) - h2.sum(1))[0, 1]
+  standart        VAR(1)  toplam bağlantılılık  90.7%  (1985–98 90.0%, 1999–2012 91.4%) | ikili tablo yarılar arası korelasyon 0.58 (Spearman 0.57), net yayıcı sıralaması korelasyonu 0.70
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py:278: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  net_rho = np.corrcoef(h1.sum(0) - h1.sum(1), h2.sum(0) - h2.sum(1))[0, 1]
+  ortak_ayrilmis  VAR(1)  toplam bağlantılılık  29.7%  (1985–98 29.0%, 1999–2012 35.8%) | ikili tablo yarılar arası korelasyon 0.28 (Spearman 0.15), net yayıcı sıralaması korelasyonu 0.48
+  standart: en büyük net yayıcılar {'Fin': 62.8, 'Mach': 53.7, 'BusSv': 44.4, 'Banks': 36.8}
+  standart: en büyük net alıcılar  {'Ships': -38.9, 'Agric': -41.6, 'Gold': -47.5}
+  ortak_ayrilmis: en büyük net yayıcılar {'Softw': 26.2, 'Drugs': 14.8, 'Beer': 14.0, 'Chips': 11.7}
+  ortak_ayrilmis: en büyük net alıcılar  {'Chems': -6.6, 'Guns': -6.8, 'Coal': -7.1}
+
+Çıktılar: /Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/out

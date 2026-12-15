@@ -1,0 +1,8 @@
+[49sektor] 49 düğüm · eğitim 2205 · doğrulama 313 · test 404 hafta · cihaz cpu
+M4 Lasso-VAR alpha (doğrulamada seçildi): 0.03
+
+[49sektor] sabit 3710 epoch, K=4 H=32 λ=0.0, erken durdurma yok
+  kenar sayısı 2352 / 2352 (olası 2352)
+  kenar gücü Spearman (1985–98 vs 1999–2012): 0.151
+  en güçlü 235 kenar örtüşmesi: 42 (rastgele beklenen 23.5)
+  net yayıcı sıralaması Spearman: 0.640

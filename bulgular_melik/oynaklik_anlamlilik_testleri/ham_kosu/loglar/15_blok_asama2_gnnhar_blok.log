@@ -1,0 +1,66 @@
+  [h=1 qlike] blok_el k=3 (0.1 dk)
+  [h=1 qlike] blok_veri k=6 (0.3 dk)
+  [h=1 qlike] tam k=6 (0.4 dk)
+  [h=1 qlike] plasebo bitti (0.6 dk)
+  [h=1 mse] blok_el k=6 (0.8 dk)
+  [h=1 mse] blok_veri k=9 (1.0 dk)
+  [h=1 mse] tam k=6 (1.2 dk)
+  [h=1 mse] plasebo bitti (1.6 dk)
+  [h=4 qlike] blok_el k=3 (1.8 dk)
+  [h=4 qlike] blok_veri k=32 (2.0 dk)
+  [h=4 qlike] tam k=6 (2.2 dk)
+  [h=4 qlike] plasebo bitti (2.7 dk)
+  [h=4 mse] blok_el k=3 (2.9 dk)
+  [h=4 mse] blok_veri k=16 (3.1 dk)
+  [h=4 mse] tam k=16 (3.3 dk)
+  [h=4 mse] plasebo bitti (3.8 dk)
+
+[49 sektör · h=1 · qlike]
+                 oran_M2         p_vs_M2         p_vs_tam        
+bolum                val    test     val    test      val    test
+model                                                            
+M2                1.0000  1.0000     NaN     NaN      NaN     NaN
+GNNHAR-blok_el    0.9969  0.9851  0.0668  0.1705   0.7560  0.8283
+GNNHAR-blok_veri  0.9943  0.9801  0.0959  0.1954   0.4026  0.6265
+GNNHAR-tam        0.9946  0.9794  0.0706  0.1654      NaN     NaN
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0037       0.0029      0.0036     0.0952
+ test                0.0168       0.0173      0.0254     0.6190
+
+[49 sektör · h=1 · mse]
+                 oran_M2         p_vs_M2         p_vs_tam        
+bolum                val    test     val    test      val    test
+model                                                            
+M2                1.0000  1.0000     NaN     NaN      NaN     NaN
+GNNHAR-blok_el    0.9923  0.9682  0.0272  0.1680   0.8619  0.8216
+GNNHAR-blok_veri  0.9904  0.9736  0.0562  0.1920   0.8180  0.9342
+GNNHAR-tam        0.9881  0.9647  0.0408  0.1633      NaN     NaN
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0058       0.0047      0.0074     0.3333
+ test                0.0327       0.0268      0.0414     0.3333
+
+[49 sektör · h=4 · qlike]
+                 oran_M2         p_vs_M2         p_vs_tam        
+bolum                val    test     val    test      val    test
+model                                                            
+M2                1.0000  1.0000     NaN     NaN      NaN     NaN
+GNNHAR-blok_el    0.9874  1.0550  0.0654  0.8710   0.7236  0.1138
+GNNHAR-blok_veri  0.9801  1.1117  0.1086  0.8924   0.6251  0.2019
+GNNHAR-tam        0.9773  1.1271  0.1388  0.8801      NaN     NaN
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0116       0.0091      0.0153     0.2857
+ test               -0.0908      -0.0470      0.0110     0.7619
+
+[49 sektör · h=4 · mse]
+                 oran_M2         p_vs_M2         p_vs_tam        
+bolum                val    test     val    test      val    test
+model                                                            
+M2                1.0000  1.0000     NaN     NaN      NaN     NaN
+GNNHAR-blok_el    0.9862  0.9909  0.0298  0.2651   0.7734  0.1306
+GNNHAR-blok_veri  0.9717  1.0715  0.0406  0.8662   0.0788  0.4313
+GNNHAR-tam        0.9777  1.0725  0.0813  0.8609      NaN     NaN
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0142       0.0098      0.0124     0.0476
+ test               -0.0071      -0.0321      0.0325     0.1429
+
+Bitti: 3.8 dk

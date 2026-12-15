@@ -1,0 +1,13 @@
+bolum,model,R2_vs_sifir,oran_C1,oran_C1g,p_vs_C1,p_vs_C1g,gercek_kazanc,plasebo_ort,plasebo_95,plasebo_p
+val,C1 (MKT + ortalama),0.39997,1.00000,1.05471,,1.00000,,,,
+val,C2 (C1 + ebeveyn),0.43276,0.94534,0.99706,0.00000,0.23058,,,,
+val,C1g (C1 + grup ortalaması),0.43109,0.94813,1.00000,0.00000,,,,,
+val,C2g (C1g + ebeveyn),0.44817,0.91967,0.96999,0.00000,0.00000,,,,
+val,C2g_dis (C1g + başka gruptaki ebeveyn),0.44162,0.93059,0.98150,0.00000,0.00000,,,,
+test,C1 (MKT + ortalama),0.36501,1.00000,1.04460,,1.00000,,,,
+test,C2 (C1 + ebeveyn),0.39180,0.95781,1.00053,0.00000,0.56489,,,,
+test,C1g (C1 + grup ortalaması),0.39212,0.95730,1.00000,0.00000,,,,,
+test,C2g (C1g + ebeveyn),0.40620,0.93513,0.97684,0.00000,0.00000,,,,
+test,C2g_dis (C1g + başka gruptaki ebeveyn),0.40134,0.94279,0.98484,0.00000,0.00000,,,,
+val,"PLASEBO (C2g, karıştırılmış)",,,,,,0.03001,0.01645,0.02272,0.00990
+test,"PLASEBO (C2g, karıştırılmış)",,,,,,0.02316,0.01304,0.01991,0.01980

@@ -1,0 +1,5 @@
+model,L,bolum,R2_vs_zero,yon_isabeti
+iT,13,val,-0.00242,0.53915
+iT,13,test,0.00098,0.52162
+PatchTST,13,val,-0.00010,0.54763
+PatchTST,13,test,0.00440,0.53354

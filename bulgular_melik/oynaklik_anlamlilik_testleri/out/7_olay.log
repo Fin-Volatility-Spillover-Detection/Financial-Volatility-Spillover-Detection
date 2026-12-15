@@ -1,0 +1,61 @@
+girdi         liste            donem kaynak  h  olay_haftasi  kaynak_tepki  kaynak_p  p005_sektor  sansla_beklenen  p_genel
+  ham         hepsi              tum    Oil  0            24        0.2125    0.0924            4              2.4   0.2072
+  ham         hepsi              tum    Oil  1            24        0.0552    0.4425            2              2.4   0.7163
+  ham         hepsi              tum  Banks  0            16        0.4163    0.0041            4              2.4   0.2089
+  ham         hepsi              tum  Banks  1            16        0.3287    0.0173            0              2.4   1.0000
+  ham         hepsi              tum    Fin  0            15        0.1796    0.1203            1              2.4   0.9277
+  ham         hepsi              tum    Fin  1            15        0.3110    0.0205            0              2.4   1.0000
+  ham         hepsi  kesif 1971-2012    Oil  0            13        0.1215    0.2691            3              2.4   0.4394
+  ham         hepsi  kesif 1971-2012    Oil  1            13        0.1431    0.2306            1              2.4   0.9258
+  ham         hepsi  kesif 1971-2012  Banks  0            12        0.1763    0.1895            2              2.4   0.7177
+  ham         hepsi  kesif 1971-2012  Banks  1            12        0.3068    0.0553            4              2.4   0.2050
+  ham         hepsi  kesif 1971-2012    Fin  0             8        0.3622    0.0486            3              2.4   0.4376
+  ham         hepsi  kesif 1971-2012    Fin  1             8        0.2559    0.1293            1              2.4   0.9250
+  ham         hepsi tekrar 2013-2026    Oil  0            11        0.3201    0.1006            3              2.4   0.4321
+  ham         hepsi tekrar 2013-2026    Oil  1            11       -0.0487    0.7153            1              2.4   0.9162
+  ham         hepsi tekrar 2013-2026  Banks  0             4        1.1362    0.0000            4              2.4   0.2295
+  ham         hepsi tekrar 2013-2026  Banks  1             4        0.3942    0.0731            2              2.4   0.6758
+  ham         hepsi tekrar 2013-2026    Fin  0             7       -0.0290    0.5252            1              2.4   0.9143
+  ham         hepsi tekrar 2013-2026    Fin  1             7        0.3740    0.0356            0              2.4   1.0000
+  ham en az 2 model              tum    Oil  0            13        0.2791    0.0867            2              2.4   0.7140
+  ham en az 2 model              tum    Oil  1            13       -0.1188    0.7906            3              2.4   0.4388
+  ham en az 2 model              tum  Banks  0             9        0.5132    0.0056            2              2.4   0.7113
+  ham en az 2 model              tum  Banks  1             9        0.3594    0.0352            0              2.4   1.0000
+  ham en az 2 model              tum    Fin  0             8        0.3987    0.0317            2              2.4   0.7082
+  ham en az 2 model              tum    Fin  1             8        0.1826    0.2100            0              2.4   1.0000
+  ham en az 2 model  kesif 1971-2012    Oil  0             6        0.3790    0.0672            2              2.4   0.7038
+  ham en az 2 model  kesif 1971-2012    Oil  1             6       -0.1943    0.7702            0              2.4   1.0000
+  ham en az 2 model  kesif 1971-2012  Banks  0             6        0.2613    0.1565            0              2.4   1.0000
+  ham en az 2 model  kesif 1971-2012  Banks  1             6        0.3661    0.0760            1              2.4   0.9171
+  ham en az 2 model  kesif 1971-2012    Fin  0             5        0.6646    0.0079            2              2.4   0.7059
+  ham en az 2 model  kesif 1971-2012    Fin  1             5        0.1894    0.2764            0              2.4   1.0000
+  ham en az 2 model tekrar 2013-2026    Oil  0             7        0.1935    0.3187            2              2.4   0.6988
+  ham en az 2 model tekrar 2013-2026    Oil  1             7       -0.0540    0.6729            1              2.4   0.9142
+  ff3         hepsi              tum    Oil  0            24        0.4513    0.0048            4              2.4   0.2085
+  ff3         hepsi              tum    Oil  1            24        0.4298    0.0099            3              2.4   0.4383
+  ff3         hepsi              tum  Banks  0            16        0.4755    0.0111            6              2.4   0.0219
+  ff3         hepsi              tum  Banks  1            16        0.3757    0.0349            2              2.4   0.7186
+  ff3         hepsi              tum    Fin  0            15        0.3489    0.0486            5              2.4   0.0772
+  ff3         hepsi              tum    Fin  1            15        0.3102    0.0727            2              2.4   0.7201
+  ff3         hepsi  kesif 1971-2012    Oil  0            13        0.3276    0.0848            5              2.4   0.0724
+  ff3         hepsi  kesif 1971-2012    Oil  1            13        0.6507    0.0023            0              2.4   1.0000
+  ff3         hepsi  kesif 1971-2012  Banks  0            12        0.4186    0.0546            5              2.4   0.0726
+  ff3         hepsi  kesif 1971-2012  Banks  1            12        0.2761    0.1589            5              2.4   0.0714
+  ff3         hepsi  kesif 1971-2012    Fin  0             8        0.7729    0.0027            5              2.4   0.0735
+  ff3         hepsi  kesif 1971-2012    Fin  1             8        0.5649    0.0239            3              2.4   0.4420
+  ff3         hepsi tekrar 2013-2026    Oil  0            11        0.5975    0.0125            3              2.4   0.4359
+  ff3         hepsi tekrar 2013-2026    Oil  1            11        0.1686    0.3343            5              2.4   0.0864
+  ff3         hepsi tekrar 2013-2026  Banks  0             4        0.6464    0.0351            7              2.4   0.0115
+  ff3         hepsi tekrar 2013-2026  Banks  1             4        0.6743    0.0296            1              2.4   0.9150
+  ff3         hepsi tekrar 2013-2026    Fin  0             7       -0.1357    0.6485            1              2.4   0.9188
+  ff3         hepsi tekrar 2013-2026    Fin  1             7        0.0192    0.4511            1              2.4   0.9219
+
+q < 0,05:
+yok
+
+Hem keşifte hem tekrarda p < 0,05:
+girdi kaynak  h sektor  tepki_kesif  p_kesif  tepki_tekrar  p_tekrar
+  ham  Banks  0  FabPr       0.6211   0.0058        1.2558    0.0029
+  ff3    Oil  0   Guns       0.3625   0.0461        0.3683    0.0328
+  ff3  Banks  0  FabPr       0.5357   0.0286        1.4328    0.0142
+  ff3  Banks  0  BusSv       0.3925   0.0262        0.9996    0.0104

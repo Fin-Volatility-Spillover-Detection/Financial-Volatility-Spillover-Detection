@@ -1,0 +1,17 @@
+etkileyen,etkilenen
+Tüketim (döngüsel),Temel tüketim
+Altyapı (Util/Telcm),Temel tüketim
+Tüketim (döngüsel),Sağlık
+Tüketim (döngüsel),Malzeme
+Tüketim (döngüsel),Sanayi
+Tüketim (döngüsel),İnşaat
+Tüketim (döngüsel),Teknoloji
+Tüketim (döngüsel),Taşıma/toptan
+Tüketim (döngüsel),Finans
+Sağlık,Sanayi
+Metal/madencilik,Malzeme
+Malzeme,Sanayi
+Metal/madencilik,Sanayi
+Enerji,Sanayi
+Enerji,İnşaat
+Altyapı (Util/Telcm),Finans

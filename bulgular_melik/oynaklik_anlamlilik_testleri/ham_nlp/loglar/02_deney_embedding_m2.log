@@ -1,0 +1,192 @@
+bitti: 12grup h=1
+bitti: 12grup h=4
+bitti: 49sektor h=1
+bitti: 49sektor h=4
+
+[12grup · h=1]  oran < 1: M2'den az hata · p: tek yönlü DM
+              model   K   k       parca  hafta  QLIKE  oran_M2  p_vs_M2  oran_plasebo  p_vs_plasebo
+                 M2 NaN NaN         val    313 0.2693   1.0000      NaN           NaN           NaN
+                 M2 NaN NaN         tum    404 0.2852   1.0000      NaN           NaN           NaN
+                 M2 NaN NaN        kriz     86 0.4581   1.0000      NaN           NaN           NaN
+                 M2 NaN NaN      normal    318 0.2385   1.0000      NaN           NaN           NaN
+       M2+emb_ortak 1.0 8.0         val    313 0.2670   0.9915   0.0490           NaN           NaN
+       M2+emb_ortak 1.0 8.0         tum    404 0.2887   1.0123   0.9502        1.0043        0.7752
+       M2+emb_ortak 1.0 8.0        kriz     86 0.4787   1.0449   0.9906        1.0261        0.9741
+       M2+emb_ortak 1.0 8.0      normal    318 0.2374   0.9954   0.0297        0.9928        0.0374
+       M2+emb_ortak 1.0 8.0 sektor_olay    184 0.2498   1.0227   0.8407           NaN           NaN
+      M2+emb_sektor 4.0 2.0         val    313 0.2691   0.9994   0.2901           NaN           NaN
+      M2+emb_sektor 4.0 2.0         tum    404 0.2862   1.0034   0.9956        0.9891        0.0833
+      M2+emb_sektor 4.0 2.0        kriz     86 0.4600   1.0040   0.9002        0.9711        0.0674
+      M2+emb_sektor 4.0 2.0      normal    318 0.2392   1.0031   0.9977        0.9987        0.2976
+      M2+emb_sektor 4.0 2.0 sektor_olay    184 0.2579   1.0561   0.9802           NaN           NaN
+       M2+emb_ikisi 1.0 2.0         val    313 0.2691   0.9993   0.4477           NaN           NaN
+       M2+emb_ikisi 1.0 2.0         tum    404 0.2878   1.0091   0.9548        0.9999        0.4965
+       M2+emb_ikisi 1.0 2.0        kriz     86 0.4694   1.0245   0.9605        1.0173        0.9295
+       M2+emb_ikisi 1.0 2.0      normal    318 0.2387   1.0012   0.6535        0.9909        0.2358
+       M2+emb_ikisi 1.0 2.0 sektor_olay    184 0.2767   1.1331   0.9719           NaN           NaN
+ M2+emb_ortak_havuz 1.0 8.0         val    313 0.2674   0.9931   0.0647           NaN           NaN
+ M2+emb_ortak_havuz 1.0 8.0         tum    404 0.2872   1.0069   0.9712        1.0015        0.6228
+ M2+emb_ortak_havuz 1.0 8.0        kriz     86 0.4678   1.0210   0.9902        1.0090        0.7660
+ M2+emb_ortak_havuz 1.0 8.0      normal    318 0.2383   0.9995   0.3921        0.9976        0.2436
+ M2+emb_ortak_havuz 1.0 8.0 sektor_olay    184 0.2495   1.0214   0.9431           NaN           NaN
+M2+emb_sektor_havuz 1.0 2.0         val    313 0.2690   0.9989   0.1460           NaN           NaN
+M2+emb_sektor_havuz 1.0 2.0         tum    404 0.2853   1.0002   0.6928        0.9993        0.0948
+M2+emb_sektor_havuz 1.0 2.0        kriz     86 0.4585   1.0008   0.7938        1.0002        0.5861
+M2+emb_sektor_havuz 1.0 2.0      normal    318 0.2384   0.9999   0.3147        0.9989        0.0265
+M2+emb_sektor_havuz 1.0 2.0 sektor_olay    184 0.2446   1.0017   0.5633           NaN           NaN
+ M2+emb_ikisi_havuz 1.0 8.0         val    313 0.2674   0.9931   0.0627           NaN           NaN
+ M2+emb_ikisi_havuz 1.0 8.0         tum    404 0.2872   1.0069   0.9716        1.0022        0.6707
+ M2+emb_ikisi_havuz 1.0 8.0        kriz     86 0.4673   1.0200   0.9849        1.0090        0.7683
+ M2+emb_ikisi_havuz 1.0 8.0      normal    318 0.2385   1.0002   0.5346        0.9986        0.3448
+ M2+emb_ikisi_havuz 1.0 8.0 sektor_olay    184 0.2567   1.0510   0.9722           NaN           NaN
+       M2+tur_havuz 1.0 NaN         val    313 0.2672   0.9921   0.1111           NaN           NaN
+       M2+tur_havuz 1.0 NaN         tum    404 0.2910   1.0202   0.9652        1.0027        0.5702
+       M2+tur_havuz 1.0 NaN        kriz     86 0.4844   1.0572   0.9711        1.0384        0.9344
+       M2+tur_havuz 1.0 NaN      normal    318 0.2387   1.0010   0.6311        0.9841        0.1894
+       M2+tur_havuz 1.0 NaN sektor_olay    184 0.2559   1.0476   0.9370           NaN           NaN
+    M2+bayrak_havuz 1.0 NaN         val    313 0.2691   0.9992   0.1330           NaN           NaN
+    M2+bayrak_havuz 1.0 NaN         tum    404 0.2852   0.9998   0.2799        1.0001        0.5669
+    M2+bayrak_havuz 1.0 NaN        kriz     86 0.4581   0.9999   0.4762        1.0005        0.6898
+    M2+bayrak_havuz 1.0 NaN      normal    318 0.2384   0.9997   0.2098        0.9999        0.4302
+    M2+bayrak_havuz 1.0 NaN sektor_olay    184 0.2416   0.9893   0.1549           NaN           NaN
+
+[12grup · h=4]  oran < 1: M2'den az hata · p: tek yönlü DM
+              model    K   k       parca  hafta  QLIKE  oran_M2  p_vs_M2  oran_plasebo  p_vs_plasebo
+                 M2  NaN NaN         val    313 0.1569   1.0000      NaN           NaN           NaN
+                 M2  NaN NaN         tum    404 0.2807   1.0000      NaN           NaN           NaN
+                 M2  NaN NaN        kriz    101 0.7682   1.0000      NaN           NaN           NaN
+                 M2  NaN NaN      normal    303 0.1183   1.0000      NaN           NaN           NaN
+       M2+emb_ortak  1.0 4.0         val    313 0.1557   0.9926   0.1248           NaN           NaN
+       M2+emb_ortak  1.0 4.0         tum    404 0.2873   1.0233   0.9524        1.0099        0.9117
+       M2+emb_ortak  1.0 4.0        kriz    101 0.7934   1.0328   0.9622        1.0156        0.9580
+       M2+emb_ortak  1.0 4.0      normal    303 0.1186   1.0028   0.6596        0.9974        0.3800
+       M2+emb_ortak  1.0 4.0 sektor_olay    184 0.4345   1.0405   1.0000           NaN           NaN
+      M2+emb_sektor  4.0 2.0         val    313 0.1567   0.9988   0.1454           NaN           NaN
+      M2+emb_sektor  4.0 2.0         tum    404 0.2804   0.9989   0.4186        0.9819        0.0570
+      M2+emb_sektor  4.0 2.0        kriz    101 0.7644   0.9951   0.2427        0.9751        0.0507
+      M2+emb_sektor  4.0 2.0      normal    303 0.1191   1.0072   0.8966        0.9966        0.3307
+      M2+emb_sektor  4.0 2.0 sektor_olay    184 0.4231   1.0132   0.5694           NaN           NaN
+       M2+emb_ikisi  1.0 2.0         val    313 0.1563   0.9962   0.2962           NaN           NaN
+       M2+emb_ikisi  1.0 2.0         tum    404 0.2861   1.0190   0.9519        1.0096        0.8603
+       M2+emb_ikisi  1.0 2.0        kriz    101 0.7873   1.0248   0.9470        1.0126        0.8446
+       M2+emb_ikisi  1.0 2.0      normal    303 0.1190   1.0064   0.8739        1.0032        0.6958
+       M2+emb_ikisi  1.0 2.0 sektor_olay    184 0.4452   1.0663   0.9989           NaN           NaN
+ M2+emb_ortak_havuz 13.0 2.0         val    313 0.1560   0.9946   0.2650           NaN           NaN
+ M2+emb_ortak_havuz 13.0 2.0         tum    404 0.2846   1.0136   0.8159        1.0638        0.8707
+ M2+emb_ortak_havuz 13.0 2.0        kriz    101 0.7864   1.0237   0.8724        1.0997        0.8923
+ M2+emb_ortak_havuz 13.0 2.0      normal    303 0.1173   0.9918   0.1459        0.9914        0.1768
+ M2+emb_ortak_havuz 13.0 2.0 sektor_olay    184 0.4270   1.0225   0.9842           NaN           NaN
+M2+emb_sektor_havuz 13.0 2.0         val    313 0.1564   0.9969   0.0917           NaN           NaN
+M2+emb_sektor_havuz 13.0 2.0         tum    404 0.2861   1.0190   0.8738        1.0240        0.8515
+M2+emb_sektor_havuz 13.0 2.0        kriz    101 0.7895   1.0277   0.8827        1.0367        0.8710
+M2+emb_sektor_havuz 13.0 2.0      normal    303 0.1183   1.0003   0.5493        0.9968        0.2032
+M2+emb_sektor_havuz 13.0 2.0 sektor_olay    184 0.4654   1.1145   0.9938           NaN           NaN
+ M2+emb_ikisi_havuz 13.0 2.0         val    313 0.1558   0.9933   0.2232           NaN           NaN
+ M2+emb_ikisi_havuz 13.0 2.0         tum    404 0.2887   1.0283   0.8527        1.0860        0.8662
+ M2+emb_ikisi_havuz 13.0 2.0        kriz    101 0.8024   1.0445   0.8813        1.1356        0.8879
+ M2+emb_ikisi_havuz 13.0 2.0      normal    303 0.1175   0.9933   0.2055        0.9878        0.1267
+ M2+emb_ikisi_havuz 13.0 2.0 sektor_olay    184 0.4636   1.1102   0.9941           NaN           NaN
+       M2+tur_havuz  1.0 NaN         val    313 0.1555   0.9912   0.2529           NaN           NaN
+       M2+tur_havuz  1.0 NaN         tum    404 0.2929   1.0434   0.9911        1.0178        0.8196
+       M2+tur_havuz  1.0 NaN        kriz    101 0.8063   1.0496   0.9895        1.0366        0.9699
+       M2+tur_havuz  1.0 NaN      normal    303 0.1218   1.0300   0.9814        0.9785        0.2548
+       M2+tur_havuz  1.0 NaN sektor_olay    184 0.4497   1.0769   0.9989           NaN           NaN
+    M2+bayrak_havuz 13.0 NaN         val    313 0.1565   0.9973   0.1087           NaN           NaN
+    M2+bayrak_havuz 13.0 NaN         tum    404 0.2839   1.0113   0.8557        1.0115        0.8571
+    M2+bayrak_havuz 13.0 NaN        kriz    101 0.7811   1.0168   0.8683        1.0170        0.8684
+    M2+bayrak_havuz 13.0 NaN      normal    303 0.1182   0.9995   0.3933        0.9997        0.4331
+    M2+bayrak_havuz 13.0 NaN sektor_olay    184 0.4479   1.0726   0.9894           NaN           NaN
+
+[49sektor · h=1]  oran < 1: M2'den az hata · p: tek yönlü DM
+              model   K   k       parca  hafta  QLIKE  oran_M2  p_vs_M2  oran_plasebo  p_vs_plasebo
+                 M2 NaN NaN         val    313 0.4125   1.0000      NaN           NaN           NaN
+                 M2 NaN NaN         tum    404 0.4343   1.0000      NaN           NaN           NaN
+                 M2 NaN NaN        kriz     86 0.5977   1.0000      NaN           NaN           NaN
+                 M2 NaN NaN      normal    318 0.3902   1.0000      NaN           NaN           NaN
+       M2+emb_ortak 1.0 2.0         val    313 0.4109   0.9960   0.1670           NaN           NaN
+       M2+emb_ortak 1.0 2.0         tum    404 0.4355   1.0028   0.8324        1.0019        0.7495
+       M2+emb_ortak 1.0 2.0        kriz     86 0.6030   1.0089   0.8343        1.0071        0.7955
+       M2+emb_ortak 1.0 2.0      normal    318 0.3903   1.0003   0.5789        0.9997        0.4193
+       M2+emb_ortak 1.0 2.0 sektor_olay    236 0.3381   1.0023   0.5567           NaN           NaN
+      M2+emb_sektor 4.0 8.0         val    313 0.4144   1.0046   0.9177           NaN           NaN
+      M2+emb_sektor 4.0 8.0         tum    404 0.4473   1.0298   0.9929        0.0004        0.1310
+      M2+emb_sektor 4.0 8.0        kriz     86 0.6449   1.0790   0.9854        0.0001        0.1305
+      M2+emb_sektor 4.0 8.0      normal    318 0.3938   1.0094   0.9570        0.0021        0.1537
+      M2+emb_sektor 4.0 8.0 sektor_olay    236 1.4046   4.1645   1.0000           NaN           NaN
+       M2+emb_ikisi 4.0 8.0         val    313 0.4135   1.0025   0.7521           NaN           NaN
+       M2+emb_ikisi 4.0 8.0         tum    404 0.4538   1.0449   0.9990        0.0011        0.1310
+       M2+emb_ikisi 4.0 8.0        kriz     86 0.6656   1.1136   0.9975        0.0004        0.1307
+       M2+emb_ikisi 4.0 8.0      normal    318 0.3965   1.0164   0.9819        0.0063        0.1519
+       M2+emb_ikisi 4.0 8.0 sektor_olay    236 1.4334   4.2498   1.0000           NaN           NaN
+ M2+emb_ortak_havuz 1.0 8.0         val    313 0.4107   0.9956   0.0588           NaN           NaN
+ M2+emb_ortak_havuz 1.0 8.0         tum    404 0.4364   1.0048   0.9662        1.0004        0.5418
+ M2+emb_ortak_havuz 1.0 8.0        kriz     86 0.6079   1.0171   0.9859        1.0057        0.6732
+ M2+emb_ortak_havuz 1.0 8.0      normal    318 0.3901   0.9998   0.4237        0.9982        0.1609
+ M2+emb_ortak_havuz 1.0 8.0 sektor_olay    236 0.3381   1.0024   0.5621           NaN           NaN
+M2+emb_sektor_havuz 1.0 2.0         val    313 0.4124   0.9997   0.1679           NaN           NaN
+M2+emb_sektor_havuz 1.0 2.0         tum    404 0.4344   1.0001   0.7693        0.9998        0.1643
+M2+emb_sektor_havuz 1.0 2.0        kriz     86 0.5979   1.0004   0.7436        1.0001        0.5551
+M2+emb_sektor_havuz 1.0 2.0      normal    318 0.3902   1.0000   0.6152        0.9996        0.0826
+M2+emb_sektor_havuz 1.0 2.0 sektor_olay    236 0.3388   1.0045   0.5938           NaN           NaN
+ M2+emb_ikisi_havuz 1.0 2.0         val    313 0.4109   0.9960   0.1497           NaN           NaN
+ M2+emb_ikisi_havuz 1.0 2.0         tum    404 0.4350   1.0014   0.7503        1.0013        0.7218
+ M2+emb_ikisi_havuz 1.0 2.0        kriz     86 0.5996   1.0032   0.6780        1.0032        0.6757
+ M2+emb_ikisi_havuz 1.0 2.0      normal    318 0.3904   1.0007   0.7691        1.0005        0.6823
+ M2+emb_ikisi_havuz 1.0 2.0 sektor_olay    236 0.3392   1.0057   0.6223           NaN           NaN
+       M2+tur_havuz 1.0 NaN         val    313 0.4096   0.9929   0.0534           NaN           NaN
+       M2+tur_havuz 1.0 NaN         tum    404 0.4439   1.0220   0.9392        1.0117        0.7864
+       M2+tur_havuz 1.0 NaN        kriz     86 0.6403   1.0712   0.9394        1.0535        0.8908
+       M2+tur_havuz 1.0 NaN      normal    318 0.3908   1.0017   0.7700        0.9943        0.2659
+       M2+tur_havuz 1.0 NaN sektor_olay    236 0.3514   1.0419   0.9036           NaN           NaN
+    M2+bayrak_havuz 1.0 NaN         val    313 0.4124   0.9997   0.1804           NaN           NaN
+    M2+bayrak_havuz 1.0 NaN         tum    404 0.4343   0.9999   0.2692        0.9999        0.3036
+    M2+bayrak_havuz 1.0 NaN        kriz     86 0.5974   0.9995   0.2426        0.9996        0.2551
+    M2+bayrak_havuz 1.0 NaN      normal    318 0.3902   1.0000   0.5512        1.0000        0.5979
+    M2+bayrak_havuz 1.0 NaN sektor_olay    236 0.3294   0.9767   0.1477           NaN           NaN
+
+[49sektor · h=4]  oran < 1: M2'den az hata · p: tek yönlü DM
+              model    K   k       parca  hafta    QLIKE  oran_M2  p_vs_M2  oran_plasebo  p_vs_plasebo
+                 M2  NaN NaN         val    313   0.2152   1.0000      NaN           NaN           NaN
+                 M2  NaN NaN         tum    404   0.3515   1.0000      NaN           NaN           NaN
+                 M2  NaN NaN        kriz    101   0.8471   1.0000      NaN           NaN           NaN
+                 M2  NaN NaN      normal    303   0.1863   1.0000      NaN           NaN           NaN
+       M2+emb_ortak  1.0 4.0         val    313   0.2140   0.9942   0.1037           NaN           NaN
+       M2+emb_ortak  1.0 4.0         tum    404   0.3584   1.0195   0.9591        1.0098        0.9215
+       M2+emb_ortak  1.0 4.0        kriz    101   0.8721   1.0296   0.9607        1.0161        0.9460
+       M2+emb_ortak  1.0 4.0      normal    303   0.1871   1.0041   0.8227        1.0001        0.5096
+       M2+emb_ortak  1.0 4.0 sektor_olay    236   0.5633   1.0400   1.0000           NaN           NaN
+      M2+emb_sektor  1.0 2.0         val    313   0.2156   1.0017   0.8875           NaN           NaN
+      M2+emb_sektor  1.0 2.0         tum    404   2.2433   6.3815   0.8445        4.5191        0.8245
+      M2+emb_sektor  1.0 2.0        kriz    101   8.3939   9.9094   0.8518        5.9303        0.8308
+      M2+emb_sektor  1.0 2.0      normal    303   0.1931   1.0360   0.8983        1.0158        0.7005
+      M2+emb_sektor  1.0 2.0 sektor_olay    236 159.2141 293.9152   0.8416           NaN           NaN
+       M2+emb_ikisi  1.0 8.0         val    313   0.2149   0.9983   0.3377           NaN           NaN
+       M2+emb_ikisi  1.0 8.0         tum    404   0.3690   1.0497   0.9960        1.0029        0.5453
+       M2+emb_ikisi  1.0 8.0        kriz    101   0.8957   1.0574   0.9917        1.0264        0.9058
+       M2+emb_ikisi  1.0 8.0      normal    303   0.1934   1.0381   0.9786        0.9686        0.2754
+       M2+emb_ikisi  1.0 8.0 sektor_olay    236   1.3824   2.5519   0.9908           NaN           NaN
+ M2+emb_ortak_havuz 13.0 2.0         val    313   0.2144   0.9963   0.2821           NaN           NaN
+ M2+emb_ortak_havuz 13.0 2.0         tum    404   0.3546   1.0087   0.7954        1.0434        0.8694
+ M2+emb_ortak_havuz 13.0 2.0        kriz    101   0.8630   1.0188   0.8757        1.0783        0.8950
+ M2+emb_ortak_havuz 13.0 2.0      normal    303   0.1851   0.9933   0.0892        0.9935        0.1590
+ M2+emb_ortak_havuz 13.0 2.0 sektor_olay    236   0.5509   1.0169   0.9876           NaN           NaN
+M2+emb_sektor_havuz 13.0 2.0         val    313   0.2152   0.9996   0.3030           NaN           NaN
+M2+emb_sektor_havuz 13.0 2.0         tum    404   0.3538   1.0064   0.8678        1.0063        0.8511
+M2+emb_sektor_havuz 13.0 2.0        kriz    101   0.8563   1.0110   0.8860        1.0114        0.8834
+M2+emb_sektor_havuz 13.0 2.0      normal    303   0.1863   0.9995   0.1822        0.9985        0.0499
+M2+emb_sektor_havuz 13.0 2.0 sektor_olay    236   0.6046   1.1161   0.9963           NaN           NaN
+ M2+emb_ikisi_havuz 13.0 2.0         val    313   0.2144   0.9961   0.2740           NaN           NaN
+ M2+emb_ikisi_havuz 13.0 2.0         tum    404   0.3562   1.0132   0.8223        1.0491        0.8676
+ M2+emb_ikisi_havuz 13.0 2.0        kriz    101   0.8694   1.0264   0.8800        1.0889        0.8941
+ M2+emb_ikisi_havuz 13.0 2.0      normal    303   0.1851   0.9933   0.0899        0.9922        0.1203
+ M2+emb_ikisi_havuz 13.0 2.0 sektor_olay    236   0.5975   1.1029   0.9959           NaN           NaN
+       M2+tur_havuz  1.0 NaN         val    313   0.2133   0.9910   0.1832           NaN           NaN
+       M2+tur_havuz  1.0 NaN         tum    404   0.3667   1.0431   0.9871        1.0247        0.8966
+       M2+tur_havuz  1.0 NaN        kriz    101   0.8933   1.0546   0.9817        1.0424        0.9615
+       M2+tur_havuz  1.0 NaN      normal    303   0.1911   1.0256   0.9856        0.9982        0.4684
+       M2+tur_havuz  1.0 NaN sektor_olay    236   0.5920   1.0929   0.9971           NaN           NaN
+    M2+bayrak_havuz 13.0 NaN         val    313   0.2152   0.9997   0.3427           NaN           NaN
+    M2+bayrak_havuz 13.0 NaN         tum    404   0.3532   1.0048   0.8603        1.0042        0.8490
+    M2+bayrak_havuz 13.0 NaN        kriz    101   0.8541   1.0084   0.8821        1.0077        0.8853
+    M2+bayrak_havuz 13.0 NaN      normal    303   0.1862   0.9994   0.1182        0.9988        0.0301
+    M2+bayrak_havuz 13.0 NaN sektor_olay    236   0.5907   1.0905   0.9952           NaN           NaN

@@ -1,0 +1,40 @@
+  [qlike] STG makale gibi, DY (dy_4) bitti (4.0 dk)
+  [qlike] STG makale gibi, tam graf bitti (8.6 dk)
+  [qlike] STG M2 üstüne, DY (dy_4) bitti (11.6 dk)
+  [qlike] STG M2 üstüne, tam graf bitti (14.5 dk)
+  [qlike] plasebo bitti (23.8 dk)
+  [mse] STG makale gibi, DY (dy_4) bitti (29.3 dk)
+  [mse] STG makale gibi, tam graf bitti (33.9 dk)
+  [mse] STG M2 üstüne, DY (dy_4) bitti (36.9 dk)
+  [mse] STG M2 üstüne, tam graf bitti (39.6 dk)
+  [mse] plasebo bitti (49.7 dk)
+
+[12grup · h=1 · qlike]
+                           oran_M1         oran_M2         p_vs_M2        
+bolum                          val    test     val    test     val    test
+model                                                                     
+M1                          1.0000  1.0000  1.0124  1.0621  0.7908  0.8326
+M2                          0.9878  0.9415  1.0000  1.0000     NaN     NaN
+STG makale gibi, DY (dy_4)  1.0150  0.9026  1.0276  0.9587  0.8947  0.2642
+STG makale gibi, tam graf   1.1555  1.0965  1.1698  1.1646  1.0000  0.9978
+STG M2 üstüne, DY (dy_4)    0.9752  0.9483  0.9873  1.0072  0.0089  0.7632
+STG M2 üstüne, tam graf     0.9805  0.9329  0.9927  0.9908  0.0139  0.2065
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0113       0.0067      0.0122     0.2727
+ test                0.0043       0.0045      0.0089     0.4545
+
+[12grup · h=1 · mse]
+                           oran_M1         oran_M2         p_vs_M2        
+bolum                          val    test     val    test     val    test
+model                                                                     
+M1                          1.0000  1.0000  1.0207  1.0868  0.9767  0.8755
+M2                          0.9797  0.9201  1.0000  1.0000     NaN     NaN
+STG makale gibi, DY (dy_4)  0.9798  0.8387  1.0001  0.9115  0.5016  0.1281
+STG makale gibi, tam graf   1.1800  1.1194  1.2044  1.2166  1.0000  1.0000
+STG M2 üstüne, DY (dy_4)    0.9639  0.8865  0.9839  0.9635  0.0513  0.2105
+STG M2 üstüne, tam graf     0.9702  0.9006  0.9903  0.9788  0.0675  0.2273
+bolum  gercek_kazanc_tohum0  plasebo_ort  plasebo_95  plasebo_p
+  val                0.0180       0.0101      0.0154     0.0909
+ test                0.0284       0.0275      0.0355     0.7273
+
+Bitti: 49.7 dk

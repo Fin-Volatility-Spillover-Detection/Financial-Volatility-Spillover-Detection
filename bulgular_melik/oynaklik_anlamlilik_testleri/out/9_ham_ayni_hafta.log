@@ -1,0 +1,22 @@
+MKT + ortalama bitti
+MKT + ortalama + grup ort. bitti
+MKT + ortalama + SMB/HML bitti
+MKT + ortalama + SMB/HML + grup ort. bitti
+VAR p=1
+                                cita           graf bolum  kazanc_%  p_DM  plasebo_ort_%  plasebo_p
+                      MKT + ortalama LiNGAM ebeveyn   val    5.4121   0.0         3.0286     0.0099
+                      MKT + ortalama LiNGAM ebeveyn  test    4.1786   0.0         2.4981     0.0099
+                      MKT + ortalama   yönsüz komşu   val    9.4353   0.0         5.8986     0.0099
+                      MKT + ortalama   yönsüz komşu  test    7.8368   0.0         4.6860     0.0099
+          MKT + ortalama + grup ort. LiNGAM ebeveyn   val    2.9934   0.0         1.6465     0.0099
+          MKT + ortalama + grup ort. LiNGAM ebeveyn  test    2.3569   0.0         1.3085     0.0099
+          MKT + ortalama + grup ort.   yönsüz komşu   val    4.7181   0.0         3.0053     0.0099
+          MKT + ortalama + grup ort.   yönsüz komşu  test    3.7855   0.0         2.3177     0.0099
+            MKT + ortalama + SMB/HML LiNGAM ebeveyn   val    5.5994   0.0         3.0631     0.0099
+            MKT + ortalama + SMB/HML LiNGAM ebeveyn  test    4.4304   0.0         2.7126     0.0099
+            MKT + ortalama + SMB/HML   yönsüz komşu   val    9.6991   0.0         6.0248     0.0099
+            MKT + ortalama + SMB/HML   yönsüz komşu  test    8.2735   0.0         4.9077     0.0099
+MKT + ortalama + SMB/HML + grup ort. LiNGAM ebeveyn   val    3.1027   0.0         1.7081     0.0099
+MKT + ortalama + SMB/HML + grup ort. LiNGAM ebeveyn  test    2.6425   0.0         1.6001     0.0198
+MKT + ortalama + SMB/HML + grup ort.   yönsüz komşu   val    4.8977   0.0         3.3166     0.0099
+MKT + ortalama + SMB/HML + grup ort.   yönsüz komşu  test    4.3014   0.0         2.8545     0.0099

@@ -1,0 +1,74 @@
+{
+  "12grup": {
+    "VAR_p": 1,
+    "N": 13,
+    "T_egitim": 2217,
+    "JB_p<0.01_sayisi": 11,
+    "kosul_N-1": false,
+    "carpiklik_medyan": 0.11189775792149395,
+    "basiklik_fazlasi_medyan": 0.43669598158510026,
+    "en_normal_sok": {
+      "İnşaat": 0.44585739927370316,
+      "Enerji": 0.16736503466575167,
+      "Altyapı (Util/Telcm)": 0.00389607706578307
+    },
+    "ortalama_sok_vs_MKT_R2": 0.790516088183202,
+    "ortak_ortalamanin_sektor_sok_payi": 0.5685221900614822,
+    "rigobon[ADS ≤ −1]": {
+      "kotu_hafta": 238,
+      "BoxM_p": 2.846393971633887e-07,
+      "ozdegerler": [
+        0.45,
+        0.571,
+        0.595,
+        0.666,
+        0.754,
+        0.774,
+        0.902,
+        0.976,
+        0.979,
+        1.055,
+        1.202,
+        1.379,
+        1.551
+      ],
+      "esleme_kararliligi_ort": 0.3646153846153847
+    },
+    "rigobon[oynaklık (MKT_{t−1} > %75)]": {
+      "kotu_hafta": 554,
+      "BoxM_p": 0.0,
+      "ozdegerler": [
+        0.562,
+        0.586,
+        0.664,
+        0.705,
+        0.718,
+        0.792,
+        0.894,
+        0.915,
+        0.986,
+        1.051,
+        1.173,
+        1.325,
+        1.957
+      ],
+      "esleme_kararliligi_ort": 0.25115384615384617
+    }
+  },
+  "49sektor": {
+    "VAR_p": 1,
+    "N": 50,
+    "T_egitim": 2217,
+    "JB_p<0.01_sayisi": 50,
+    "kosul_N-1": true,
+    "carpiklik_medyan": -0.2743750887760429,
+    "basiklik_fazlasi_medyan": 0.6101736508213564,
+    "en_normal_sok": {
+      "Boxes": 0.005404146129189648,
+      "Fin": 0.001469506156415493,
+      "Banks": 0.001234528817813395
+    },
+    "ortalama_sok_vs_MKT_R2": 0.8365140003395852,
+    "ortak_ortalamanin_sektor_sok_payi": 0.3880603488610892
+  }
+}

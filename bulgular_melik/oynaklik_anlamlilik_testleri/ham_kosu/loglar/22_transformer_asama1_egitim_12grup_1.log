@@ -1,0 +1,20 @@
+  [12grup h=1] iT|tek L=52 d=32 katman=2 (0.3 dk)
+  [12grup h=1] iT|M2 L=52 d=32 katman=1 (0.4 dk)
+  [12grup h=1] iT-oz|tek L=52 d=64 katman=2 (0.9 dk)
+  [12grup h=1] iT-oz|M2 L=52 d=64 katman=1 (1.1 dk)
+  [12grup h=1] PatchTST|tek L=52 d=32 katman=1 (2.8 dk)
+  [12grup h=1] PatchTST|M2 L=52 d=64 katman=1 (4.4 dk)
+
+[12grup · h=1]
+             oran_M1         oran_M2         p_vs_M2         p_vs_oz        
+bolum            val    test     val    test     val    test     val    test
+model                                                                       
+M1            1.0000  1.0000  1.0207  1.0868  0.9767  0.8755     NaN     NaN
+M2            0.9797  0.9201  1.0000  1.0000     NaN     NaN     NaN     NaN
+iT|tek        0.9777  0.9142  0.9980  0.9936  0.4542  0.4413  0.1897  0.2608
+iT|M2         0.9733  0.9003  0.9934  0.9785  0.1532  0.0499  0.9507  0.1174
+iT-oz|tek     0.9882  0.9253  1.0086  1.0056  0.6702  0.5785     NaN     NaN
+iT-oz|M2      0.9702  0.9022  0.9903  0.9805  0.0578  0.0618     NaN     NaN
+PatchTST|tek  0.9884  1.0033  1.0089  1.0904  0.6760  0.8606     NaN     NaN
+PatchTST|M2   0.9727  0.9040  0.9929  0.9825  0.0887  0.0309     NaN     NaN
+Bitti: 4.4 dk

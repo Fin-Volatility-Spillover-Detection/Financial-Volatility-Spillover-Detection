@@ -1,0 +1,2 @@
+# Büyük tahmin dosyaları (yüzlerce MB); betikler yeniden üretir
+*.npz

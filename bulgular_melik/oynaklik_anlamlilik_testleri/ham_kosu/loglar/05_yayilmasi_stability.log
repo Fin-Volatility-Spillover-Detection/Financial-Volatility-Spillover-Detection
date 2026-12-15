@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/stability.py", line 4, in <module>
+    g = runpy.run_path(sys.argv[1])
+                       ~~~~~~~~^^^
+IndexError: list index out of range

@@ -1,0 +1,58 @@
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_ads_rejim_dy_neural_granger/ads_rejim.py:59: Pandas4Warning: DatetimeIndex.weekday is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  fri = Y.index + pd.to_timedelta((4 - Y.index.weekday) % 7, unit="D")  # etiketin haftasının Cuma'sı
+Rejim payları (hafta):
+  ana (ADS ≤ −1)   tüm  8.6% (251 hf) · eğitim 10.7% (238) · 2013–2026  1.8% (13)
+  ADS < 0          tüm 51.1% (1501 hf) · eğitim 47.1% (1044) · 2013–2026 63.7% (457)
+  NBER resesyon    tüm 12.9% (380 hf) · eğitim 16.5% (367) · 2013–2026  1.8% (13)
+Gerçek zamanlı ADS ile ana etiket uyumu (2008-12+): 98.1%  · gerçek zamanlı kötü hafta: 46, sonradan kötü hafta: 42
+
+[A] Rejime göre DY toplam yayılma (plasebo: rejim etiketleri dairesel kaydırılır; p = kötü−iyi farkı sahte etiketlerde en az bu kadar büyük çıkma oranı)
+  [12grup] ana (ADS ≤ −1)   eğitim 1985–2012 kötü  238 / iyi 1980 hf | DY std kötü  85.3% iyi  79.5% (p=0.003) | ortak-ayrılmış kötü  29.7% iyi  17.4% (p=0.116) | PC1 payı kötü 0.77 iyi 0.66 (p=0.043)
+  [12grup] ana (ADS ≤ −1) / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+  [12grup] ADS < 0          eğitim 1985–2012 kötü 1044 / iyi 1174 hf | DY std kötü  82.6% iyi  78.8% (p=0.040) | ortak-ayrılmış kötü  21.0% iyi  17.4% (p=0.119) | PC1 payı kötü 0.72 iyi 0.66 (p=0.079)
+  [12grup] ADS < 0          2013–2026        kötü  456 / iyi  260 hf | DY std kötü  81.0% iyi  81.7% (p=0.733) | ortak-ayrılmış kötü  21.0% iyi  24.8% (p=0.713) | PC1 payı kötü 0.72 iyi 0.68 (p=0.307)
+  [12grup] NBER resesyon    eğitim 1985–2012 kötü  367 / iyi 1851 hf | DY std kötü  82.6% iyi  79.3% (p=0.129) | ortak-ayrılmış kötü  27.1% iyi  17.4% (p=0.069) | PC1 payı kötü 0.73 iyi 0.66 (p=0.168)
+  [12grup] NBER resesyon / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+  [49sektor] ana (ADS ≤ −1)   eğitim 1985–2012 kötü  238 / iyi 1980 hf | DY std kötü  93.4% iyi  89.4% (p=0.025) | ortak-ayrılmış kötü  56.6% iyi  29.1% (p=0.008) | PC1 payı kötü 0.64 iyi 0.48 (p=0.033)
+  [49sektor] ana (ADS ≤ −1) / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+  [49sektor] ADS < 0          eğitim 1985–2012 kötü 1044 / iyi 1174 hf | DY std kötü  91.7% iyi  89.1% (p=0.024) | ortak-ayrılmış kötü  35.2% iyi  30.1% (p=0.024) | PC1 payı kötü 0.55 iyi 0.47 (p=0.073)
+  [49sektor] ADS < 0          2013–2026        kötü  456 / iyi  260 hf | DY std kötü  91.4% iyi  91.2% (p=0.512) | ortak-ayrılmış kötü  41.4% iyi  47.8% (p=0.073) | PC1 payı kötü 0.57 iyi 0.51 (p=0.171)
+  [49sektor] NBER resesyon    eğitim 1985–2012 kötü  367 / iyi 1851 hf | DY std kötü  92.4% iyi  89.1% (p=0.073) | ortak-ayrılmış kötü  49.6% iyi  29.0% (p=0.024) | PC1 payı kötü 0.58 iyi 0.47 (p=0.098)
+  [49sektor] NBER resesyon / 2013–2026: kötü hafta sayısı (13) VAR için az, atlandı
+
+[B] Kötü dönem ikili yayılma (ortak faktör ayrılmış DY) krizler arasında tekrar ediyor mu? (1985–2005 vs 2006–2026)
+  [12grup] geçerli plasebo sayısı: 297
+  [12grup] kötü haftalar: 1985–2005 174 hf, 2006–2026 77 hf
+  [12grup] ikili tablo Spearman: kötü dönem 0.060 (plasebo ort 0.057, p=0.497) · iyi dönem 0.361
+
+[C] Önceki modellerin kötü / iyi haftalardaki başarısı (R², "HAR + ortak" M2'ye göre; rejim = tahminin yapıldığı hafta)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py:78: RuntimeWarning: invalid value encountered in scalar divide
+  st = d.mean() / np.sqrt(v / T)
+/Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_yayilmasi_neural_granger_var_dy/group_dy.py:78: RuntimeWarning: invalid value encountered in scalar divide
+  st = d.mean() / np.sqrt(v / T)
+  [12grup/val/sonradan ADS] iyi(313hf) M4 +0.00% p=nan  iyi(313hf) N2 +0.26% p=0.27  iyi(313hf) NG +0.26% p=0.27
+  [12grup/val/gerçek zamanlı ADS] iyi(313hf) M4 +0.00% p=nan  iyi(313hf) N2 +0.26% p=0.27  iyi(313hf) NG +0.26% p=0.27
+  [12grup/test/sonradan ADS] kötü(13hf) M4 +0.00% p=nan  kötü(13hf) N2 +8.89% p=0.12  kötü(13hf) NG +8.90% p=0.12  iyi(391hf) M4 +0.00% p=nan  iyi(391hf) N2 -0.11% p=0.62  iyi(391hf) NG -0.11% p=0.62
+  [12grup/test/gerçek zamanlı ADS] kötü(11hf) M4 +0.00% p=nan  kötü(11hf) N2 -3.33% p=0.89  kötü(11hf) NG -3.34% p=0.89  iyi(393hf) M4 +0.00% p=nan  iyi(393hf) N2 +0.85% p=0.16  iyi(393hf) NG +0.85% p=0.16
+  [49sektor/val/sonradan ADS] iyi(313hf) M4 +0.08% p=0.22  iyi(313hf) N2 +0.28% p=0.08  iyi(313hf) NG +0.35% p=0.15
+  [49sektor/val/gerçek zamanlı ADS] iyi(313hf) M4 +0.08% p=0.22  iyi(313hf) N2 +0.28% p=0.08  iyi(313hf) NG +0.35% p=0.15
+  [49sektor/test/sonradan ADS] kötü(13hf) M4 -0.11% p=0.72  kötü(13hf) N2 +6.07% p=0.13  kötü(13hf) NG +8.59% p=0.12  iyi(391hf) M4 +0.05% p=0.21  iyi(391hf) N2 +0.01% p=0.48  iyi(391hf) NG +0.01% p=0.49
+  [49sektor/test/gerçek zamanlı ADS] kötü(11hf) M4 +0.38% p=0.22  kötü(11hf) N2 -2.37% p=0.93  kötü(11hf) NG -3.12% p=0.90  iyi(393hf) M4 +0.04% p=0.28  iyi(393hf) N2 +0.48% p=0.13  iyi(393hf) NG +0.67% p=0.14
+
+[C2] Kötü haftalara özel Lasso-VAR: eğitimdeki kötü haftalarda fit, testte gerçek zamanlı ADS ≤ −1 olan haftalarda uygulanır (diğer haftalar M2)
+  [12grup] kötü (gerçek zamanlı)  ( 11 hf) M4 (bütün haftalar)    R² vs M2 +0.00%  DM= 0.59 p=0.284  (eğitimde 237 kötü hafta)
+  [12grup] kötü (gerçek zamanlı)  ( 11 hf) M4-kötü, rejime göre   R² vs M2 -2.33%  DM=-0.80 p=0.778  (eğitimde 237 kötü hafta)
+  [12grup] bütün test             (404 hf) M4 (bütün haftalar)    R² vs M2 +0.00%  DM= 1.81 p=0.036  (eğitimde 237 kötü hafta)
+  [12grup] bütün test             (404 hf) M4-kötü, rejime göre   R² vs M2 -0.04%  DM=-0.63 p=0.736  (eğitimde 237 kötü hafta)
+  [49sektor] kötü (gerçek zamanlı)  ( 11 hf) M4 (bütün haftalar)    R² vs M2 +0.38%  DM= 0.81 p=0.217  (eğitimde 237 kötü hafta)
+  [49sektor] kötü (gerçek zamanlı)  ( 11 hf) M4-kötü, rejime göre   R² vs M2 -10.90%  DM=-3.41 p=0.997  (eğitimde 237 kötü hafta)
+  [49sektor] bütün test             (404 hf) M4 (bütün haftalar)    R² vs M2 +0.04%  DM= 0.67 p=0.252  (eğitimde 237 kötü hafta)
+  [49sektor] bütün test             (404 hf) M4-kötü, rejime göre   R² vs M2 -0.18%  DM=-1.53 p=0.937  (eğitimde 237 kötü hafta)
+
+[D] Kayan pencereli DY (12 grup, 104 hafta, 4 haftada bir)
+  korelasyon(TCI_std, pencerenin ortalama ADS'si) = -0.445   (pencereler örtüştüğü için anlamlılık testi yapılmadı)
+  korelasyon(TCI_adj, pencerenin ortalama ADS'si) = -0.398   (pencereler örtüştüğü için anlamlılık testi yapılmadı)
+  korelasyon(PC1_payi, pencerenin ortalama ADS'si) = -0.458   (pencereler örtüştüğü için anlamlılık testi yapılmadı)
+  standart DY'nin en yüksek olduğu pencere sonları: 2010-07-30 (89%), 2008-11-21 (89%), 2010-07-02 (89%), 2010-06-04 (89%), 2010-08-27 (89%)
+
+Bitti: 0.1 dk · çıktılar /Users/melik/Desktop/Financial-Volatility-Spillover-Detection/bulgular_melik/oynaklik_anlamlilik_testleri/ham_kosu/oynaklik_ads_rejim_dy_neural_granger/out

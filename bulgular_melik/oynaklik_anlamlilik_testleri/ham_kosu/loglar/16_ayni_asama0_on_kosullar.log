@@ -1,0 +1,16 @@
+
+[12grup] VAR p=1, N=13, T=2217
+  JB p<0,01: 11/13 (koşul ≥ N−1: False) · medyan çarpıklık 0.11, medyan fazla basıklık 0.44
+  en normal 3 şok (JB p): {'İnşaat': 0.44585739927370316, 'Enerji': 0.16736503466575167, 'Altyapı (Util/Telcm)': 0.00389607706578307}
+  sektör şoklarının kesitsel ortalaması ~ MKT şoku R² = 0.791; kesitsel ortalamanın sektör şoku varyansındaki payı = 0.569
+  Rigobon [ADS ≤ −1]: kötü hafta 238, Box M p = 2.85e-07
+    özdeğerler (σ²_kötü/σ²_sakin): [0.45, 0.57, 0.6, 0.67, 0.75, 0.77, 0.9, 0.98, 0.98, 1.05, 1.2, 1.38, 1.55]
+    önyüklemede şok–değişken eşleşmesinin aynı kalma oranı: 0.36
+  Rigobon [oynaklık (MKT_{t−1} > %75)]: kötü hafta 554, Box M p = 0.00e+00
+    özdeğerler (σ²_kötü/σ²_sakin): [0.56, 0.59, 0.66, 0.71, 0.72, 0.79, 0.89, 0.92, 0.99, 1.05, 1.17, 1.33, 1.96]
+    önyüklemede şok–değişken eşleşmesinin aynı kalma oranı: 0.25
+
+[49sektor] VAR p=1, N=50, T=2217
+  JB p<0,01: 50/50 (koşul ≥ N−1: True) · medyan çarpıklık -0.27, medyan fazla basıklık 0.61
+  en normal 3 şok (JB p): {'Boxes': 0.005404146129189648, 'Fin': 0.001469506156415493, 'Banks': 0.001234528817813395}
+  sektör şoklarının kesitsel ortalaması ~ MKT şoku R² = 0.837; kesitsel ortalamanın sektör şoku varyansındaki payı = 0.388

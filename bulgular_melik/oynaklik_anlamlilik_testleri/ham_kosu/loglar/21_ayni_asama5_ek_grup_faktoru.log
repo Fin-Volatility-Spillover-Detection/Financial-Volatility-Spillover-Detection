@@ -1,0 +1,13 @@
+                                       R2_vs_sifir         oran_C1g         p_vs_C1      p_vs_C1g        
+bolum                                          val    test      val    test     val test      val    test
+model                                                                                                    
+C1 (MKT + ortalama)                         0.4000  0.3650   1.0547  1.0446     NaN  NaN   1.0000  1.0000
+C2 (C1 + ebeveyn)                           0.4328  0.3918   0.9971  1.0005     0.0  0.0   0.2306  0.5649
+C1g (C1 + grup ortalaması)                  0.4311  0.3921   1.0000  1.0000     0.0  0.0      NaN     NaN
+C2g (C1g + ebeveyn)                         0.4482  0.4062   0.9700  0.9768     0.0  0.0   0.0000  0.0000
+C2g_dis (C1g + başka gruptaki ebeveyn)      0.4416  0.4013   0.9815  0.9848     0.0  0.0   0.0000  0.0000
+bolum  gercek_kazanc  plasebo_ort  plasebo_95  plasebo_p
+  val         0.0300       0.0164      0.0227     0.0099
+ test         0.0232       0.0130      0.0199     0.0198
+
+LiNGAM ebeveyn kenarı: 440, aynı grup içinde: 68 (rastgele beklenen ≈ 37)
