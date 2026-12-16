@@ -1,0 +1,73 @@
+siklik,lag,segment,seri,mcs_p,kayip,n
+haftalik,A,bütün,HAR,0.07060,0.41424,1865
+haftalik,A,bütün,HAR+ortak,0.19140,0.39292,1865
+haftalik,A,bütün,HAR+ortak (ağ.),0.41800,0.39080,1865
+haftalik,A,bütün,iT,1.00000,0.38735,1865
+haftalik,A,bütün,iT (ağ.),0.83700,0.38927,1865
+haftalik,A,bütün,Ortalama eşit,0.83700,0.38870,1865
+haftalik,A,kriz,HAR,0.14760,0.60110,322
+haftalik,A,kriz,HAR+ortak,0.14760,0.50507,322
+haftalik,A,kriz,HAR+ortak (ağ.),0.72200,0.47352,322
+haftalik,A,kriz,iT,0.54440,0.49002,322
+haftalik,A,kriz,iT (ağ.),1.00000,0.47066,322
+haftalik,A,kriz,Ortalama eşit,0.38800,0.49473,322
+haftalik,A,normal,HAR,0.00260,0.37524,1543
+haftalik,A,normal,HAR+ortak,0.00260,0.36952,1543
+haftalik,A,normal,HAR+ortak (ağ.),0.00220,0.37353,1543
+haftalik,A,normal,iT,1.00000,0.36593,1543
+haftalik,A,normal,iT (ağ.),0.00260,0.37229,1543
+haftalik,A,normal,Ortalama eşit,0.22320,0.36658,1543
+haftalik,B,bütün,HAR,0.01720,0.41287,1865
+haftalik,B,bütün,HAR+ortak,0.33480,0.39156,1865
+haftalik,B,bütün,HAR+ortak (ağ.),0.48580,0.39128,1865
+haftalik,B,bütün,iT,1.00000,0.38870,1865
+haftalik,B,bütün,iT (ağ.),0.95480,0.38930,1865
+haftalik,B,bütün,Ortalama eşit,0.95480,0.38898,1865
+haftalik,B,kriz,HAR,0.09320,0.57549,322
+haftalik,B,kriz,HAR+ortak,0.09320,0.49501,322
+haftalik,B,kriz,HAR+ortak (ağ.),0.68220,0.46802,322
+haftalik,B,kriz,iT,0.28060,0.49034,322
+haftalik,B,kriz,iT (ağ.),1.00000,0.46610,322
+haftalik,B,kriz,Ortalama eşit,0.20440,0.49060,322
+haftalik,B,normal,HAR,0.00020,0.37893,1543
+haftalik,B,normal,HAR+ortak,0.00480,0.36997,1543
+haftalik,B,normal,HAR+ortak (ağ.),0.00020,0.37527,1543
+haftalik,B,normal,iT,1.00000,0.36749,1543
+haftalik,B,normal,iT (ağ.),0.00100,0.37327,1543
+haftalik,B,normal,Ortalama eşit,0.63500,0.36777,1543
+2haftalik,A,bütün,HAR,0.18240,0.30506,933
+2haftalik,A,bütün,HAR+ortak,0.29600,0.28867,933
+2haftalik,A,bütün,HAR+ortak (ağ.),0.29600,0.28663,933
+2haftalik,A,bütün,iT,0.59460,0.28359,933
+2haftalik,A,bütün,iT (ağ.),1.00000,0.28076,933
+2haftalik,A,bütün,Ortalama eşit,0.59460,0.28417,933
+2haftalik,A,kriz,HAR,0.18600,0.58003,171
+2haftalik,A,kriz,HAR+ortak,0.18600,0.50112,171
+2haftalik,A,kriz,HAR+ortak (ağ.),0.18600,0.47250,171
+2haftalik,A,kriz,iT,0.18600,0.48126,171
+2haftalik,A,kriz,iT (ağ.),1.00000,0.44288,171
+2haftalik,A,kriz,Ortalama eşit,0.18600,0.48701,171
+2haftalik,A,normal,HAR,0.31900,0.24336,762
+2haftalik,A,normal,HAR+ortak,0.31900,0.24100,762
+2haftalik,A,normal,HAR+ortak (ağ.),0.03220,0.24492,762
+2haftalik,A,normal,iT,0.47140,0.23923,762
+2haftalik,A,normal,iT (ağ.),0.31900,0.24438,762
+2haftalik,A,normal,Ortalama eşit,1.00000,0.23865,762
+2haftalik,B,bütün,HAR,0.08060,0.30293,933
+2haftalik,B,bütün,HAR+ortak,0.75940,0.28546,933
+2haftalik,B,bütün,HAR+ortak (ağ.),0.75940,0.28555,933
+2haftalik,B,bütün,iT,0.75940,0.28335,933
+2haftalik,B,bütün,iT (ağ.),0.75940,0.28649,933
+2haftalik,B,bütün,Ortalama eşit,1.00000,0.28276,933
+2haftalik,B,kriz,HAR,0.13320,0.55366,171
+2haftalik,B,kriz,HAR+ortak,0.16160,0.48415,171
+2haftalik,B,kriz,HAR+ortak (ağ.),1.00000,0.45880,171
+2haftalik,B,kriz,iT,0.16160,0.48688,171
+2haftalik,B,kriz,iT (ağ.),0.56040,0.46309,171
+2haftalik,B,kriz,Ortalama eşit,0.16160,0.48160,171
+2haftalik,B,normal,HAR,0.02380,0.24666,762
+2haftalik,B,normal,HAR+ortak,0.02700,0.24087,762
+2haftalik,B,normal,HAR+ortak (ağ.),0.00640,0.24667,762
+2haftalik,B,normal,iT,1.00000,0.23768,762
+2haftalik,B,normal,iT (ağ.),0.02700,0.24685,762
+2haftalik,B,normal,Ortalama eşit,0.54100,0.23813,762

@@ -1369,3 +1369,116 @@ Bu bölümdeki p ve q değerleri **keşif amaçlıdır** (q, her konfigürasyon,
 | 2 haftalık 1/2/26 | HAR | W=2: 13, W=3: 7, W=5: 16 | – |
 | 2 haftalık 1/2/26 | HAR+ortak | W=2: 18, W=3: 6, W=5: 12 | – |
 | 2 haftalık 1/2/26 | iT | W=2: 18, W=3: 5, W=5: 13 | 6 |
+
+## 18. Adım 2: ön kayıtlı testler, panel DM ve Model Confidence Set
+
+Tasarım bölüm 16'da, sonuçlar görülmeden sabitlendi. Kod: `18_analiz.py 18`, testler `src/sektorgraf/evaluation/testler.py` (`tests/test_testler.py`). Eski 118'lik BH tablosu (bölüm 15) ek olarak duruyor.
+
+### 18.1 Ana sonuç (haftalık, QLIKE, 1991–2026, Holm)
+
+| Karşılaştırma | HAR 1/4/13 | HAR 1/4/52 |
+|---|---|---|
+| K1: iTransformer, HAR + ortak'tan iyi mi | **evet**, +%1,4 (Holm 0,003) | hayır, +%0,7 (Holm 0,109) |
+| K2: ağırlık, HAR + ortak'ın kriz hatasını azaltıyor mu | hayır, +%6,2 (Holm 0,238) | hayır, +%5,5 (Holm 0,238) |
+| K3: ağırlık, iTransformer'ın kriz hatasını azaltıyor mu | hayır, +%4,0 (Holm 0,238) | hayır, +%4,9 (Holm 0,238) |
+| K4: eşit ağırlıklı ortalama, HAR + ortak'tan iyi mi | **evet**, +%1,1 (Holm <0,001) | **evet**, +%0,7 (Holm <0,001) |
+
+### 18.2 Yorum
+
+- **En sağlam bulgu K4.** İki HAR gecikmesinde anlamlı, 1991–2018 ve 2019–2026'da aynı yönde (1/4/52'de 2019–2026 tek başına p=0,079), MSE'de de aynı. Etki küçük (%0,7–1,1).
+- **K1 gecikme seçimine bağlı.** 1/4/13'te anlamlı, 1/4/52'de Holm sonrası değil.
+- **Kriz ağırlığı anlamlı değil.** Yön her yerde pozitif, ama büyük kazanç son döneme ait: 2019–2026'da %12–16, 1991–2018'de yalnız %1–2,3. Bölüm 15'te görülen kriz kazancının büyüklüğü 2019 sonrasına özgü görünüyor. Test 63'ten 322 kriz haftasına çıktı; kanıt yine yetmiyor (kriz bloğu sayısı G=19).
+- **MCS DM'den daha temkinli.** Haftalıkta bütün haftalarda HAR + ortak %90 güven kümesinde kalıyor (p=0,19 ve 0,34), yani "en iyi modellerden biri değil" denemiyor. Normal haftalarda yalnız iTransformer ve eşit ortalama kalıyor. Kriz haftalarında en düşük hata ağırlıklı serilerde; 1/4/52'de ağırlıksız HAR ve HAR + ortak kümeden düşüyor (p=0,093), 1/4/13'te hiçbiri düşmüyor.
+
+### 18.3 Sınırlar
+
+- Mimari ayarı FF3 doğrulamasında (2013–2018) seçilmişti; bu yıllar burada test sayılıyor. 2019–2026 da önceki koşularda görülmüştü (bölüm 16.3).
+- İkincil ve dönem ayrımlı tablolar düzeltmesizdir; oradaki küçük p değerleri (örneğin 2 haftalık K2 ve K3) tek başına bulgu sayılmaz.
+
+### 18.4 Tablolar
+
+**Ana test: haftalık, QLIKE, 1991–2026, Holm (8 test)**
+
+| No | Karşılaştırma | Hafta | Konfigürasyon | n | İyileşme [%95 GA] | DM p (tek yönlü) | Holm p | p çift yönlü | p (HAC 8) | p (kriz bloğu kümeli) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| K1 | iT − HAR+ortak | bütün | haftalık 1/4/13 | 1865 | +1,4% [+0,6%, +2,3%] | <0,001 | **0,003** | 0,001 | <0,001 | – |
+| K1 | iT − HAR+ortak | bütün | haftalık 1/4/52 | 1865 | +0,7% [+0,0%, +1,4%] | 0,022 | 0,109 | 0,044 | 0,018 | – |
+| K2 | HAR+ortak (ağ.) − HAR+ortak | kriz | haftalık 1/4/13 | 322 | +6,2% [-2,2%, +14,6%] | 0,073 | 0,238 | 0,146 | 0,078 | 0,101 (G=19) |
+| K2 | HAR+ortak (ağ.) − HAR+ortak | kriz | haftalık 1/4/52 | 322 | +5,5% [-1,4%, +12,3%] | 0,060 | 0,238 | 0,119 | 0,062 | 0,081 (G=19) |
+| K3 | iT (ağ.) − iT | kriz | haftalık 1/4/13 | 322 | +4,0% [-5,3%, +13,3%] | 0,203 | 0,238 | 0,406 | 0,209 | 0,229 (G=19) |
+| K3 | iT (ağ.) − iT | kriz | haftalık 1/4/52 | 322 | +4,9% [-2,1%, +12,0%] | 0,085 | 0,238 | 0,170 | 0,093 | 0,118 (G=19) |
+| K4 | Ortalama eşit − HAR+ortak | bütün | haftalık 1/4/13 | 1865 | +1,1% [+0,6%, +1,5%] | <0,001 | **<0,001** | <0,001 | <0,001 | – |
+| K4 | Ortalama eşit − HAR+ortak | bütün | haftalık 1/4/52 | 1865 | +0,7% [+0,3%, +1,0%] | <0,001 | **<0,001** | <0,001 | <0,001 | – |
+
+**Aynı dört karşılaştırma, dönemlere ayrılmış (haftalık, QLIKE; Holm yok, keşif)**
+
+| No | Konfigürasyon | 1991–2018 | 2019–2026 |
+|---|---|---|---|
+| K1 | haftalık 1/4/13 | +1,1% [+0,3%, +1,9%] p=0,004 | +2,5% [-0,0%, +5,1%] p=0,025 |
+| K1 | haftalık 1/4/52 | +0,8% [+0,0%, +1,5%] p=0,019 | +0,6% [-1,3%, +2,5%] p=0,260 |
+| K2 | haftalık 1/4/13 | +2,3% [-1,5%, +6,1%] p=0,122 | +16,2% [-10,8%, +43,3%] p=0,122 |
+| K2 | haftalık 1/4/52 | +2,3% [-1,6%, +6,1%] p=0,123 | +13,6% [-8,0%, +35,2%] p=0,110 |
+| K3 | haftalık 1/4/13 | +1,0% [-3,2%, +5,2%] p=0,318 | +11,8% [-20,1%, +43,7%] p=0,235 |
+| K3 | haftalık 1/4/52 | +2,3% [-0,8%, +5,4%] p=0,076 | +11,9% [-11,8%, +35,5%] p=0,165 |
+| K4 | haftalık 1/4/13 | +0,8% [+0,4%, +1,3%] p=<0,001 | +1,8% [+0,4%, +3,2%] p=0,006 |
+| K4 | haftalık 1/4/52 | +0,6% [+0,3%, +1,0%] p=<0,001 | +0,7% [-0,3%, +1,7%] p=0,079 |
+
+**İkincil: haftalık MSE ve 2 haftalık QLIKE / MSE, 1991–2026 (keşif, düzeltmesiz)**
+
+| No | Konfigürasyon | Ölçü | İyileşme [%95 GA], p |
+|---|---|---|---|
+| K1 | haftalık 1/4/13 | MSE | +1,0% [+0,5%, +1,6%] p=<0,001 |
+| K1 | haftalık 1/4/52 | MSE | +0,6% [+0,1%, +1,2%] p=0,015 |
+| K1 | 2 haftalık 1/2/6 | QLIKE | +1,8% [-0,6%, +4,2%] p=0,076 |
+| K1 | 2 haftalık 1/2/6 | MSE | +1,2% [+0,0%, +2,4%] p=0,021 |
+| K1 | 2 haftalık 1/2/26 | QLIKE | +0,7% [-1,0%, +2,5%] p=0,208 |
+| K1 | 2 haftalık 1/2/26 | MSE | +1,2% [+0,0%, +2,3%] p=0,023 |
+| K2 | haftalık 1/4/13 | MSE | +3,6% [-0,0%, +7,2%] p=0,026 |
+| K2 | haftalık 1/4/52 | MSE | +3,5% [+0,6%, +6,5%] p=0,010 |
+| K2 | 2 haftalık 1/2/6 | QLIKE | +5,7% [-0,3%, +11,7%] p=0,032 |
+| K2 | 2 haftalık 1/2/6 | MSE | +2,8% [-0,3%, +6,0%] p=0,040 |
+| K2 | 2 haftalık 1/2/26 | QLIKE | +5,2% [+0,3%, +10,1%] p=0,019 |
+| K2 | 2 haftalık 1/2/26 | MSE | +3,0% [+0,1%, +5,8%] p=0,022 |
+| K3 | haftalık 1/4/13 | MSE | +1,7% [-2,6%, +5,9%] p=0,219 |
+| K3 | haftalık 1/4/52 | MSE | +2,0% [-1,4%, +5,5%] p=0,125 |
+| K3 | 2 haftalık 1/2/6 | QLIKE | +8,0% [+0,9%, +15,1%] p=0,015 |
+| K3 | 2 haftalık 1/2/6 | MSE | +4,2% [+1,0%, +7,5%] p=0,006 |
+| K3 | 2 haftalık 1/2/26 | QLIKE | +4,9% [-0,8%, +10,5%] p=0,046 |
+| K3 | 2 haftalık 1/2/26 | MSE | +2,0% [-1,2%, +5,1%] p=0,110 |
+| K4 | haftalık 1/4/13 | MSE | +0,9% [+0,6%, +1,1%] p=<0,001 |
+| K4 | haftalık 1/4/52 | MSE | +0,6% [+0,3%, +0,9%] p=<0,001 |
+| K4 | 2 haftalık 1/2/6 | QLIKE | +1,6% [+0,1%, +3,0%] p=0,015 |
+| K4 | 2 haftalık 1/2/6 | MSE | +1,2% [+0,6%, +1,8%] p=<0,001 |
+| K4 | 2 haftalık 1/2/26 | QLIKE | +0,9% [+0,1%, +1,8%] p=0,012 |
+| K4 | 2 haftalık 1/2/26 | MSE | +1,1% [+0,5%, +1,7%] p=<0,001 |
+
+**Model Confidence Set, 1991–2026**
+
+MCS p değerleri (QLIKE, panel ortalaması, blok bootstrap). **Kalın** = %90 güven kümesinde (p ≥ 0,10).
+
+| Konfigürasyon | Seri | bütün | kriz | normal |
+|---|---|---|---|---|
+| haftalık 1/4/13 | HAR | 0,071 | **0,148** | 0,003 |
+| haftalık 1/4/13 | HAR+ortak | **0,191** | **0,148** | 0,003 |
+| haftalık 1/4/13 | HAR+ortak (ağ.) | **0,418** | **0,722** | 0,002 |
+| haftalık 1/4/13 | iT | **1,000** | **0,544** | **1,000** |
+| haftalık 1/4/13 | iT (ağ.) | **0,837** | **1,000** | 0,003 |
+| haftalık 1/4/13 | Ortalama eşit | **0,837** | **0,388** | **0,223** |
+| haftalık 1/4/52 | HAR | 0,017 | 0,093 | <0,001 |
+| haftalık 1/4/52 | HAR+ortak | **0,335** | 0,093 | 0,005 |
+| haftalık 1/4/52 | HAR+ortak (ağ.) | **0,486** | **0,682** | <0,001 |
+| haftalık 1/4/52 | iT | **1,000** | **0,281** | **1,000** |
+| haftalık 1/4/52 | iT (ağ.) | **0,955** | **1,000** | 0,001 |
+| haftalık 1/4/52 | Ortalama eşit | **0,955** | **0,204** | **0,635** |
+| 2 haftalık 1/2/6 | HAR | **0,182** | **0,186** | **0,319** |
+| 2 haftalık 1/2/6 | HAR+ortak | **0,296** | **0,186** | **0,319** |
+| 2 haftalık 1/2/6 | HAR+ortak (ağ.) | **0,296** | **0,186** | 0,032 |
+| 2 haftalık 1/2/6 | iT | **0,595** | **0,186** | **0,471** |
+| 2 haftalık 1/2/6 | iT (ağ.) | **1,000** | **1,000** | **0,319** |
+| 2 haftalık 1/2/6 | Ortalama eşit | **0,595** | **0,186** | **1,000** |
+| 2 haftalık 1/2/26 | HAR | 0,081 | **0,133** | 0,024 |
+| 2 haftalık 1/2/26 | HAR+ortak | **0,759** | **0,162** | 0,027 |
+| 2 haftalık 1/2/26 | HAR+ortak (ağ.) | **0,759** | **1,000** | 0,006 |
+| 2 haftalık 1/2/26 | iT | **0,759** | **0,162** | **1,000** |
+| 2 haftalık 1/2/26 | iT (ağ.) | **0,759** | **0,560** | 0,027 |
+| 2 haftalık 1/2/26 | Ortalama eşit | **1,000** | **0,162** | **0,541** |
