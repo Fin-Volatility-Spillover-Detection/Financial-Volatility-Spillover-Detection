@@ -1963,3 +1963,106 @@ MCS p değerleri (QLIKE, panel ortalaması, blok bootstrap). **Kalın** = %90 g�
 | 2 haftalık 1/2/26 | iT (ağ.) | **0,687** | **0,568** | 0,023 |
 | 2 haftalık 1/2/26 | Ortalama eşit (ağ.) | **0,956** | **1,000** | 0,002 |
 | 2 haftalık 1/2/26 | Ortalama seçilmiş (ağ.) | **0,719** | **0,322** | 0,011 |
+
+## 22. Adım 6: metin yerine basit kriz özellikleri
+
+Kod: `17_yuruyen.py ozellik`, tablolar `18_analiz.py 22`. HAR + ortak'a, bütün sektörlerde ortak katsayılı ek sütunlar: kriz türü bayrakları (0/1) ve "en son başlayan krizin kaçıncı haftası" (26 haftaya, 2 haftalıkta 13 döneme bölünmüş). Karşılaştırma için aynı sütunların bir yıl kaydırılmış plasebosu. Bölümün tamamı **keşif amaçlıdır**. Proje kuralındaki "kriz bilgisi girdi olamaz" maddesinin ayrı deney istisnasıdır.
+
+### 22.1 Sonuç
+
+**Kazanç yok.**
+
+- Bütün testte QLIKE: HAR + ortak'tan −%0,1 ile −%2,5 (hepsi kötü yönde). MSE'de de aynı.
+- Kriz haftalarında −%2,9 ile +%2,7; hiçbiri anlamlı değil.
+- Normal haftalarda %0,5 – 2,3 daha kötü.
+- Gerçek özellikler plaseboyu hiçbir yerde anlamlı geçmiyor (en küçük p = 0,15).
+- BH sonrası 48 karşılaştırmada q < 0,05 yok.
+
+Bu, yalnız bu basit biçimin (doğrusal, ortak katsayı, 26 haftalık pencere) yardım etmediğini gösterir; kriz bilgisinin hiçbir biçimde işe yaramayacağını göstermez.
+
+### 22.2 Sızıntı kontrolü
+
+- Kod yalnız `start`, `type`, `label` okur; `end` hiç kullanılmaz (`test_ozellikler_yalniz_baslangic_ve_turu_kullanir`).
+- t satırının bayrağı yalnız başlangıcı t tarihine kadar olan krizlerden gelir; gelecekteki krizleri eklemek veya değiştirmek geçmiş satırları değiştirmez (`test_ozelliklerde_sizinti_yok_gelecek_krizler_gecmisi_degistirmez`). İkisi de `tests/test_kriz_sektor.py` içinde.
+- **Testin kapatamadığı sızıntı:** v0 başlangıç tarihleri ve türleri sonradan belirlendi. Bir krizin o gün "kriz" olarak bilineceği garanti değil. Bu, sonucu olsa olsa iyimser yapar; sonuç yine de olumsuz.
+
+### 22.3 Tablolar
+
+**HAR + ortak'a göre**
+
+**haftalık 1/4/13** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -0,1% [-1,3%, +1,2%] p=0,534 q=0,953 | +1,6% [-3,3%, +6,4%] p=0,263 q=0,526 | -0,5% [-1,0%, +0,0%] p=0,972 q=0,972 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,2% [-0,4%, +0,0%] p=0,953 q=0,953 | -0,7% [-1,5%, +0,1%] p=0,965 q=0,965 | -0,1% [-0,3%, +0,2%] p=0,706 q=0,972 |
+
+**haftalık 1/4/52** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -0,8% [-2,1%, +0,6%] p=0,857 q=0,978 | -1,1% [-6,7%, +4,5%] p=0,649 q=0,932 | -0,7% [-1,3%, -0,0%] p=0,977 q=0,977 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,4% [-0,7%, -0,0%] p=0,978 q=0,978 | -1,0% [-2,3%, +0,3%] p=0,932 q=0,932 | -0,2% [-0,5%, +0,1%] p=0,918 q=0,977 |
+
+**2 haftalık 1/2/6** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -0,5% [-2,9%, +2,0%] p=0,649 q=0,950 | +2,7% [-3,9%, +9,3%] p=0,211 q=0,421 | -2,0% [-3,2%, -0,7%] p=0,999 q=0,999 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,4% [-0,8%, +0,1%] p=0,950 q=0,950 | -1,1% [-2,3%, +0,0%] p=0,970 q=0,970 | -0,0% [-0,3%, +0,3%] p=0,522 q=0,999 |
+
+**2 haftalık 1/2/26** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -2,5% [-6,1%, +1,2%] p=0,909 q=0,965 | -2,9% [-13,8%, +8,1%] p=0,696 q=0,905 | -2,3% [-4,0%, -0,6%] p=0,996 q=0,996 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,7% [-1,4%, +0,1%] p=0,965 q=0,965 | -1,4% [-3,4%, +0,7%] p=0,905 q=0,905 | -0,4% [-0,9%, +0,1%] p=0,938 q=0,996 |
+
+**haftalık 1/4/13** (MSE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -0,6% [-1,3%, +0,2%] p=0,923 q=0,923 | +0,2% [-2,8%, +3,2%] p=0,451 q=0,903 | -0,7% [-1,2%, -0,3%] p=0,999 q=0,999 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,1% [-0,3%, +0,1%] p=0,909 q=0,923 | -0,5% [-1,2%, +0,2%] p=0,925 q=0,925 | -0,0% [-0,2%, +0,1%] p=0,668 q=0,999 |
+
+**haftalık 1/4/52** (MSE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -0,8% [-1,7%, +0,1%] p=0,963 q=0,976 | -0,5% [-3,8%, +2,9%] p=0,604 q=0,906 | -0,9% [-1,5%, -0,3%] p=0,998 q=0,998 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,3% [-0,5%, -0,0%] p=0,976 q=0,976 | -0,7% [-1,7%, +0,3%] p=0,906 q=0,906 | -0,2% [-0,4%, +0,0%] p=0,941 q=0,998 |
+
+**2 haftalık 1/2/6** (MSE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -1,6% [-3,4%, +0,2%] p=0,963 q=0,963 | -0,3% [-5,4%, +4,8%] p=0,545 q=0,952 | -2,1% [-3,4%, -0,8%] p=0,999 q=0,999 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,2% [-0,5%, +0,2%] p=0,829 q=0,963 | -0,9% [-1,9%, +0,1%] p=0,952 q=0,952 | +0,1% [-0,3%, +0,4%] p=0,344 q=0,688 |
+
+**2 haftalık 1/2/26** (MSE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak+kriz | HAR+ortak | -2,2% [-4,4%, +0,1%] p=0,971 q=0,971 | -1,6% [-8,2%, +5,0%] p=0,681 q=0,887 | -2,4% [-4,2%, -0,6%] p=0,995 q=0,995 |
+| HAR+ortak+kriz(plasebo) | HAR+ortak | -0,5% [-1,1%, +0,1%] p=0,952 q=0,971 | -1,1% [-2,8%, +0,6%] p=0,887 q=0,887 | -0,3% [-0,8%, +0,2%] p=0,897 q=0,995 |
+
+**Gerçek özellik − kaydırılmış plasebo (+ = gerçek daha iyi)**
+
+| Konfigürasyon | Ölçü | bütün | kriz | normal |
+|---|---|---|---|---|
+| haftalık 1/4/13 | QLIKE | +0,2% [-1,1%, +1,5%] p=0,409 | +2,3% [-2,8%, +7,4%] p=0,192 | -0,5% [-1,0%, +0,1%] p=0,944 |
+| haftalık 1/4/13 | MSE | -0,4% [-1,2%, +0,4%] p=0,851 | +0,7% [-2,5%, +3,8%] p=0,338 | -0,7% [-1,2%, -0,2%] p=0,997 |
+| haftalık 1/4/52 | QLIKE | -0,4% [-1,8%, +1,0%] p=0,704 | -0,1% [-5,7%, +5,4%] p=0,517 | -0,5% [-1,2%, +0,3%] p=0,894 |
+| haftalık 1/4/52 | MSE | -0,5% [-1,4%, +0,4%] p=0,868 | +0,2% [-3,3%, +3,8%] p=0,449 | -0,7% [-1,4%, -0,1%] p=0,983 |
+| 2 haftalık 1/2/6 | QLIKE | -0,1% [-2,7%, +2,5%] p=0,535 | +3,8% [-3,4%, +10,9%] p=0,150 | -2,0% [-3,3%, -0,7%] p=0,998 |
+| 2 haftalık 1/2/6 | MSE | -1,4% [-3,3%, +0,4%] p=0,933 | +0,6% [-4,9%, +6,1%] p=0,419 | -2,2% [-3,5%, -0,8%] p=0,999 |
+| 2 haftalık 1/2/26 | QLIKE | -1,8% [-5,5%, +1,9%] p=0,825 | -1,5% [-12,5%, +9,6%] p=0,604 | -1,9% [-3,7%, -0,1%] p=0,981 |
+| 2 haftalık 1/2/26 | MSE | -1,7% [-4,0%, +0,7%] p=0,917 | -0,5% [-7,5%, +6,5%] p=0,558 | -2,1% [-3,9%, -0,2%] p=0,985 |
+
+**BH özeti**
+
+| Hafta | karşılaştırma | q < 0,05 | en küçük q |
+|---|---|---|---|
+| bütün | 16 | 0 | 0,923 |
+| kriz | 16 | 0 | 0,421 |
+| normal | 16 | 0 | 0,688 |
