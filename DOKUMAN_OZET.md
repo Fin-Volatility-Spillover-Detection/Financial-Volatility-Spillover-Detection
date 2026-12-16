@@ -68,7 +68,7 @@ Salih'in graf modeliyle ilgili toplantıda söylenen: "graf tahminde HAR + piyas
 - **Ne:** HAR + genel piyasa ve sektör ortalaması oynaklığı.
 - **Kim:** kimin önerdiği kayıtta yok. Repo kuralı: her modelin geçmesi gereken çıta bu.
 - **Sonuç, eski test:** düz HAR'a göre +%10,2 / +%8,5 (q=0,14 / 0,14). Anlamlı değil.
-- **Sonuç, genişleyen pencere:** düz HAR'a göre +%5,1 / +%5,2 (q=0,025 / 0,003). Anlamlı.
+- **Sonuç, genişleyen pencere:** düz HAR'a göre +%5,1 / +%5,2 (q=0,044 / 0,005). Anlamlı.
 
 ### 3.4 Lasso
 
@@ -90,7 +90,7 @@ Salih'in graf modeliyle ilgili toplantıda söylenen: "graf tahminde HAR + piyas
 - **Ne:** her sektörü bir "kelime" gibi işleyen sinir ağı. Son 52 haftaya bakar ve HAR + ortak tahminine küçük bir düzeltme ekler.
 - **Kim:** kayıtta yok (Melik'in yürüttüğü iş). Hoca (7 Aralık): yeni fikri en iyi 1–2 modelde denemek yeterli.
 - **Sonuç, eski test:** düz HAR'a göre +%11,5 / +%8,7 (q=0,14); HAR + ortak'a göre +%1,5 / +%0,3. Anlamlı değil.
-- **Sonuç, genişleyen pencere:** düz HAR'a göre +%6,5 / +%5,9 (q=0,015 / 0,001). HAR + ortak'a göre **+%1,4 (Holm 0,003, anlamlı) / +%0,7 (Holm 0,109, anlamlı değil)**.
+- **Sonuç, genişleyen pencere:** düz HAR'a göre +%6,5 / +%5,9 (q=0,025 / 0,002). HAR + ortak'a göre **+%1,4 (Holm 0,003, anlamlı) / +%0,7 (Holm 0,109, anlamlı değil)**.
 
 ### 3.7 PatchTST
 
@@ -138,7 +138,7 @@ Salih'in graf modeliyle ilgili toplantıda söylenen: "graf tahminde HAR + piyas
 | PatchTST | +%31,7 (q=0,12) | +%2,7 (q=0,09) | +%0,2 (q=0,88) |
 
 - **Okuma:** ortak oynaklık bilgisi en çok krizde işe yarıyor. Yüzdeler büyük ama 63 hafta anlamlılık için az.
-- **Genişleyen pencerede** (322 kriz haftası, düz HAR'a göre): HAR + ortak +%16,0 / +%14,0 (q=0,057 / 0,032), iTransformer +%18,5 / +%14,8 (q=0,057 / 0,032), ağırlıklı iTransformer +%21,7 / +%19,0 (q=0,057 / 0,032). Yani 1/4/52'de anlamlı, 1/4/13'te sınırda.
+- **Genişleyen pencerede** (322 kriz haftası, düz HAR'a göre): HAR + ortak +%16,0 / +%14,0 (q=0,059 / 0,039), iTransformer +%18,5 / +%14,8 (q=0,059 / 0,039), ağırlıklı iTransformer +%21,7 / +%19,0 (q=0,059 / 0,039). Yani 1/4/52'de anlamlı, 1/4/13'te sınırda.
 
 ### 3.11 Kaynak sektör analizi
 
@@ -202,17 +202,30 @@ Salih'in graf modeliyle ilgili toplantıda söylenen: "graf tahminde HAR + piyas
 
 - **Ne:** iki modelin tahminini ortalamak.
 - **Kim:** **Melik**, 16 Aralık.
-- **Eşit ağırlıklı ortalama (HAR + ortak ve iTransformer):** düz HAR'a göre +%6,2 / +%5,8 (q=0,015 / 0,001); HAR + ortak'a göre +%1,1 / +%0,7 (Holm <0,001). Anlamlı.
-- **Ağırlığı doğrulamada seçilen ortalama:** sonuç bekleniyor.
+- **Eşit ağırlıklı ortalama (HAR + ortak ve iTransformer):** düz HAR'a göre +%6,2 / +%5,8 (q=0,025 / 0,002); HAR + ortak'a göre +%1,1 / +%0,7 (Holm <0,001). Anlamlı.
+- **Ağırlığı doğrulamada seçilen ortalama:** iki modele verilen ağırlık her yıl doğrulamada seçilir. Seçim neredeyse her yıl bütün ağırlığı iTransformer'a verdi (haftalık 1/4/13'te 36 yılın 34'ünde), yani pratikte iTransformer'ın kendisi oldu. Düz HAR'a göre +%6,5 / +%5,9 (q=0,025 / 0,002); HAR + ortak'a göre +%1,4 / +%0,7. Eşit ortalamadan daha sağlam değil.
 
-### 3.18 Koşan adımlar
+### 3.18 Sektöre özel kriz ağırlığı
 
-| Adım | Ne | Kim | Durum |
-|---|---|---|---|
-| 3. Sektöre özel kriz ağırlığı | Ağırlık yalnız krizin vurduğu sektörlere (kaynak + olaylarda adı geçen sektörler) | 11 Aralık fikri, Melik 16 Aralık | Sonuç bekleniyor |
-| 4. QLIKE ile eğitim | Ağı MSE yerine QLIKE hatasıyla eğitmek | Melik 16 Aralık | Sonuç bekleniyor |
-| 5. Seçilmiş ağırlıklı ortalama | 3.17'nin ikinci yarısı | Melik 16 Aralık | Sonuç bekleniyor |
-| 6. Kriz özellikleri | Kriz türü bayrağı ve "krizin kaçıncı haftası" | Melik 16 Aralık (14 Aralık hoca önerisinin devamı) | Sonuç bekleniyor |
+- **Ne:** kriz ağırlığı bütün sektörlere değil, yalnız o krizin vurduğu sektörlere verilir. Etiketlerde bu liste yok; kaynak sektör ile o krize bağlı olayların sektörleri alındı. Kaynağı "piyasa" olan krizde 49 sektörün hepsi.
+- **Kim:** fikir 11 Aralık ekip toplantısı; uygulayan **Melik**, 16 Aralık.
+- **Sonuç (kriz haftaları, aynı modelin ağırlıksız haline göre):** HAR + ortak'ta sektör ağırlığı +%3,6 / +%3,0, bütün sektörlere ağırlık +%6,2 / +%5,5. iTransformer'da +%0,5 / +%1,1'e karşı +%4,0 / +%4,9 (W=1 de aday iken).
+- **Okuma:** dar ağırlık daha iyi değil. Kriz haftalarında, hedeflediği sektörlerde bile, bütün sektörlere ağırlık vermekten zayıf. Normal haftalarda bedeli biraz daha az. Bütün haftalarda ikisi neredeyse aynı.
+- **Anlamlı mı:** hayır (haftalık).
+
+### 3.19 QLIKE ile eğitim
+
+- **Ne:** ağı ve tabanını MSE yerine QLIKE hatasını küçültecek şekilde eğitmek.
+- **Kim:** **Melik**, 16 Aralık.
+- **Sonuç:** aynı modelin MSE ile eğitilmiş haline göre bütün haftalarda −%0,3 ile +%0,1 (haftalık). Krizde yön olumlu (+%0,7 – 2,3), anlamlı değil. MSE ölçüsünde biraz daha kötü. Düz HAR'a göre: iTransformer (QLIKE) +%6,2 / +%5,7 (q=0,044 / 0,008).
+- **Anlamlı mı:** QLIKE ile eğitmenin kendisi anlamlı bir kazanç getirmiyor.
+
+### 3.20 Kriz özellikleri
+
+- **Ne:** modele o hafta bilinen basit bilgiler eklemek: yakın zamanda başlayan krizin türü (0/1) ve "krizin kaçıncı haftası". Bitiş tarihi kullanılmaz; sızıntı testi yazıldı.
+- **Kim:** **Melik**, 16 Aralık (14 Aralık'taki hoca önerisinin devamı).
+- **Sonuç:** HAR + ortak'a göre −%0,1 / −%0,8 (bütün haftalar); krizde +%1,6 / −%1,1. Sahte (bir yıl kaydırılmış) özellikten anlamlı farkı yok.
+- **Anlamlı mı:** hayır.
 
 ## 4. Özet tablo
 
@@ -224,14 +237,25 @@ Bu tablodaki q değerleri sonuçlar görüldükten sonra hesaplandı (keşif). �
 
 | Yöntem | 1/4/13 | 1/4/52 | Anlamlı |
 |---|---|---|---|
-| iTransformer | +%6,5 (0,015) | +%5,9 (0,001) | Evet |
-| Eşit ortalama, kriz ağırlıklı | +%6,3 (0,044) | +%5,9 (0,012) | Evet |
-| Eşit ortalama | +%6,2 (0,015) | +%5,8 (0,001) | Evet |
-| iTransformer, kriz ağırlıklı | +%6,0 (0,044) | +%5,7 (0,012) | Evet |
-| HAR + ortak, kriz ağırlıklı | +%5,7 (0,044) | +%5,2 (0,017) | Evet |
-| HAR + ortak | +%5,1 (0,025) | +%5,2 (0,003) | Evet |
-| HAR, kriz ağırlıklı | +%1,0 (0,25) | +%0,2 (0,43) | Hayır |
-| Seçilmiş ağırlıklı ortalama, sektöre özel ağırlık, QLIKE eğitimi, kriz özellikleri | sonuç bekleniyor | | |
+| iTransformer | +%6,5 (0,025) | +%5,9 (0,002) | Evet |
+| Seçilmiş ağırlıklı ortalama | +%6,5 (0,025) | +%5,9 (0,002) | Evet |
+| Eşit ortalama, kriz ağırlıklı | +%6,3 (0,049) | +%5,9 (0,013) | Evet |
+| iTransformer, QLIKE eğitimi | +%6,2 (0,044) | +%5,7 (0,008) | Evet |
+| Eşit ortalama | +%6,2 (0,025) | +%5,8 (0,002) | Evet |
+| iTransformer, kriz ağırlıklı | +%6,0 (0,049) | +%5,7 (0,013) | Evet |
+| Seçilmiş ağırlıklı ortalama, kriz ağırlıklı | +%6,0 (0,049) | +%5,7 (0,013) | Evet |
+| HAR + ortak, kriz ağırlıklı | +%5,7 (0,049) | +%5,2 (0,020) | Evet |
+| HAR + ortak, sektöre özel ağırlık | +%5,4 (0,049) | +%5,2 (0,013) | Evet |
+| iTransformer, sektöre özel ağırlık | +%5,3 (0,049) | +%5,6 (0,010) | Evet |
+| HAR + ortak, QLIKE eğitimi | +%5,3 (0,049) | +%5,3 (0,013) | Evet |
+| HAR + ortak | +%5,1 (0,044) | +%5,2 (0,005) | Evet |
+| HAR + ortak + kriz özellikleri | +%5,1 (0,049) | +%4,5 (0,008) | Evet |
+| iTransformer, QLIKE eğitimi, kriz ağırlıklı | +%4,8 (0,083) | +%4,8 (0,032) | Yalnız 1/4/52 |
+| HAR + ortak, QLIKE eğitimi, kriz ağırlıklı | +%4,4 (0,091) | +%4,2 (0,053) | Hayır |
+| HAR, kriz ağırlıklı | +%1,0 (0,27) | +%0,2 (0,45) | Hayır |
+| HAR, sektöre özel ağırlık | +%0,4 (0,32) | −%0,1 (0,54) | Hayır |
+
+Buradaki "Anlamlı" düz HAR'a göredir; kazancın çoğu ortak oynaklıktan gelir. Bir yöntemin HAR + ortak'a bir şey ekleyip eklemediği için bölüm 3'e bakın.
 
 ### 4.2 Eski test (2019–2026, 404 hafta)
 
@@ -258,7 +282,7 @@ Bu tablodaki q değerleri sonuçlar görüldükten sonra hesaplandı (keşif). �
 
 İki tablo farklı test dönemleridir; yüzdeler birbiriyle doğrudan karşılaştırılmaz.
 
-İki haftalık veride, genişleyen pencerede düz HAR'a göre en yüksek yüzdeler: 1/2/6'da kriz ağırlıklı iTransformer +%8,0 (q=0,09, anlamlı değil), 1/2/26'da eşit ortalama +%6,7 (q=0,013).
+İki haftalık veride, genişleyen pencerede düz HAR'a göre en yüksek yüzdeler: 1/2/6'da kriz ağırlıklı iTransformer +%8,0 (q=0,13, anlamlı değil), 1/2/26'da eşit ortalama +%6,7 (q=0,023).
 
 ## 5. Ne işe yaradı, ne yaramadı, neden
 
@@ -274,6 +298,7 @@ Bu tablodaki q değerleri sonuçlar görüldükten sonra hesaplandı (keşif). �
 
 - **Belirli sektör bağlantıları** (Lasso, DY, graf). Ortak oynaklık bilindikten sonra ek bilgi yok.
 - **Kriz ağırlığı** (anlamlılık açısından). Krizde yön olumlu, normal haftalarda bedeli var; bağımsız kriz sayısı az (19 kriz bloğu).
+- **Sektöre özel ağırlık, QLIKE ile eğitim.** Bütün sektörlere ağırlık veren ve MSE ile eğitilen hallerine üstünlük yok.
 - **Metin ve kriz bayrakları.** Haftaların çoğunda olay yok; eğitimde az sayıda kriz var; öğrenilen tür etkisi yeni krizlere taşınmıyor.
 
 ## 6. Toplantıda söylenecek 5 cümle
@@ -282,13 +307,12 @@ Bu tablodaki q değerleri sonuçlar görüldükten sonra hesaplandı (keşif). �
 2. "Bu testte ortak oynaklığı kullanan modeller düz HAR'dan yaklaşık %5–6,5 daha az hata yapıyor ve fark anlamlı; bu karşılaştırmayı sonradan hesapladık."
 3. "Önceden yazdığımız ana testlerde, HAR + ortak ile iTransformer'ın ortalaması HAR + ortak'ı iki gecikmede de anlamlı geçiyor; fark küçük, %0,7–1,1."
 4. "Kriz ağırlıklı loss kriz haftalarında %4–6 iyileşme gösteriyor ama anlamlı değil; büyük kazanç yalnız 2019 sonrasında."
-5. "Belirli sektörler arası etki, sözlük, embedding ve kriz bayrağı ek katkı göstermedi; sektöre özel ağırlık ve QLIKE eğitimi sonuçları bekliyor."
+5. "Belirli sektörler arası etki, sözlük, embedding ve kriz bayrağı ek katkı göstermedi; sektöre özel ağırlık ve QLIKE eğitimi de kazanç getirmedi."
 
 ## 7. Açık konular ve kimde
 
 | Konu | Kimde |
 |---|---|
-| Koşan adımların (3–6) sonuçlarını yazmak | Melik |
 | Ağırlıklı loss'un nasıl uygulandığını ekibe anlatmak (14 Aralık görevi) | Melik |
 | Embedding'leri yeniden yapmak: ham veride Alperen'in olay listesiyle yapıldı, kazanç yok; başka bir yol istenirse | Melik |
 | Graf modelinde önce ağırlıksız iyileştirme, sonra ağırlıklı loss; kodu repoya koymak | Salih |

@@ -12,9 +12,12 @@ from yardimci import OUT
 
 A = importlib.import_module("18_analiz")
 
-SERILER = ["HAR (ağ.)", "HAR+ortak", "HAR+ortak (ağ.)", "iT", "iT (ağ.)", "Ortalama eşit", "Ortalama eşit (ağ.)"]
+SERILER = ["HAR (ağ.)", "HAR+ortak", "HAR+ortak (ağ.)", "iT", "iT (ağ.)", "Ortalama eşit", "Ortalama eşit (ağ.)",
+           "Ortalama seçilmiş", "Ortalama seçilmiş (ağ.)",
+           "HAR (sektör ağ., W=1 dahil)", "HAR+ortak (sektör ağ., W=1 dahil)", "iT (sektör ağ., W=1 dahil)",
+           "HAR+ortak [QLIKE]", "HAR+ortak [QLIKE] (ağ.)", "iT [QLIKE]", "iT [QLIKE] (ağ.)", "HAR+ortak+kriz"]
 
 if __name__ == "__main__":
-    t = A.karsilastirmalar(["temel", "ortalama"], SERILER, lambda ad: "HAR")
+    t = A.karsilastirmalar(["temel", "ortalama", "sektor", "qlike", "ozellik"], SERILER, lambda ad: "HAR")
     t.to_csv(OUT / "19_har_farklari.csv", index=False, float_format="%.6f")
     print(len(t), "satır →", OUT / "19_har_farklari.csv")

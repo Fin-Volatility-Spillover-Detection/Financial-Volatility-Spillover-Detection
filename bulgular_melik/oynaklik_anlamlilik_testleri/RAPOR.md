@@ -1508,7 +1508,7 @@ Olası açıklama (sınanmadı): piyasa dışı krizlerde oynaklık listedeki se
 
 - Etiketlerde "etkilenen sektörler" listesi yok. Krizin sektör kümesi: `origin_sector` "Market" ise 49 sektörün hepsi; değilse `origin_sector` ile o krize bağlı olayların "Market" dışındaki `origin_sector`'leri. `events_merged.csv`'deki `candidate_sectors` sütunu kullanılmadı: etkilenen sektör listesi değil, üç LLM'in olay bazında **köken** sektör önerileri.
 - Aynı haftada birden çok kriz varsa kümeler birleştirilir. Ağırlık hedef haftanın (T+1) etiketinden gelir, model girdisi değildir; fit satırlarında ağırlık ortalaması 1'e ölçeklenir.
-- W her katta doğrulamanın dengeli (kriz + normal)/2 hatasıyla (49 sektörün hepsi üzerinden) seçildi. "Sektör ağ." {2, 3, 5} arasından; "W=1 dahil" {1, 2, 3, 5} arasından seçer (görevdeki tanım). W = 1'in seçildiği kat sayısı 36'da 1 – 12. HAR ve HAR + ortak'ta en sık W = 5, yani ızgaranın sınırı.
+- W her katta doğrulamanın dengeli (kriz + normal)/2 hatasıyla (49 sektörün hepsi üzerinden) seçildi. "Sektör ağ." {2, 3, 5} arasından; "W=1 dahil" {1, 2, 3, 5} arasından seçer (görevdeki tanım). W = 1'in seçildiği kat sayısı 36'da 1 – 12. HAR'da ve haftalık HAR + ortak'ta en sık W = 5, yani ızgaranın sınırı.
 - Bir krizin sektör kümesi etiket dosyasının tamamından kurulur; eğitim penceresinin sonunda süren bir krizde sonraki yıla ait olaylar kümeye katılabilir. Etki yalnız kayıp ağırlığında. v0 etiketleri zaten geriye dönük belirlendi.
 
 ### 19.3 Tablolar
