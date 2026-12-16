@@ -1171,3 +1171,34 @@ python 15_ana_deney.py --tablo; python 15b_rapor_tablolari.py 15; python 15c_oze
 ```
 
 Hızlı deneme için `--hizli` (kısaltılmış; sonuç olarak kullanılmaz). Ham tahmin dizileri `out/15_kos/*.npz` repoya eklenmez (`.gitignore`).
+
+## 16. Ön kayıt: genişleyen pencere testi ve ana karşılaştırmalar (16 Aralık, sonuçlardan önce)
+
+Bu bölüm, bölüm 17 ve sonrasındaki koşular **başlamadan önce** yazılıp commit edildi. Amaç: hangi karşılaştırmaların sonuç sayılacağını sayıları görmeden sabitlemek.
+
+### 16.1 Test tasarımı
+
+- **Genişleyen pencere.** Y = 1990, …, 2025 için model Y sonuna kadarki veriyle kurulur, Y+1 yılı tahmin edilir. Test 1991 – 2026-09-30.
+- Ayarlar (W, erken durdurma epoch'u, birleştirme ağırlığı) her yıl eğitim penceresinin **son 5 yılında** (Y−4 … Y) seçilir; seçim için model ≤ Y−5 ile kurulur, sonra ≤ Y ile yeniden fit edilir. Ölçekleme istatistikleri ≤ Y−5'ten.
+- Ham veri, h = 1, haftalık ve 2 haftalık, HAR 1/4/13 (A) ve 1/4/52 (B) ayrı ayrı. Kriz ve normal ayrımı Alperen v0 etiketiyle (hedef haftanın etiketi).
+
+### 16.2 Ana karşılaştırmalar (4 adet)
+
+| No | Karşılaştırma | Hafta kümesi |
+|---|---|---|
+| K1 | iTransformer (ağırlıksız) − HAR + ortak (ağırlıksız) | bütün test |
+| K2 | HAR + ortak, kriz ağırlıklı − HAR + ortak, ağırlıksız | kriz haftaları |
+| K3 | iTransformer, kriz ağırlıklı − iTransformer, ağırlıksız | kriz haftaları |
+| K4 | Eşit ağırlıklı ortalama (HAR + ortak, iTransformer) − HAR + ortak | bütün test |
+
+- **Ana ölçü QLIKE, ana sıklık haftalık.** K1–K4 iki HAR gecikmesinde ayrı ayrı sınanır: 8 test, **Holm düzeltmesi** bu 8 testin üzerinde. MSE ve 2 haftalık ikincildir.
+- **Panel Diebold–Mariano:** her hafta 49 sektörün kayıp farkı ortalanır, ortalama serisine HAC (Bartlett, gecikme 4) t testi; tek yönlü p (beklenen yön: ilk model daha az hata). Kriz haftaları için ek sağlamlık: kriz bloğuna göre kümelenmiş standart hata.
+- **Model Confidence Set** (Hansen, Lunde, Nason 2011; T_max, hareketli blok bootstrap, %90 güven) bütün, kriz ve normal haftalarda ayrı ayrı.
+- Bunların dışındaki her karşılaştırma (sektöre özel ağırlık, QLIKE ile eğitim, seçilmiş ağırlıklı ortalama, kriz özellikleri, MSE, 2 haftalık) **keşif amaçlıdır**.
+
+### 16.3 Baştan bilinen sınırlar
+
+- "En iyi derin model" olarak adıyla **iTransformer** sabitlendi. PatchTST bu testte koşulmuyor: epoch başına ~6 sn (iTransformer ~0,4 sn); 36 yıllık yeniden eğitim 4 konfigürasyonda günler sürer.
+- 2019–2026 dönemi önceki koşularda test olarak görüldü; 1991–2018 hiç test olarak kullanılmadı ama eğitim ve doğrulama verisiydi, mimari ayarı da FF3 doğrulamasında (2013–2018) seçilmişti. Bu yüzden ana karşılaştırmalar **1991–2018 ve 2019–2026 için ayrıca** da verilir.
+- Bölüm 15'teki 118'lik BH tablosu geçerliliğini korur; bu tasarım onun yerine geçmez, yanına eklenir.
+- Bölüm 15'teki DM testi de sektörleri hafta içinde ortalıyordu, yani zaten panel havuzluydu. Güçteki artış havuzlamadan değil, **daha uzun testten** (kriz haftası 63'ten 322'ye) ve **daha az karşılaştırmadan** gelir.
