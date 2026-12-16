@@ -1,0 +1,97 @@
+siklik,lag,segment,seri,mcs_p,kayip,n
+haftalik,A,bütün,HAR+ortak,0.36340,0.39292,1865
+haftalik,A,bütün,HAR+ortak (ağ.),0.36340,0.39080,1865
+haftalik,A,bütün,iT,1.00000,0.38735,1865
+haftalik,A,bütün,iT (ağ.),0.87640,0.38927,1865
+haftalik,A,bütün,HAR+ortak [QLIKE],0.23360,0.39247,1865
+haftalik,A,bütün,HAR+ortak [QLIKE] (ağ.),0.07540,0.39586,1865
+haftalik,A,bütün,iT [QLIKE],0.87640,0.38867,1865
+haftalik,A,bütün,iT [QLIKE] (ağ.),0.23360,0.39450,1865
+haftalik,A,kriz,HAR+ortak,0.38140,0.50507,322
+haftalik,A,kriz,HAR+ortak (ağ.),0.82700,0.47352,322
+haftalik,A,kriz,iT,0.82700,0.49002,322
+haftalik,A,kriz,iT (ağ.),1.00000,0.47066,322
+haftalik,A,kriz,HAR+ortak [QLIKE],0.38140,0.49331,322
+haftalik,A,kriz,HAR+ortak [QLIKE] (ağ.),0.82700,0.47826,322
+haftalik,A,kriz,iT [QLIKE],0.69400,0.48668,322
+haftalik,A,kriz,iT [QLIKE] (ağ.),0.82700,0.48056,322
+haftalik,A,normal,HAR+ortak,0.04780,0.36952,1543
+haftalik,A,normal,HAR+ortak (ağ.),0.00060,0.37353,1543
+haftalik,A,normal,iT,1.00000,0.36593,1543
+haftalik,A,normal,iT (ağ.),0.02620,0.37229,1543
+haftalik,A,normal,HAR+ortak [QLIKE],0.02620,0.37142,1543
+haftalik,A,normal,HAR+ortak [QLIKE] (ağ.),0.00000,0.37867,1543
+haftalik,A,normal,iT [QLIKE],0.06320,0.36822,1543
+haftalik,A,normal,iT [QLIKE] (ağ.),0.00060,0.37655,1543
+haftalik,B,bütün,HAR+ortak,0.59600,0.39156,1865
+haftalik,B,bütün,HAR+ortak (ağ.),0.59600,0.39128,1865
+haftalik,B,bütün,iT,1.00000,0.38870,1865
+haftalik,B,bütün,iT (ağ.),0.97780,0.38930,1865
+haftalik,B,bütün,HAR+ortak [QLIKE],0.59600,0.39118,1865
+haftalik,B,bütün,HAR+ortak [QLIKE] (ağ.),0.06400,0.39555,1865
+haftalik,B,bütün,iT [QLIKE],0.97780,0.38919,1865
+haftalik,B,bütün,iT [QLIKE] (ağ.),0.45260,0.39307,1865
+haftalik,B,kriz,HAR+ortak,0.29800,0.49501,322
+haftalik,B,kriz,HAR+ortak (ağ.),0.91460,0.46802,322
+haftalik,B,kriz,iT,0.53480,0.49034,322
+haftalik,B,kriz,iT (ağ.),1.00000,0.46610,322
+haftalik,B,kriz,HAR+ortak [QLIKE],0.23500,0.48540,322
+haftalik,B,kriz,HAR+ortak [QLIKE] (ağ.),0.91460,0.46919,322
+haftalik,B,kriz,iT [QLIKE],0.29800,0.48479,322
+haftalik,B,kriz,iT [QLIKE] (ağ.),0.53480,0.47381,322
+haftalik,B,normal,HAR+ortak,0.25580,0.36997,1543
+haftalik,B,normal,HAR+ortak (ağ.),0.00060,0.37527,1543
+haftalik,B,normal,iT,1.00000,0.36749,1543
+haftalik,B,normal,iT (ağ.),0.01220,0.37327,1543
+haftalik,B,normal,HAR+ortak [QLIKE],0.01220,0.37152,1543
+haftalik,B,normal,HAR+ortak [QLIKE] (ağ.),0.00000,0.38018,1543
+haftalik,B,normal,iT [QLIKE],0.25580,0.36924,1543
+haftalik,B,normal,iT [QLIKE] (ağ.),0.00060,0.37622,1543
+2haftalik,A,bütün,HAR+ortak,0.72100,0.28867,933
+2haftalik,A,bütün,HAR+ortak (ağ.),0.72100,0.28663,933
+2haftalik,A,bütün,iT,0.80020,0.28359,933
+2haftalik,A,bütün,iT (ağ.),1.00000,0.28076,933
+2haftalik,A,bütün,HAR+ortak [QLIKE],0.68820,0.28633,933
+2haftalik,A,bütün,HAR+ortak [QLIKE] (ağ.),0.11620,0.29144,933
+2haftalik,A,bütün,iT [QLIKE],0.80020,0.28210,933
+2haftalik,A,bütün,iT [QLIKE] (ağ.),0.72100,0.28745,933
+2haftalik,A,kriz,HAR+ortak,0.30060,0.50112,171
+2haftalik,A,kriz,HAR+ortak (ağ.),0.51680,0.47250,171
+2haftalik,A,kriz,iT,0.30060,0.48126,171
+2haftalik,A,kriz,iT (ağ.),0.51700,0.44288,171
+2haftalik,A,kriz,HAR+ortak [QLIKE],0.28720,0.47164,171
+2haftalik,A,kriz,HAR+ortak [QLIKE] (ağ.),0.51680,0.45161,171
+2haftalik,A,kriz,iT [QLIKE],0.51680,0.45084,171
+2haftalik,A,kriz,iT [QLIKE] (ağ.),1.00000,0.42882,171
+2haftalik,A,normal,HAR+ortak,0.23480,0.24100,762
+2haftalik,A,normal,HAR+ortak (ağ.),0.21380,0.24492,762
+2haftalik,A,normal,iT,1.00000,0.23923,762
+2haftalik,A,normal,iT (ağ.),0.21380,0.24438,762
+2haftalik,A,normal,HAR+ortak [QLIKE],0.21380,0.24475,762
+2haftalik,A,normal,HAR+ortak [QLIKE] (ağ.),0.00000,0.25549,762
+2haftalik,A,normal,iT [QLIKE],0.21380,0.24423,762
+2haftalik,A,normal,iT [QLIKE] (ağ.),0.00000,0.25572,762
+2haftalik,B,bütün,HAR+ortak,0.89960,0.28546,933
+2haftalik,B,bütün,HAR+ortak (ağ.),0.89960,0.28555,933
+2haftalik,B,bütün,iT,1.00000,0.28335,933
+2haftalik,B,bütün,iT (ağ.),0.89960,0.28649,933
+2haftalik,B,bütün,HAR+ortak [QLIKE],0.92380,0.28382,933
+2haftalik,B,bütün,HAR+ortak [QLIKE] (ağ.),0.55360,0.29056,933
+2haftalik,B,bütün,iT [QLIKE],0.89960,0.28589,933
+2haftalik,B,bütün,iT [QLIKE] (ağ.),0.69160,0.29039,933
+2haftalik,B,kriz,HAR+ortak,0.26240,0.48415,171
+2haftalik,B,kriz,HAR+ortak (ağ.),0.44760,0.45880,171
+2haftalik,B,kriz,iT,0.41360,0.48688,171
+2haftalik,B,kriz,iT (ağ.),0.44760,0.46309,171
+2haftalik,B,kriz,HAR+ortak [QLIKE],0.41360,0.46022,171
+2haftalik,B,kriz,HAR+ortak [QLIKE] (ağ.),0.44900,0.44158,171
+2haftalik,B,kriz,iT [QLIKE],0.41360,0.46251,171
+2haftalik,B,kriz,iT [QLIKE] (ağ.),1.00000,0.43234,171
+2haftalik,B,normal,HAR+ortak,0.12540,0.24087,762
+2haftalik,B,normal,HAR+ortak (ağ.),0.05420,0.24667,762
+2haftalik,B,normal,iT,1.00000,0.23768,762
+2haftalik,B,normal,iT (ağ.),0.12540,0.24685,762
+2haftalik,B,normal,HAR+ortak [QLIKE],0.12540,0.24423,762
+2haftalik,B,normal,HAR+ortak [QLIKE] (ağ.),0.00000,0.25667,762
+2haftalik,B,normal,iT [QLIKE],0.05420,0.24626,762
+2haftalik,B,normal,iT [QLIKE] (ağ.),0.00000,0.25853,762

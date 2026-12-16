@@ -1633,3 +1633,165 @@ Olası açıklama (sınanmadı): piyasa dışı krizlerde oynaklık listedeki se
 | bütün | 72 | 0 | 0,466 |
 | kriz | 72 | 21 | 0,017 |
 | normal | 72 | 0 | 1,000 |
+
+## 20. Adım 4: derin modeli QLIKE kaybıyla eğitmek
+
+Kod: `17_yuruyen.py qlike` (144 kat, 114 dk), tablolar `18_analiz.py 20`. iTransformer ve tabanındaki HAR + ortak log MSE yerine QLIKE ile eğitildi; ağırlıksız ve kriz ağırlıklı. Bölümün tamamı **keşif amaçlıdır**.
+
+### 20.1 Sonuç
+
+**QLIKE ile eğitmek genel olarak bir şey kazandırmıyor.**
+
+- Aynı modelin log MSE ile eğitilmiş haline göre, QLIKE ölçüsünde, bütün testte: HAR + ortak +%0,1 / +%0,1 (haftalık), +%0,8 / +%0,6 (2 haftalık); iTransformer −%0,3 / −%0,1 (haftalık), +%0,5 / −%0,9 (2 haftalık). Hiçbiri anlamlı değil.
+- Kriz haftalarında yön artı (+%0,7 ile +%6,3), ama hiçbiri anlamlı değil (en küçük p = 0,089).
+- MSE ölçüsünde bütün testte %0,4 – 2,2 daha kötü (beklenen: model artık başka bir ölçüyü küçültüyor).
+- QLIKE kaybına kriz ağırlığı eklemek en "krize yatık" modeli veriyor: 2 haftalıkta log MSE'li HAR + ortak'a göre kriz haftalarında +%8,8 ile +%14,4, normal haftalarda −%6 ile −%7. Güven aralıkları geniş (q 0,11 – 0,135), bütün testte kazanç yok.
+- MCS: haftalıkta ağırlıklı QLIKE'lı HAR + ortak bütün haftalar için %90 güven kümesinden düşüyor.
+- BH sonrası q < 0,05 olan satırların (144'te 5) hepsi log MSE ile eğitilmiş iTransformer'a ait; QLIKE ile eğitilen hiçbir seri geçmiyor.
+- iTransformer'ın HAR + ortak'a üstünlüğü ikisi de QLIKE ile eğitilince de haftalıkta duruyor, ama küçük: +%1,0 (p = 0,011) ve +%0,5 (p = 0,088).
+
+### 20.2 Varsayımlar
+
+- Model log varyans g üretir; kayıp exp(y − g) − (y − g) − 1. MSE ölçüsü için log tahmin g − var/2 olarak geri çevrilir. Sayısal taşmaya karşı y − g eğitimde 12 ile sınırlandı.
+- HAR + ortak QLIKE fit'i Newton yöntemiyle (`evaluation/yuruyen.py: qlike_fit`). iTransformer bu tabana düzeltme ekler; erken durdurma ve W seçimi doğrulama QLIKE'ı ile.
+- Düz HAR QLIKE ile eğitilmedi (görev derin modeller içindi; HAR + ortak adil taban olsun diye eklendi). PatchTST süre nedeniyle yok (bölüm 16.3).
+
+### 20.3 Tablolar
+
+**Log MSE ile eğitilmiş HAR + ortak'a göre**
+
+**haftalık 1/4/13** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak [QLIKE] | HAR+ortak | +0,1% [-0,9%, +1,1%] p=0,413 q=0,619 | +2,3% [-2,0%, +6,6%] p=0,145 q=0,149 | -0,5% [-1,0%, +0,0%] p=0,975 q=1,000 |
+| HAR+ortak [QLIKE] (ağ.) | HAR+ortak | -0,7% [-2,9%, +1,4%] p=0,753 q=0,753 | +5,3% [-3,8%, +14,4%] p=0,126 q=0,149 | -2,5% [-3,4%, -1,5%] p=1,000 q=1,000 |
+| iT [QLIKE] | HAR+ortak | +1,1% [-0,3%, +2,4%] p=0,056 q=0,169 | +3,6% [-1,7%, +9,0%] p=0,091 q=0,149 | +0,4% [-0,5%, +1,2%] p=0,197 q=0,590 |
+| iT [QLIKE] (ağ.) | HAR+ortak | -0,4% [-2,6%, +1,8%] p=0,639 q=0,753 | +4,9% [-4,3%, +14,0%] p=0,149 q=0,149 | -1,9% [-3,0%, -0,8%] p=0,999 q=1,000 |
+| iT | HAR+ortak | +1,4% [+0,6%, +2,3%] p=<0,001 q=0,003 | +3,0% [-0,3%, +6,3%] p=0,039 q=0,149 | +1,0% [+0,4%, +1,5%] p=<0,001 q=0,003 |
+| iT (ağ.) | HAR+ortak | +0,9% [-1,5%, +3,4%] p=0,231 q=0,461 | +6,8% [-3,8%, +17,4%] p=0,104 q=0,149 | -0,8% [-1,7%, +0,2%] p=0,948 q=1,000 |
+
+**haftalık 1/4/52** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak [QLIKE] | HAR+ortak | +0,1% [-0,9%, +1,1%] p=0,421 q=0,631 | +1,9% [-2,1%, +6,0%] p=0,174 q=0,209 | -0,4% [-0,9%, +0,1%] p=0,956 q=1,000 |
+| HAR+ortak [QLIKE] (ağ.) | HAR+ortak | -1,0% [-2,9%, +0,8%] p=0,860 q=0,860 | +5,2% [-2,6%, +13,1%] p=0,096 q=0,209 | -2,8% [-3,6%, -1,9%] p=1,000 q=1,000 |
+| iT [QLIKE] | HAR+ortak | +0,6% [-0,5%, +1,7%] p=0,138 q=0,413 | +2,1% [-1,9%, +6,1%] p=0,156 q=0,209 | +0,2% [-0,6%, +1,0%] p=0,321 q=0,962 |
+| iT [QLIKE] (ağ.) | HAR+ortak | -0,4% [-2,2%, +1,5%] p=0,658 q=0,790 | +4,3% [-3,4%, +12,0%] p=0,137 q=0,209 | -1,7% [-2,7%, -0,7%] p=0,999 q=1,000 |
+| iT | HAR+ortak | +0,7% [+0,0%, +1,4%] p=0,022 q=0,131 | +0,9% [-1,5%, +3,4%] p=0,225 q=0,225 | +0,7% [+0,1%, +1,3%] p=0,016 q=0,094 |
+| iT (ağ.) | HAR+ortak | +0,6% [-1,1%, +2,2%] p=0,246 q=0,493 | +5,8% [-1,1%, +12,7%] p=0,049 q=0,209 | -0,9% [-1,7%, -0,1%] p=0,984 q=1,000 |
+
+**2 haftalık 1/2/6** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak [QLIKE] | HAR+ortak | +0,8% [-2,2%, +3,8%] p=0,298 q=0,447 | +5,9% [-3,1%, +14,9%] p=0,100 q=0,135 | -1,6% [-2,6%, -0,5%] p=0,998 q=1,000 |
+| HAR+ortak [QLIKE] (ağ.) | HAR+ortak | -1,0% [-6,1%, +4,2%] p=0,643 q=0,643 | +9,9% [-5,3%, +25,0%] p=0,101 q=0,135 | -6,0% [-8,1%, -3,9%] p=1,000 q=1,000 |
+| iT [QLIKE] | HAR+ortak | +2,3% [-3,5%, +8,0%] p=0,218 q=0,437 | +10,0% [-7,0%, +27,1%] p=0,125 q=0,135 | -1,3% [-3,3%, +0,6%] p=0,907 q=1,000 |
+| iT [QLIKE] (ağ.) | HAR+ortak | +0,4% [-6,5%, +7,4%] p=0,452 q=0,543 | +14,4% [-5,8%, +34,6%] p=0,082 q=0,135 | -6,1% [-9,1%, -3,1%] p=1,000 q=1,000 |
+| iT | HAR+ortak | +1,8% [-0,6%, +4,2%] p=0,076 q=0,347 | +4,0% [-3,1%, +11,0%] p=0,135 q=0,135 | +0,7% [-0,5%, +2,0%] p=0,118 q=0,710 |
+| iT (ağ.) | HAR+ortak | +2,7% [-1,7%, +7,2%] p=0,116 q=0,347 | +11,6% [-0,9%, +24,1%] p=0,035 q=0,135 | -1,4% [-3,7%, +0,9%] p=0,880 q=1,000 |
+
+**2 haftalık 1/2/26** (QLIKE)
+
+| Seri | Taban | bütün test | kriz haftaları | normal haftalar |
+|---|---|---|---|---|
+| HAR+ortak [QLIKE] | HAR+ortak | +0,6% [-1,8%, +2,9%] p=0,314 q=0,806 | +4,9% [-2,2%, +12,1%] p=0,089 q=0,107 | -1,4% [-2,3%, -0,5%] p=0,998 q=1,000 |
+| HAR+ortak [QLIKE] (ağ.) | HAR+ortak | -1,8% [-5,8%, +2,3%] p=0,806 q=0,806 | +8,8% [-3,3%, +20,9%] p=0,079 q=0,107 | -6,6% [-8,5%, -4,7%] p=1,000 q=1,000 |
+| iT [QLIKE] | HAR+ortak | -0,2% [-2,5%, +2,2%] p=0,550 q=0,806 | +4,5% [-1,9%, +10,8%] p=0,084 q=0,107 | -2,2% [-4,0%, -0,5%] p=0,994 q=1,000 |
+| iT [QLIKE] (ağ.) | HAR+ortak | -1,7% [-6,4%, +3,0%] p=0,763 q=0,806 | +10,7% [-3,0%, +24,4%] p=0,064 q=0,107 | -7,3% [-9,8%, -4,9%] p=1,000 q=1,000 |
+| iT | HAR+ortak | +0,7% [-1,0%, +2,5%] p=0,208 q=0,806 | -0,6% [-5,6%, +4,4%] p=0,588 q=0,588 | +1,3% [+0,1%, +2,5%] p=0,014 q=0,085 |
+| iT (ağ.) | HAR+ortak | -0,4% [-2,8%, +2,1%] p=0,615 q=0,806 | +4,3% [+0,2%, +8,5%] p=0,020 q=0,107 | -2,5% [-5,4%, +0,4%] p=0,955 q=1,000 |
+
+**Doğrudan karşılaştırmalar**
+
+| Konfigürasyon | Karşılaştırma | Ölçü | bütün | kriz | normal |
+|---|---|---|---|---|---|
+| haftalık 1/4/13 | HAR+ortak [QLIKE] − HAR+ortak | QLIKE | +0,1% [-0,9%, +1,1%] p=0,413 | +2,3% [-2,0%, +6,6%] p=0,145 | -0,5% [-1,0%, +0,0%] p=0,975 |
+| haftalık 1/4/13 | HAR+ortak [QLIKE] − HAR+ortak | MSE | -0,5% [-1,0%, -0,0%] p=0,979 | +0,6% [-1,1%, +2,3%] p=0,252 | -0,8% [-1,3%, -0,3%] p=1,000 |
+| haftalık 1/4/13 | iT [QLIKE] − iT | QLIKE | -0,3% [-1,3%, +0,6%] p=0,753 | +0,7% [-3,2%, +4,6%] p=0,366 | -0,6% [-1,3%, +0,0%] p=0,965 |
+| haftalık 1/4/13 | iT [QLIKE] − iT | MSE | -1,0% [-1,7%, -0,4%] p=0,999 | -0,5% [-2,4%, +1,3%] p=0,716 | -1,2% [-1,8%, -0,5%] p=1,000 |
+| haftalık 1/4/13 | iT [QLIKE] − HAR+ortak [QLIKE] | QLIKE | +1,0% [+0,1%, +1,8%] p=0,011 | +1,3% [-1,7%, +4,4%] p=0,191 | +0,9% [+0,2%, +1,5%] p=0,005 |
+| haftalık 1/4/13 | iT [QLIKE] − HAR+ortak [QLIKE] | MSE | +0,5% [-0,1%, +1,1%] p=0,048 | +0,3% [-1,3%, +1,9%] p=0,353 | +0,5% [-0,1%, +1,2%] p=0,042 |
+| haftalık 1/4/13 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | QLIKE | -0,9% [-2,1%, +0,3%] p=0,923 | +3,1% [-2,0%, +8,1%] p=0,119 | -2,0% [-2,5%, -1,4%] p=1,000 |
+| haftalık 1/4/13 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | MSE | -0,9% [-1,6%, -0,2%] p=0,996 | +2,0% [-0,5%, +4,6%] p=0,061 | -1,7% [-2,2%, -1,1%] p=1,000 |
+| haftalık 1/4/13 | iT [QLIKE] (ağ.) − iT [QLIKE] | QLIKE | -1,5% [-2,8%, -0,2%] p=0,987 | +1,3% [-4,2%, +6,7%] p=0,325 | -2,3% [-3,0%, -1,5%] p=1,000 |
+| haftalık 1/4/13 | iT [QLIKE] (ağ.) − iT [QLIKE] | MSE | -1,2% [-2,0%, -0,5%] p=0,999 | +1,3% [-1,5%, +4,0%] p=0,180 | -1,9% [-2,5%, -1,2%] p=1,000 |
+| haftalık 1/4/52 | HAR+ortak [QLIKE] − HAR+ortak | QLIKE | +0,1% [-0,9%, +1,1%] p=0,421 | +1,9% [-2,1%, +6,0%] p=0,174 | -0,4% [-0,9%, +0,1%] p=0,956 |
+| haftalık 1/4/52 | HAR+ortak [QLIKE] − HAR+ortak | MSE | -0,4% [-0,9%, +0,0%] p=0,964 | +0,6% [-1,1%, +2,2%] p=0,251 | -0,7% [-1,1%, -0,3%] p=0,999 |
+| haftalık 1/4/52 | iT [QLIKE] − iT | QLIKE | -0,1% [-1,1%, +0,9%] p=0,598 | +1,1% [-2,9%, +5,1%] p=0,289 | -0,5% [-1,1%, +0,2%] p=0,928 |
+| haftalık 1/4/52 | iT [QLIKE] − iT | MSE | -0,7% [-1,3%, -0,0%] p=0,979 | -0,1% [-2,2%, +2,1%] p=0,524 | -0,8% [-1,4%, -0,2%] p=0,996 |
+| haftalık 1/4/52 | iT [QLIKE] − HAR+ortak [QLIKE] | QLIKE | +0,5% [-0,2%, +1,2%] p=0,088 | +0,1% [-2,2%, +2,5%] p=0,459 | +0,6% [-0,1%, +1,3%] p=0,036 |
+| haftalık 1/4/52 | iT [QLIKE] − HAR+ortak [QLIKE] | MSE | +0,4% [-0,2%, +1,0%] p=0,099 | +0,5% [-1,3%, +2,3%] p=0,297 | +0,4% [-0,2%, +1,0%] p=0,114 |
+| haftalık 1/4/52 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | QLIKE | -1,1% [-2,1%, -0,1%] p=0,987 | +3,3% [-0,8%, +7,4%] p=0,056 | -2,3% [-2,8%, -1,8%] p=1,000 |
+| haftalık 1/4/52 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | MSE | -1,1% [-1,8%, -0,5%] p=1,000 | +2,4% [+0,1%, +4,7%] p=0,021 | -2,0% [-2,5%, -1,5%] p=1,000 |
+| haftalık 1/4/52 | iT [QLIKE] (ağ.) − iT [QLIKE] | QLIKE | -1,0% [-2,1%, +0,1%] p=0,967 | +2,3% [-2,2%, +6,7%] p=0,159 | -1,9% [-2,5%, -1,3%] p=1,000 |
+| haftalık 1/4/52 | iT [QLIKE] (ağ.) − iT [QLIKE] | MSE | -1,0% [-1,6%, -0,3%] p=0,998 | +1,5% [-0,8%, +3,8%] p=0,098 | -1,6% [-2,2%, -1,0%] p=1,000 |
+| 2 haftalık 1/2/6 | HAR+ortak [QLIKE] − HAR+ortak | QLIKE | +0,8% [-2,2%, +3,8%] p=0,298 | +5,9% [-3,1%, +14,9%] p=0,100 | -1,6% [-2,6%, -0,5%] p=0,998 |
+| 2 haftalık 1/2/6 | HAR+ortak [QLIKE] − HAR+ortak | MSE | -0,8% [-2,1%, +0,5%] p=0,894 | +2,2% [-1,9%, +6,3%] p=0,150 | -1,9% [-2,8%, -0,9%] p=1,000 |
+| 2 haftalık 1/2/6 | iT [QLIKE] − iT | QLIKE | +0,5% [-3,3%, +4,4%] p=0,394 | +6,3% [-5,3%, +17,9%] p=0,143 | -2,1% [-3,7%, -0,5%] p=0,994 |
+| 2 haftalık 1/2/6 | iT [QLIKE] − iT | MSE | -1,1% [-2,7%, +0,5%] p=0,918 | +2,0% [-2,6%, +6,7%] p=0,196 | -2,2% [-3,5%, -0,9%] p=0,999 |
+| 2 haftalık 1/2/6 | iT [QLIKE] − HAR+ortak [QLIKE] | QLIKE | +1,5% [-1,6%, +4,6%] p=0,176 | +4,4% [-4,9%, +13,8%] p=0,178 | +0,2% [-1,4%, +1,8%] p=0,398 |
+| 2 haftalık 1/2/6 | iT [QLIKE] − HAR+ortak [QLIKE] | MSE | +0,9% [-0,5%, +2,3%] p=0,096 | +1,8% [-1,9%, +5,5%] p=0,167 | +0,6% [-0,7%, +1,9%] p=0,180 |
+| 2 haftalık 1/2/6 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | QLIKE | -1,8% [-4,0%, +0,4%] p=0,942 | +4,2% [-2,4%, +10,9%] p=0,108 | -4,4% [-5,6%, -3,2%] p=1,000 |
+| 2 haftalık 1/2/6 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | MSE | -3,2% [-4,6%, -1,9%] p=1,000 | +0,6% [-3,3%, +4,6%] p=0,375 | -4,5% [-5,8%, -3,3%] p=1,000 |
+| 2 haftalık 1/2/6 | iT [QLIKE] (ağ.) − iT [QLIKE] | QLIKE | -1,9% [-3,9%, +0,1%] p=0,968 | +4,9% [-0,2%, +10,0%] p=0,032 | -4,7% [-6,4%, -3,0%] p=1,000 |
+| 2 haftalık 1/2/6 | iT [QLIKE] (ağ.) − iT [QLIKE] | MSE | -3,0% [-4,6%, -1,3%] p=1,000 | +2,0% [-1,8%, +5,7%] p=0,150 | -4,6% [-6,4%, -2,8%] p=1,000 |
+| 2 haftalık 1/2/26 | HAR+ortak [QLIKE] − HAR+ortak | QLIKE | +0,6% [-1,8%, +2,9%] p=0,314 | +4,9% [-2,2%, +12,1%] p=0,089 | -1,4% [-2,3%, -0,5%] p=0,998 |
+| 2 haftalık 1/2/26 | HAR+ortak [QLIKE] − HAR+ortak | MSE | -0,7% [-1,8%, +0,5%] p=0,875 | +2,2% [-1,5%, +5,9%] p=0,124 | -1,7% [-2,6%, -0,8%] p=1,000 |
+| 2 haftalık 1/2/26 | iT [QLIKE] − iT | QLIKE | -0,9% [-3,8%, +2,0%] p=0,726 | +5,0% [-3,6%, +13,6%] p=0,127 | -3,6% [-5,1%, -2,1%] p=1,000 |
+| 2 haftalık 1/2/26 | iT [QLIKE] − iT | MSE | -2,2% [-3,7%, -0,7%] p=0,998 | +1,7% [-2,7%, +6,1%] p=0,223 | -3,5% [-4,9%, -2,2%] p=1,000 |
+| 2 haftalık 1/2/26 | iT [QLIKE] − HAR+ortak [QLIKE] | QLIKE | -0,7% [-2,0%, +0,6%] p=0,866 | -0,5% [-3,4%, +2,4%] p=0,633 | -0,8% [-2,1%, +0,5%] p=0,891 |
+| 2 haftalık 1/2/26 | iT [QLIKE] − HAR+ortak [QLIKE] | MSE | -0,3% [-1,3%, +0,7%] p=0,721 | +0,4% [-1,5%, +2,4%] p=0,334 | -0,6% [-1,7%, +0,6%] p=0,823 |
+| 2 haftalık 1/2/26 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | QLIKE | -2,4% [-4,2%, -0,5%] p=0,994 | +4,0% [-1,4%, +9,5%] p=0,072 | -5,1% [-6,2%, -4,0%] p=1,000 |
+| 2 haftalık 1/2/26 | HAR+ortak [QLIKE] (ağ.) − HAR+ortak [QLIKE] | MSE | -3,8% [-5,1%, -2,4%] p=1,000 | +0,9% [-2,7%, +4,5%] p=0,309 | -5,3% [-6,6%, -4,0%] p=1,000 |
+| 2 haftalık 1/2/26 | iT [QLIKE] (ağ.) − iT [QLIKE] | QLIKE | -1,6% [-4,4%, +1,2%] p=0,864 | +6,5% [-2,0%, +15,1%] p=0,068 | -5,0% [-6,3%, -3,7%] p=1,000 |
+| 2 haftalık 1/2/26 | iT [QLIKE] (ağ.) − iT [QLIKE] | MSE | -3,6% [-5,2%, -2,1%] p=1,000 | +1,6% [-2,7%, +6,0%] p=0,232 | -5,4% [-6,8%, -3,9%] p=1,000 |
+
+**BH özeti**
+
+| Hafta | karşılaştırma | q < 0,05 | en küçük q |
+|---|---|---|---|
+| bütün | 48 | 2 | 0,001 |
+| kriz | 48 | 1 | 0,047 |
+| normal | 48 | 2 | 0,003 |
+
+**Model Confidence Set**
+
+MCS p değerleri (QLIKE, panel ortalaması, blok bootstrap). **Kalın** = %90 güven kümesinde (p ≥ 0,10).
+
+| Konfigürasyon | Seri | bütün | kriz | normal |
+|---|---|---|---|---|
+| haftalık 1/4/13 | HAR+ortak | **0,363** | **0,381** | 0,048 |
+| haftalık 1/4/13 | HAR+ortak (ağ.) | **0,363** | **0,827** | <0,001 |
+| haftalık 1/4/13 | iT | **1,000** | **0,827** | **1,000** |
+| haftalık 1/4/13 | iT (ağ.) | **0,876** | **1,000** | 0,026 |
+| haftalık 1/4/13 | HAR+ortak [QLIKE] | **0,234** | **0,381** | 0,026 |
+| haftalık 1/4/13 | HAR+ortak [QLIKE] (ağ.) | 0,075 | **0,827** | <0,001 |
+| haftalık 1/4/13 | iT [QLIKE] | **0,876** | **0,694** | 0,063 |
+| haftalık 1/4/13 | iT [QLIKE] (ağ.) | **0,234** | **0,827** | <0,001 |
+| haftalık 1/4/52 | HAR+ortak | **0,596** | **0,298** | **0,256** |
+| haftalık 1/4/52 | HAR+ortak (ağ.) | **0,596** | **0,915** | <0,001 |
+| haftalık 1/4/52 | iT | **1,000** | **0,535** | **1,000** |
+| haftalık 1/4/52 | iT (ağ.) | **0,978** | **1,000** | 0,012 |
+| haftalık 1/4/52 | HAR+ortak [QLIKE] | **0,596** | **0,235** | 0,012 |
+| haftalık 1/4/52 | HAR+ortak [QLIKE] (ağ.) | 0,064 | **0,915** | <0,001 |
+| haftalık 1/4/52 | iT [QLIKE] | **0,978** | **0,298** | **0,256** |
+| haftalık 1/4/52 | iT [QLIKE] (ağ.) | **0,453** | **0,535** | <0,001 |
+| 2 haftalık 1/2/6 | HAR+ortak | **0,721** | **0,301** | **0,235** |
+| 2 haftalık 1/2/6 | HAR+ortak (ağ.) | **0,721** | **0,517** | **0,214** |
+| 2 haftalık 1/2/6 | iT | **0,800** | **0,301** | **1,000** |
+| 2 haftalık 1/2/6 | iT (ağ.) | **1,000** | **0,517** | **0,214** |
+| 2 haftalık 1/2/6 | HAR+ortak [QLIKE] | **0,688** | **0,287** | **0,214** |
+| 2 haftalık 1/2/6 | HAR+ortak [QLIKE] (ağ.) | **0,116** | **0,517** | <0,001 |
+| 2 haftalık 1/2/6 | iT [QLIKE] | **0,800** | **0,517** | **0,214** |
+| 2 haftalık 1/2/6 | iT [QLIKE] (ağ.) | **0,721** | **1,000** | <0,001 |
+| 2 haftalık 1/2/26 | HAR+ortak | **0,900** | **0,262** | **0,125** |
+| 2 haftalık 1/2/26 | HAR+ortak (ağ.) | **0,900** | **0,448** | 0,054 |
+| 2 haftalık 1/2/26 | iT | **1,000** | **0,414** | **1,000** |
+| 2 haftalık 1/2/26 | iT (ağ.) | **0,900** | **0,448** | **0,125** |
+| 2 haftalık 1/2/26 | HAR+ortak [QLIKE] | **0,924** | **0,414** | **0,125** |
+| 2 haftalık 1/2/26 | HAR+ortak [QLIKE] (ağ.) | **0,554** | **0,449** | <0,001 |
+| 2 haftalık 1/2/26 | iT [QLIKE] | **0,900** | **0,414** | 0,054 |
+| 2 haftalık 1/2/26 | iT [QLIKE] (ağ.) | **0,692** | **1,000** | <0,001 |
