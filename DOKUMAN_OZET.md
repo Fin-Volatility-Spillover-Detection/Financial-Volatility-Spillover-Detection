@@ -28,7 +28,7 @@ ABD borsasındaki 49 sektörün (Fama–French 49 sınıflaması) gelecek hafta 
 - **Ana yol ham veridir:** getiriler olduğu gibi kullanılır.
 - **FF3 ve CAPM** yalnız karşılaştırmadır. FF3, getiriden üç genel piyasa etkisini (piyasa, şirket büyüklüğü, değer) çıkarır; geriye sektöre özgü kısım kalır. CAPM yalnız piyasa etkisini çıkarır.
 - **ADS:** Philadelphia Fed'in günlük ekonomi durumu endeksi. Sonradan düzeltilen bir seri olduğu için geleceğin bilgisini taşır (look-ahead); sonuç olarak kullanılmaz.
-- **Kriz etiketi:** Alperen'in hazırladığı kriz listesi (`crisis_labels_v0/`, henüz elle doğrulanmadı). Model bunu **girdi olarak görmez**.
+- **Kriz etiketi:** Alperen'in hazırladığı kriz listesi (`crisis_labels_v0/`, henüz elle doğrulanmadı). Ana modeller ve kriz ağırlıklı loss etiketi **girdi olarak görmez**; etiket eğitimde hangi haftaların ağır sayılacağını belirlemek ve sonuçları kriz / normal / kaynak sektör diye ayırmak için kullanılır. 3.12–3.14'teki NLP denemelerinde (ve 3.20'deki kriz özelliklerinde) ise etiket setinden gelen bilgi girdi olarak kullanıldı.
 - **Sabit ayrım (eski test):** eğitim 1969–2012, doğrulama 2013–2018, test 2019–2026. Ayarlar doğrulamada seçilir, test bir kez açılır. Testte 404 hafta, bunun 63'ü kriz haftası.
 - **Ufuklar:** haftalık ve iki haftalık. Aylık ufuk 11 Aralık ekip toplantısında çıkarıldı. 1969 başlangıcı aynı toplantıda kararlaştırıldı, 14 Aralık'ta hoca uygun buldu.
 - **Genişleyen pencere (yeni test):** her yıl için model, o yıla kadarki bütün veriyle yeniden kurulur ve ertesi yılı tahmin eder (1990'a kadar eğit, 1991'i tahmin et; 1991'e kadar eğit, 1992'yi tahmin et; …). Test 1991–2026: **1865 hafta, 322'si kriz haftası**.
@@ -154,6 +154,22 @@ Salih'in graf modeliyle ilgili toplantıda söylenen: "graf tahminde HAR + piyas
 | 2023 bölgesel banka krizi, bankalar | 9 | +%12,6 (q=0,14) | +%16,9 (q=0,19) |
 
 - **Okuma:** petrol sektöründe düz HAR'a göre anlamlı, ama HAR + ortak'a göre değil. Krizler arası düzeltme yapılmadı; 8 haftadan kısa krizlerde test verilemiyor.
+
+### 3.11a NLP denemelerinde metin nereden geldi
+
+3.12–3.14 için ortak bilgi (kod: `16_genisletme.py`).
+
+- **Kaynak (sözlük ve embedding):** `crisis_labels_v0` olay listesindeki kapsam içi ve tarihi netleşmiş **152 olay** (listede 166 olay var, 155'i kapsam içi). **Haber metni yok**; her olayın yalnız adı, türü ve kaynak sektörü var.
+- **Haftalık metin:** o hafta aktif olayların cümlesi: `Events: <ad> (<tür>; origin: <sektör>); ….` Aktif olay yoksa `No major event this week.` yazılır.
+- **K (aktiflik penceresi):** bir olay, tarihinin düştüğü haftadan başlayarak K hafta "aktif" sayılır. İki haftalık veride K'nın yarısı dönem kullanılır (en az 1). K doğrulamada seçilir.
+- **Olaysız haftaların oranı** (haftalık veri, bütün dönem): K=1'de %95, K=4'te %83, K=13'te %58. Test döneminde (2019–2026) daha düşük: %88, %63, %19.
+- **Sözlük:** Loughran–McDonald finans sözlüğünden 5 kategori (olumsuz, olumlu, belirsizlik, davacı, kısıtlayıcı). Yalnız **olay adındaki** kelimeler sayılır (tür ve sektör sayılmaz). Aktif olayların sayıları toplanıp log1p alınır (log(1 + sayı)): **5 sütun**. Sayım çok seyrek: 152 adın 98'inde sözlükten hiç kelime yok; toplamda olumsuz 47, davacı 4, olumlu 3, belirsizlik 1, kısıtlayıcı 0 kelime.
+  - K adayları 1, 4, 13. Ağırlıksız modelde seçilen: haftalık 1 (1/4/13) ve 13 (1/4/52); iki haftalıkta 1.
+- **Embedding:** haftalık metin `all-MiniLM-L6-v2` modeliyle sayı vektörüne çevrilir. PCA (vektörü az sayıda sütuna özetleme yöntemi) **yalnız eğitim döneminde** kurulur; k = 4 ya da 8 bileşen alınır ve her sütun eğitimdeki standart sapmasına bölünür (standartlaştırma).
+  - K adayları 1, 4, 13. Ağırlıksız modelde seçilen: haftalık K=1, k=8; iki haftalık K=1, k=4.
+- **Bayrak:** kaynağı olay listesi değil, etiketlerdeki **30 kriz aralığı**. **8 kriz türü** için 8 adet 0/1 sütun; yalnız başlangıç tarihi kullanılır, bitiş tarihi kullanılmaz.
+  - K adayları 4, 13, 26. Ağırlıksız modelde seçilen: 4 (yalnız 2 haftalık 1/2/26'da 26).
+- Üç ek de HAR + ortak'a bütün sektörlerde ortak katsayıyla eklenir; iTransformer'a ek sütun olarak verilir.
 
 ### 3.12 Kriz türü bayrağı
 
@@ -299,7 +315,7 @@ Buradaki "Anlamlı" düz HAR'a göredir; kazancın çoğu ortak oynaklıktan gel
 - **Belirli sektör bağlantıları** (Lasso, DY, graf). Ortak oynaklık bilindikten sonra ek bilgi yok.
 - **Kriz ağırlığı** (anlamlılık açısından). Krizde yön olumlu, normal haftalarda bedeli var; bağımsız kriz sayısı az (19 kriz bloğu).
 - **Sektöre özel ağırlık, QLIKE ile eğitim.** Bütün sektörlere ağırlık veren ve MSE ile eğitilen hallerine üstünlük yok.
-- **Metin ve kriz bayrakları.** Haftaların çoğunda olay yok; eğitimde az sayıda kriz var; öğrenilen tür etkisi yeni krizlere taşınmıyor.
+- **Metin ve kriz bayrakları.** Haftaların çoğunda olay yok; eğitimde az sayıda kriz var; öğrenilen tür etkisi yeni krizlere taşınmıyor. Metin yalnız olay adı, türü ve kaynak sektörü (sözlükte yalnız adı) olduğu için embedding ve sözlük pratikte kriz türü bayrağının dolaylı halidir; bu yüzden bayrakla benzer sonuç vermesi beklenir.
 
 ## 6. Toplantıda söylenecek 5 cümle
 
@@ -321,5 +337,6 @@ Buradaki "Anlamlı" düz HAR'a göredir; kazancın çoğu ortak oynaklıktan gel
 | HAR gecikmesi: 1/4/13 mü 1/4/52 mi | Ekip |
 | Teknoloji krizlerinin az temsil edildiğini tartışma bölümüne kısıt olarak yazmak (hoca, 14 Aralık) | Ekip |
 | Hoca: "p sınırdaysa ve test iyileşiyorsa sorun değil" sözünün tezde nasıl kullanılacağı | Ekip |
+| NLP girdilerinde sızıntı riski: olay adı ve türü sonradan kondu. Daha anlamlı bir NLP denemesi için o tarihte yayımlanmış gerçek haber metni gerekir | Ekip |
 | VIX verisi (repoda yok) | Sahibi kayıtta yok |
 | `melik-anlamlilik` (HANDOFF.md) ve `melik-iyilestirme` dallarını birleştirip `main`'e PR açmak; hiçbiri push edilmedi | Melik |
