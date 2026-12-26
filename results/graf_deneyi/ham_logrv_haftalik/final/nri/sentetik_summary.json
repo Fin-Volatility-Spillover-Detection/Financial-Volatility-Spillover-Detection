@@ -1,0 +1,30 @@
+{
+  "model": "nri",
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 16,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "sentetik",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.3873481902710205,
+    "r2_oos": -0.011655445087035643,
+    "yon_isabeti": 0.5128532182103611
+  },
+  "tohum_dogrulama_r2_oos": [
+    -0.01943141383508884,
+    -0.01447372564035887,
+    -0.01550238734585907
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_haftalik/runs/nri/sentetik/L13_lossmse_n_hid16_s0",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/nri/sentetik/L13_lossmse_n_hid16_s1",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/nri/sentetik/L13_lossmse_n_hid16_s2"
+  ]
+}

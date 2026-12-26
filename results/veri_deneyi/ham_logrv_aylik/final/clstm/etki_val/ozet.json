@@ -1,0 +1,19 @@
+{
+  "model": "clstm",
+  "ayarlar": {
+    "L": 3,
+    "hidden": 16,
+    "lam": 2.0,
+    "cross_init": 0.1,
+    "loss": "mse"
+  },
+  "n_tohum": 5,
+  "kararlilik": {
+    "spearman": 0.8943621941334978,
+    "jaccard_top": 0.6132778846257364,
+    "k_top": 118,
+    "n_tohum": 5
+  },
+  "kararli_kenar": 89,
+  "katki_saglayan_kenar": 0.5744047619047619
+}

@@ -1,0 +1,51 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "subgraph_size": 10,
+    "node_dim": 16,
+    "dropout": 0.3,
+    "weight_decay": 0.0001,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "subgraph_size": 10,
+    "node_dim": 16,
+    "dropout": 0.3,
+    "seq": 13
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 100,
+    "patience": 20,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 0,
+  "frekans": "2haftalik",
+  "veri": "ham",
+  "L": 13,
+  "veri_dosyasi": "49_sektor_gunluk_1983.csv",
+  "model": "mtgnn",
+  "asama": "grid_deney",
+  "run_id": "L13_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001_s0",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-14T01:12:53",
+  "hedef": "logrv",
+  "ayrim": {
+    "train": [
+      "1985-01-01",
+      "2015-12-31"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "test": [
+      "2020-01-01",
+      "2026-09-30"
+    ]
+  }
+}

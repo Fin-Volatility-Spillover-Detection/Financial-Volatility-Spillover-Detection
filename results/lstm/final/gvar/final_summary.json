@@ -1,0 +1,54 @@
+{
+  "model": "gvar",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 16,
+    "lags": 1,
+    "lam": 0.03,
+    "lam_dyn": 1.0,
+    "loss": "huber"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "real",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 1.9227941789726046,
+    "r2_oos": 0.0002891325039280357,
+    "yon_isabeti": 0.5028690662493479
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.00031959944817305797,
+    -0.0015990431002805838,
+    0.00044355362207293414,
+    -0.0015834948607791333,
+    -0.0008961431705194478,
+    0.00017510759144945265,
+    -0.0006685358917839501,
+    -0.0008004584010368188,
+    -0.0017421280645426584,
+    0.0003268586372637827
+  ],
+  "run_dirs": [
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s0",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s1",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s2",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s3",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s4",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s5",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s6",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s7",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s8",
+    "results/lstm/runs/gvar/final/L13_hidden16_lags1_lam0.03_lam_dyn1.0_losshuber_s9"
+  ]
+}

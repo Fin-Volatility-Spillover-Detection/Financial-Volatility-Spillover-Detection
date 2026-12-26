@@ -1,0 +1,25 @@
+{
+  "model": "cuts",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 32,
+    "lam": 0.1,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.655057733321798,
+    "jaccard_top": 0.41380681460091556,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 53,
+  "katki_saglayan_kenar": 0.43579931972789115,
+  "native_ad": "öğrenilen nedensel olasılık sigmoid(GT) (j→i)",
+  "kararlilik_native": {
+    "spearman": 0.6578667663412956,
+    "jaccard_top": 0.5261323124948184,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

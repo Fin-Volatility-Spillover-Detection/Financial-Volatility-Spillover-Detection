@@ -1,0 +1,15 @@
+=== G1 GNNHAR (öğrenilen graf) · ham logrv 2haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_2haftalik
+[gnnhar] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] gnnhar L6_har_m6_har_w2_hidden8_lossmse s0  R²oos +0.33974  ep 100  (4 sn)
+  [2/4] gnnhar L6_har_m6_har_w2_hidden8_lossmse s1  R²oos +0.33649  ep 100  (4 sn)
+  [3/4] gnnhar L6_har_m6_har_w2_hidden16_lossmse s0  R²oos +0.33948  ep 100  (4 sn)
+  [4/4] gnnhar L6_har_m6_har_w2_hidden16_lossmse s1  R²oos +0.33285  ep 97  (4 sn)
+[gnnhar] en iyi ayar: L6_har_m6_har_w2_hidden8_lossmse  topluluk R²oos +0.34084
+[gnnhar] final: L6_har_m6_har_w2_hidden8_lossmse × 3 tohum (deney)
+  [1/3] gnnhar L6_har_m6_har_w2_hidden8_lossmse s0  R²oos +0.33974  ep 100  (4 sn)
+  [2/3] gnnhar L6_har_m6_har_w2_hidden8_lossmse s2  R²oos +0.33486  ep 93  (4 sn)
+  [3/3] gnnhar L6_har_m6_har_w2_hidden8_lossmse s1  R²oos +0.33649  ep 100  (4 sn)
+[gnnhar] final topluluk R²oos +0.34098  yön 0.7345
+[gnnhar] etki matrisi…
+[gnnhar] öğrenilen ağ kararlılığı (Spearman) 0.058
+[gnnhar] doğrulama R² +0.3410  HAR'a göre MSE -1.67% (DM p 0.083, 39/49 sektör)

@@ -1,0 +1,39 @@
+{
+  "model": "gvar",
+  "ayarlar": {
+    "L": 26,
+    "hidden": 16,
+    "lags": 1,
+    "lam": 0.03,
+    "lam_dyn": 1.0,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 4.03140028145485,
+    "r2_oos": 0.011769312324385828,
+    "yon_isabeti": 0.5233516483516484
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.004004038929182108,
+    0.004655182032816341,
+    0.001791739126173697,
+    0.011402685861320982,
+    -0.00022158730908405921
+  ],
+  "run_dirs": [
+    "results/veri_deneyi/ham_getiri_2haftalik/runs/gvar/final/L26_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse_s0",
+    "results/veri_deneyi/ham_getiri_2haftalik/runs/gvar/final/L26_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse_s1",
+    "results/veri_deneyi/ham_getiri_2haftalik/runs/gvar/final/L26_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse_s2",
+    "results/veri_deneyi/ham_getiri_2haftalik/runs/gvar/final/L26_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse_s3",
+    "results/veri_deneyi/ham_getiri_2haftalik/runs/gvar/final/L26_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse_s4"
+  ]
+}

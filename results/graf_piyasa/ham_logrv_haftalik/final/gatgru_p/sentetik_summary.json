@@ -1,0 +1,31 @@
+{
+  "model": "gatgru_p",
+  "ayarlar": {
+    "L": 26,
+    "hidden": 32,
+    "heads": 4,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "sentetik",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.3702440375087157,
+    "r2_oos": 0.002788634634452558,
+    "yon_isabeti": 0.5292386185243328
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.0025787303964989183,
+    0.0027813840039683235,
+    0.0026409085733382076
+  ],
+  "run_dirs": [
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gatgru_p/sentetik/L26_heads4_hidden32_lossmse_s0",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gatgru_p/sentetik/L26_heads4_hidden32_lossmse_s1",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gatgru_p/sentetik/L26_heads4_hidden32_lossmse_s2"
+  ]
+}

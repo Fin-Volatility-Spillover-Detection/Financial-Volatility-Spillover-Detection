@@ -1,0 +1,10 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "real",
+    "loss": "mse"
+  },
+  "secim": "gts_p ızgarasından (aynı ayar)"
+}

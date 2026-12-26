@@ -1,0 +1,1965 @@
+{
+  "veri": "capm",
+  "ayrim": {
+    "train": [
+      "1985-01-01",
+      "2015-12-31"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "test": [
+      "2020-01-01",
+      "2026-09-30"
+    ]
+  },
+  "krizler": {
+    "covid_2020": [
+      "2020-02-20",
+      "2020-04-30",
+      "Covid çöküşü"
+    ],
+    "faiz_2022": [
+      "2022-01-03",
+      "2022-10-14",
+      "2022 enflasyon / faiz şoku"
+    ],
+    "svb_2023": [
+      "2023-03-08",
+      "2023-05-05",
+      "SVB / bölgesel banka krizi"
+    ],
+    "tarife_2025": [
+      "2025-04-02",
+      "2025-05-16",
+      "2025 gümrük tarifesi şoku"
+    ]
+  },
+  "gruplar": {
+    "Tüketim": [
+      "Agric",
+      "Food",
+      "Soda",
+      "Beer",
+      "Smoke",
+      "Toys",
+      "Fun",
+      "Books",
+      "Hshld",
+      "Clths",
+      "Meals",
+      "Rtail",
+      "Whlsl",
+      "PerSv"
+    ],
+    "Sağlık": [
+      "Hlth",
+      "MedEq",
+      "Drugs"
+    ],
+    "Malzeme ve kimya": [
+      "Chems",
+      "Rubbr",
+      "Txtls",
+      "Paper",
+      "Boxes"
+    ],
+    "İnşaat ve metal": [
+      "BldMt",
+      "Cnstr",
+      "Steel",
+      "FabPr",
+      "Mach",
+      "ElcEq"
+    ],
+    "Ulaşım ve savunma": [
+      "Autos",
+      "Aero",
+      "Ships",
+      "Guns",
+      "Trans"
+    ],
+    "Enerji ve madencilik": [
+      "Gold",
+      "Mines",
+      "Coal",
+      "Oil",
+      "Util"
+    ],
+    "Teknoloji ve iletişim": [
+      "Telcm",
+      "BusSv",
+      "Hardw",
+      "Softw",
+      "Chips",
+      "LabEq"
+    ],
+    "Finans": [
+      "Banks",
+      "Insur",
+      "RlEst",
+      "Fin"
+    ],
+    "Diğer": [
+      "Other"
+    ]
+  },
+  "har_r2_olcekli": {
+    "haftalik": {
+      "har": 0.18298398304173735,
+      "har_piyasa": 0.1952774083653026
+    },
+    "2haftalik": {
+      "har": 0.22174024005310944,
+      "har_piyasa": 0.22859583391409188
+    },
+    "aylik": {
+      "har": 0.3183973813309845,
+      "har_piyasa": 0.3165898180262351
+    }
+  },
+  "clstm_son_kenar": {
+    "haftalik": 1.6,
+    "2haftalik": 0.0,
+    "aylik": 0.6
+  },
+  "dogrulama": [
+    {
+      "frekans": "2haftalik",
+      "model": "egitim_ort",
+      "r2": 0.0,
+      "har_mse_degisim": 0.301993,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 6.0,
+      "harp_mse_degisim": 0.314446,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "har",
+      "r2": 0.231947,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.00956506,
+      "harp_dm_p_iyi": 0.799669,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "har_piyasa",
+      "r2": 0.239223,
+      "har_mse_degisim": -0.00947444,
+      "har_dm_p_iyi": 0.200331,
+      "har_iyi_sektor": 33.0,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "gvar",
+      "r2": 0.138939,
+      "har_mse_degisim": 0.121095,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 16.0,
+      "harp_mse_degisim": 0.131819,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.645473,
+      "kararli_kenar": 43.0,
+      "katki_orani": 0.406888
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "plain",
+      "r2": 0.152812,
+      "har_mse_degisim": 0.103033,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 20.0,
+      "harp_mse_degisim": 0.113584,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.471721,
+      "kararli_kenar": 32.0,
+      "katki_orani": 0.485969
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "imv",
+      "r2": 0.146622,
+      "har_mse_degisim": 0.111091,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 20.0,
+      "harp_mse_degisim": 0.121719,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.447098,
+      "kararli_kenar": 30.0,
+      "katki_orani": 0.477891
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "shared",
+      "r2": 0.246735,
+      "har_mse_degisim": -0.0192547,
+      "har_dm_p_iyi": 0.0063637,
+      "har_iyi_sektor": 42.0,
+      "harp_mse_degisim": -0.00987384,
+      "harp_dm_p_iyi": 0.244756,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "clstm",
+      "r2": 0.239492,
+      "har_mse_degisim": -0.00982416,
+      "har_dm_p_iyi": 0.173442,
+      "har_iyi_sektor": 37.0,
+      "harp_mse_degisim": -0.000353065,
+      "harp_dm_p_iyi": 0.492164,
+      "kararlilik": NaN,
+      "kararli_kenar": 0.0,
+      "katki_orani": 0.0
+    },
+    {
+      "frekans": "2haftalik",
+      "model": "own",
+      "r2": 0.240566,
+      "har_mse_degisim": -0.0112222,
+      "har_dm_p_iyi": 0.0937845,
+      "har_iyi_sektor": 38.0,
+      "harp_mse_degisim": -0.00176452,
+      "harp_dm_p_iyi": 0.456369,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "aylik",
+      "model": "egitim_ort",
+      "r2": 0.0,
+      "har_mse_degisim": 0.48736,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 7.0,
+      "harp_mse_degisim": 0.486296,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "aylik",
+      "model": "har",
+      "r2": 0.327668,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.000714959,
+      "harp_dm_p_iyi": 0.476585,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "aylik",
+      "model": "har_piyasa",
+      "r2": 0.327187,
+      "har_mse_degisim": 0.000715471,
+      "har_dm_p_iyi": 0.523415,
+      "har_iyi_sektor": 32.0,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "aylik",
+      "model": "gvar",
+      "r2": 0.173901,
+      "har_mse_degisim": 0.228707,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 15.0,
+      "harp_mse_degisim": 0.227828,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.624283,
+      "kararli_kenar": 55.0,
+      "katki_orani": 0.47534
+    },
+    {
+      "frekans": "aylik",
+      "model": "plain",
+      "r2": 0.152186,
+      "har_mse_degisim": 0.261005,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 15.0,
+      "harp_mse_degisim": 0.260104,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.272055,
+      "kararli_kenar": 13.0,
+      "katki_orani": 0.478741
+    },
+    {
+      "frekans": "aylik",
+      "model": "imv",
+      "r2": 0.0774055,
+      "har_mse_degisim": 0.37223,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 14.0,
+      "harp_mse_degisim": 0.371249,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.34635,
+      "kararli_kenar": 0.0,
+      "katki_orani": 0.485969
+    },
+    {
+      "frekans": "aylik",
+      "model": "shared",
+      "r2": 0.314319,
+      "har_mse_degisim": 0.019855,
+      "har_dm_p_iyi": 0.982668,
+      "har_iyi_sektor": 14.0,
+      "harp_mse_degisim": 0.0191259,
+      "harp_dm_p_iyi": 0.858841,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "aylik",
+      "model": "clstm",
+      "r2": 0.311624,
+      "har_mse_degisim": 0.0238633,
+      "har_dm_p_iyi": 0.975282,
+      "har_iyi_sektor": 19.0,
+      "harp_mse_degisim": 0.0231313,
+      "harp_dm_p_iyi": 0.877685,
+      "kararlilik": 0.612709,
+      "kararli_kenar": 1.0,
+      "katki_orani": 0.00042517
+    },
+    {
+      "frekans": "aylik",
+      "model": "own",
+      "r2": 0.309269,
+      "har_mse_degisim": 0.0273652,
+      "har_dm_p_iyi": 0.988773,
+      "har_iyi_sektor": 18.0,
+      "harp_mse_degisim": 0.0266307,
+      "harp_dm_p_iyi": 0.909663,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "haftalik",
+      "model": "egitim_ort",
+      "r2": 0.0,
+      "har_mse_degisim": 0.234429,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 3.0,
+      "harp_mse_degisim": 0.252797,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "haftalik",
+      "model": "har",
+      "r2": 0.189909,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.0148796,
+      "harp_dm_p_iyi": 0.952916,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "haftalik",
+      "model": "har_piyasa",
+      "r2": 0.201786,
+      "har_mse_degisim": -0.0146614,
+      "har_dm_p_iyi": 0.0470841,
+      "har_iyi_sektor": 36.0,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "haftalik",
+      "model": "gvar",
+      "r2": 0.117159,
+      "har_mse_degisim": 0.0898049,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 15.0,
+      "harp_mse_degisim": 0.106021,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.683059,
+      "kararli_kenar": 51.0,
+      "katki_orani": 0.443878
+    },
+    {
+      "frekans": "haftalik",
+      "model": "plain",
+      "r2": 0.136345,
+      "har_mse_degisim": 0.0661214,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 18.0,
+      "harp_mse_degisim": 0.0819849,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.713573,
+      "kararli_kenar": 66.0,
+      "katki_orani": 0.518282
+    },
+    {
+      "frekans": "haftalik",
+      "model": "imv",
+      "r2": 0.137805,
+      "har_mse_degisim": 0.0643192,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 21.0,
+      "harp_mse_degisim": 0.0801558,
+      "harp_dm_p_iyi": 1.0,
+      "kararlilik": 0.562943,
+      "kararli_kenar": 37.0,
+      "katki_orani": 0.504677
+    },
+    {
+      "frekans": "haftalik",
+      "model": "shared",
+      "r2": 0.194937,
+      "har_mse_degisim": -0.00620632,
+      "har_dm_p_iyi": 0.0693744,
+      "har_iyi_sektor": 40.0,
+      "harp_mse_degisim": 0.0085809,
+      "harp_dm_p_iyi": 0.819781,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    },
+    {
+      "frekans": "haftalik",
+      "model": "clstm",
+      "r2": 0.1889,
+      "har_mse_degisim": 0.00124579,
+      "har_dm_p_iyi": 0.612525,
+      "har_iyi_sektor": 37.0,
+      "harp_mse_degisim": 0.0161439,
+      "harp_dm_p_iyi": 0.950378,
+      "kararlilik": NaN,
+      "kararli_kenar": 0.0,
+      "katki_orani": 0.0
+    },
+    {
+      "frekans": "haftalik",
+      "model": "own",
+      "r2": 0.188365,
+      "har_mse_degisim": 0.00190626,
+      "har_dm_p_iyi": 0.665836,
+      "har_iyi_sektor": 38.0,
+      "harp_mse_degisim": 0.0168142,
+      "harp_dm_p_iyi": 0.957983,
+      "kararlilik": NaN,
+      "kararli_kenar": NaN,
+      "katki_orani": NaN
+    }
+  ],
+  "aglar": {
+    "haftalik": {
+      "model": "imv",
+      "istatistik": {
+        "kenar": 37,
+        "grup_ici": 11,
+        "oran": 0.2972972972972973,
+        "rastgele_beklenen": 0.1360544217687075,
+        "binom_p": 0.00835593577376226
+      },
+      "kararli_kenar": 37,
+      "en_guclu": [
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Steel",
+          "etki": 0.04852143879979849,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Coal",
+          "etki": 0.04742373414337635,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "FabPr",
+          "etki": 0.04412558004260063,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Cnstr",
+          "etki": 0.04365147706121206,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Telcm",
+          "etkilenen": "Chips",
+          "etki": 0.04005176834762096,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Toys",
+          "etkilenen": "Rubbr",
+          "etki": 0.03713088296353817,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Boxes",
+          "etkilenen": "Chems",
+          "etki": 0.033536934107542035,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Boxes",
+          "etkilenen": "Autos",
+          "etki": 0.03342728111892938,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Fin",
+          "etki": 0.03324379716068506,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Banks",
+          "etkilenen": "RlEst",
+          "etki": 0.032481922395527364,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Telcm",
+          "etkilenen": "Hardw",
+          "etki": 0.032379825878888366,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Banks",
+          "etkilenen": "Agric",
+          "etki": 0.03171960674226284,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "Food",
+          "etki": 0.03171117659658194,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Boxes",
+          "etkilenen": "BldMt",
+          "etki": 0.031550258956849576,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Toys",
+          "etkilenen": "BusSv",
+          "etki": 0.029713766276836397,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Mach",
+          "etki": 0.0296282721683383,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "Softw",
+          "etki": 0.02936270106583834,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Rtail",
+          "etki": 0.029304446280002595,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Boxes",
+          "etkilenen": "Meals",
+          "etki": 0.02927877139300108,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Chems",
+          "etki": 0.02912714332342148,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Coal",
+          "etkilenen": "FabPr",
+          "etki": 0.02860775301232934,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Boxes",
+          "etkilenen": "Mach",
+          "etki": 0.028448756877332927,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Insur",
+          "etkilenen": "PerSv",
+          "etki": 0.02836187155917287,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Boxes",
+          "etkilenen": "Hshld",
+          "etki": 0.028205925598740578,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Aero",
+          "etkilenen": "Telcm",
+          "etki": 0.028145083785057066,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Oil",
+          "etkilenen": "Trans",
+          "etki": 0.027582736546173693,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "MedEq",
+          "etkilenen": "Drugs",
+          "etki": 0.027448763884603974,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Insur",
+          "etkilenen": "Fun",
+          "etki": 0.026742410752922295,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Coal",
+          "etkilenen": "Util",
+          "etki": 0.026145240105688573,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Coal",
+          "etkilenen": "Steel",
+          "etki": 0.025874053221195938,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Toys",
+          "etkilenen": "Food",
+          "etki": 0.025471409037709235,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Toys",
+          "etkilenen": "Aero",
+          "etki": 0.025460403598845004,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "FabPr",
+          "etkilenen": "Coal",
+          "etki": 0.02540462026372552,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "Hlth",
+          "etki": 0.024958639405667782,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Aero",
+          "etkilenen": "Chips",
+          "etki": 0.024882989656180146,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Toys",
+          "etkilenen": "Hshld",
+          "etki": 0.024570006690919396,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Insur",
+          "etkilenen": "Banks",
+          "etki": 0.02228746097534895,
+          "grup_ici": true
+        }
+      ]
+    },
+    "2haftalik": {
+      "model": "plain",
+      "istatistik": {
+        "kenar": 32,
+        "grup_ici": 5,
+        "oran": 0.15625,
+        "rastgele_beklenen": 0.1360544217687075,
+        "binom_p": 0.4447705865192191
+      },
+      "kararli_kenar": 32,
+      "en_guclu": [
+        {
+          "etkileyen": "Rtail",
+          "etkilenen": "Oil",
+          "etki": 0.050713812559843065,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Oil",
+          "etkilenen": "Steel",
+          "etki": 0.047567937150597574,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Banks",
+          "etkilenen": "Fun",
+          "etki": 0.0446072731167078,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Oil",
+          "etkilenen": "Coal",
+          "etki": 0.043635271862149244,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "Food",
+          "etki": 0.042880155891180036,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Agric",
+          "etkilenen": "Banks",
+          "etki": 0.04234809502959251,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "Chips",
+          "etki": 0.04193898793309927,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "RlEst",
+          "etkilenen": "Hlth",
+          "etki": -0.0412793792784214,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Softw",
+          "etkilenen": "Beer",
+          "etki": 0.04099647253751755,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Coal",
+          "etki": 0.04031688403338193,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Rtail",
+          "etkilenen": "Mach",
+          "etki": 0.04014824461191893,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Other",
+          "etkilenen": "Beer",
+          "etki": 0.040096158161759377,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "Gold",
+          "etki": 0.04007996674627065,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Banks",
+          "etkilenen": "Agric",
+          "etki": 0.04005522467195988,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Oil",
+          "etkilenen": "Trans",
+          "etki": 0.03962901569902897,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "RlEst",
+          "etkilenen": "Food",
+          "etki": -0.03948638141155243,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "ElcEq",
+          "etki": 0.038835440203547476,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Books",
+          "etkilenen": "Banks",
+          "etki": 0.03826662749052048,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "RlEst",
+          "etkilenen": "Chips",
+          "etki": -0.03790318965911865,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Books",
+          "etkilenen": "Agric",
+          "etki": 0.03781438954174519,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Rtail",
+          "etkilenen": "Chems",
+          "etki": 0.03774560317397117,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "RlEst",
+          "etkilenen": "Util",
+          "etki": -0.03766694031655789,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Gold",
+          "etkilenen": "Util",
+          "etki": 0.037397595494985586,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Gold",
+          "etkilenen": "Drugs",
+          "etki": 0.03681284226477146,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Util",
+          "etkilenen": "Steel",
+          "etki": 0.036247807741165164,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Other",
+          "etkilenen": "Softw",
+          "etki": 0.03609250523149968,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Gold",
+          "etkilenen": "Hlth",
+          "etki": 0.035709834098815924,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Meals",
+          "etkilenen": "Autos",
+          "etki": 0.035692293755710126,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Fun",
+          "etkilenen": "Banks",
+          "etki": 0.035584664158523086,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Meals",
+          "etkilenen": "Rtail",
+          "etki": 0.03504716549068689,
+          "grup_ici": true
+        },
+        {
+          "etkileyen": "Drugs",
+          "etkilenen": "Softw",
+          "etki": 0.03453511074185371,
+          "grup_ici": false
+        },
+        {
+          "etkileyen": "Banks",
+          "etkilenen": "Clths",
+          "etki": 0.03392913807183504,
+          "grup_ici": false
+        }
+      ]
+    },
+    "aylik": {
+      "model": "clstm",
+      "istatistik": {
+        "kenar": 1,
+        "grup_ici": 0,
+        "oran": 0.0,
+        "rastgele_beklenen": 0.1360544217687075,
+        "binom_p": 1.0
+      },
+      "kararli_kenar": 1,
+      "en_guclu": [
+        {
+          "etkileyen": "Oil",
+          "etkilenen": "Txtls",
+          "etki": 0.004230984934838489,
+          "grup_ici": false
+        }
+      ]
+    }
+  },
+  "frekanslar_arasi_ortak": [
+    {
+      "etkileyen": "Banks",
+      "etkilenen": "Agric",
+      "frekans_sayisi": 2,
+      "grup_ici": false
+    },
+    {
+      "etkileyen": "Util",
+      "etkilenen": "Steel",
+      "frekans_sayisi": 2,
+      "grup_ici": false
+    },
+    {
+      "etkileyen": "Drugs",
+      "etkilenen": "Softw",
+      "frekans_sayisi": 2,
+      "grup_ici": false
+    },
+    {
+      "etkileyen": "Util",
+      "etkilenen": "Coal",
+      "frekans_sayisi": 2,
+      "grup_ici": true
+    },
+    {
+      "etkileyen": "Oil",
+      "etkilenen": "Trans",
+      "frekans_sayisi": 2,
+      "grup_ici": false
+    },
+    {
+      "etkileyen": "Drugs",
+      "etkilenen": "Food",
+      "frekans_sayisi": 2,
+      "grup_ici": false
+    }
+  ],
+  "kriz": [
+    {
+      "bolum": "test",
+      "model": "egitim_ort",
+      "n": 352,
+      "r2": 0.0,
+      "har_mse_degisim": 0.804367,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 0.0,
+      "harp_mse_degisim": 0.852303,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "test",
+      "model": "har",
+      "n": 352,
+      "r2": 0.445789,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.0265669,
+      "harp_dm_p_iyi": 0.974084
+    },
+    {
+      "bolum": "test",
+      "model": "har_piyasa",
+      "n": 352,
+      "r2": 0.460132,
+      "har_mse_degisim": -0.0258794,
+      "har_dm_p_iyi": 0.0259161,
+      "har_iyi_sektor": 42.0,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "test",
+      "model": "gvar",
+      "n": 352,
+      "r2": 0.359483,
+      "har_mse_degisim": 0.155727,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 11.0,
+      "harp_mse_degisim": 0.186431,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "test",
+      "model": "plain",
+      "n": 352,
+      "r2": 0.34998,
+      "har_mse_degisim": 0.172874,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 9.0,
+      "harp_mse_degisim": 0.204033,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "test",
+      "model": "imv",
+      "n": 352,
+      "r2": 0.364428,
+      "har_mse_degisim": 0.146805,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 7.0,
+      "harp_mse_degisim": 0.177272,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "test",
+      "model": "shared",
+      "n": 352,
+      "r2": 0.452882,
+      "har_mse_degisim": -0.0127983,
+      "har_dm_p_iyi": 0.00659703,
+      "har_iyi_sektor": 38.0,
+      "harp_mse_degisim": 0.0134285,
+      "harp_dm_p_iyi": 0.892863
+    },
+    {
+      "bolum": "test",
+      "model": "clstm",
+      "n": 352,
+      "r2": 0.448216,
+      "har_mse_degisim": -0.00437837,
+      "har_dm_p_iyi": 0.119852,
+      "har_iyi_sektor": 34.0,
+      "harp_mse_degisim": 0.0220722,
+      "harp_dm_p_iyi": 0.969767
+    },
+    {
+      "bolum": "test",
+      "model": "own",
+      "n": 352,
+      "r2": 0.448897,
+      "har_mse_degisim": -0.00560854,
+      "har_dm_p_iyi": 0.0800351,
+      "har_iyi_sektor": 34.0,
+      "harp_mse_degisim": 0.0208094,
+      "harp_dm_p_iyi": 0.96558
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "egitim_ort",
+      "n": 57,
+      "r2": 0.0,
+      "har_mse_degisim": 1.35973,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 1.0,
+      "harp_mse_degisim": 1.75613,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "har",
+      "n": 57,
+      "r2": 0.576224,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.167985,
+      "harp_dm_p_iyi": 0.99426
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "har_piyasa",
+      "n": 57,
+      "r2": 0.637173,
+      "har_mse_degisim": -0.143824,
+      "har_dm_p_iyi": 0.00573963,
+      "har_iyi_sektor": 48.0,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "gvar",
+      "n": 57,
+      "r2": 0.593447,
+      "har_mse_degisim": -0.0406435,
+      "har_dm_p_iyi": 0.328332,
+      "har_iyi_sektor": 31.0,
+      "harp_mse_degisim": 0.120514,
+      "harp_dm_p_iyi": 0.993618
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "plain",
+      "n": 57,
+      "r2": 0.582002,
+      "har_mse_degisim": -0.0136364,
+      "har_dm_p_iyi": 0.416698,
+      "har_iyi_sektor": 30.0,
+      "harp_mse_degisim": 0.152058,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "imv",
+      "n": 57,
+      "r2": 0.563673,
+      "har_mse_degisim": 0.0296157,
+      "har_dm_p_iyi": 0.735299,
+      "har_iyi_sektor": 26.0,
+      "harp_mse_degisim": 0.202575,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "shared",
+      "n": 57,
+      "r2": 0.595567,
+      "har_mse_degisim": -0.0456449,
+      "har_dm_p_iyi": 0.0178906,
+      "har_iyi_sektor": 38.0,
+      "harp_mse_degisim": 0.114672,
+      "harp_dm_p_iyi": 0.99119
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "clstm",
+      "n": 57,
+      "r2": 0.592812,
+      "har_mse_degisim": -0.0391445,
+      "har_dm_p_iyi": 0.00138089,
+      "har_iyi_sektor": 37.0,
+      "harp_mse_degisim": 0.122265,
+      "harp_dm_p_iyi": 0.984456
+    },
+    {
+      "bolum": "kriz_donemleri",
+      "model": "own",
+      "n": 57,
+      "r2": 0.595079,
+      "har_mse_degisim": -0.0444934,
+      "har_dm_p_iyi": 0.00108973,
+      "har_iyi_sektor": 38.0,
+      "harp_mse_degisim": 0.116017,
+      "harp_dm_p_iyi": 0.983103
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "egitim_ort",
+      "n": 10,
+      "r2": 0.0,
+      "har_mse_degisim": 0.825247,
+      "har_dm_p_iyi": 0.999962,
+      "har_iyi_sektor": 5.0,
+      "harp_mse_degisim": 1.63504,
+      "harp_dm_p_iyi": 0.999943
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "har",
+      "n": 10,
+      "r2": 0.452129,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.443665,
+      "harp_dm_p_iyi": 0.994452
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "har_piyasa",
+      "n": 10,
+      "r2": 0.6205,
+      "har_mse_degisim": -0.307318,
+      "har_dm_p_iyi": 0.00554815,
+      "har_iyi_sektor": 49.0,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "gvar",
+      "n": 10,
+      "r2": 0.676617,
+      "har_mse_degisim": -0.409746,
+      "har_dm_p_iyi": 0.0184641,
+      "har_iyi_sektor": 49.0,
+      "harp_mse_degisim": -0.14787,
+      "harp_dm_p_iyi": 0.105759
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "plain",
+      "n": 10,
+      "r2": 0.618984,
+      "har_mse_degisim": -0.304553,
+      "har_dm_p_iyi": 0.00962274,
+      "har_iyi_sektor": 44.0,
+      "harp_mse_degisim": 0.00399295,
+      "harp_dm_p_iyi": 0.54039
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "imv",
+      "n": 10,
+      "r2": 0.55992,
+      "har_mse_degisim": -0.196745,
+      "har_dm_p_iyi": 0.0139845,
+      "har_iyi_sektor": 41.0,
+      "harp_mse_degisim": 0.159631,
+      "harp_dm_p_iyi": 0.998976
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "shared",
+      "n": 10,
+      "r2": 0.512775,
+      "har_mse_degisim": -0.110694,
+      "har_dm_p_iyi": 0.00408891,
+      "har_iyi_sektor": 41.0,
+      "harp_mse_degisim": 0.283859,
+      "harp_dm_p_iyi": 0.990504
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "clstm",
+      "n": 10,
+      "r2": 0.490794,
+      "har_mse_degisim": -0.0705732,
+      "har_dm_p_iyi": 0.000201165,
+      "har_iyi_sektor": 41.0,
+      "harp_mse_degisim": 0.341781,
+      "harp_dm_p_iyi": 0.988579
+    },
+    {
+      "bolum": "covid_2020",
+      "model": "own",
+      "n": 10,
+      "r2": 0.4974,
+      "har_mse_degisim": -0.0826313,
+      "har_dm_p_iyi": 0.000246684,
+      "har_iyi_sektor": 41.0,
+      "harp_mse_degisim": 0.324373,
+      "harp_dm_p_iyi": 0.987577
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "egitim_ort",
+      "n": 41,
+      "r2": 0.0,
+      "har_mse_degisim": 0.915475,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 5.0,
+      "harp_mse_degisim": 0.92394,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "har",
+      "n": 41,
+      "r2": 0.477936,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.00441909,
+      "harp_dm_p_iyi": 0.589834
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "har_piyasa",
+      "n": 41,
+      "r2": 0.480233,
+      "har_mse_degisim": -0.00439964,
+      "har_dm_p_iyi": 0.410166,
+      "har_iyi_sektor": 33.0,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "gvar",
+      "n": 41,
+      "r2": 0.369394,
+      "har_mse_degisim": 0.207911,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 13.0,
+      "harp_mse_degisim": 0.213249,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "plain",
+      "n": 41,
+      "r2": 0.391317,
+      "har_mse_degisim": 0.165917,
+      "har_dm_p_iyi": 0.999985,
+      "har_iyi_sektor": 9.0,
+      "harp_mse_degisim": 0.171069,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "imv",
+      "n": 41,
+      "r2": 0.40055,
+      "har_mse_degisim": 0.148233,
+      "har_dm_p_iyi": 1.0,
+      "har_iyi_sektor": 18.0,
+      "harp_mse_degisim": 0.153307,
+      "harp_dm_p_iyi": 1.0
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "shared",
+      "n": 41,
+      "r2": 0.472081,
+      "har_mse_degisim": 0.0112153,
+      "har_dm_p_iyi": 0.902585,
+      "har_iyi_sektor": 15.0,
+      "harp_mse_degisim": 0.0156839,
+      "harp_dm_p_iyi": 0.777297
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "clstm",
+      "n": 41,
+      "r2": 0.468718,
+      "har_mse_degisim": 0.0176567,
+      "har_dm_p_iyi": 0.992652,
+      "har_iyi_sektor": 15.0,
+      "harp_mse_degisim": 0.0221538,
+      "harp_dm_p_iyi": 0.881747
+    },
+    {
+      "bolum": "faiz_2022",
+      "model": "own",
+      "n": 41,
+      "r2": 0.468887,
+      "har_mse_degisim": 0.0173342,
+      "har_dm_p_iyi": 0.991654,
+      "har_iyi_sektor": 16.0,
+      "harp_mse_degisim": 0.0218299,
+      "harp_dm_p_iyi": 0.879201
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "egitim_ort",
+      "n": 9,
+      "r2": 0.0,
+      "har_mse_degisim": 0.325966,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.282312,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "har",
+      "n": 9,
+      "r2": 0.245833,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0329228,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "har_piyasa",
+      "n": 9,
+      "r2": 0.220159,
+      "har_mse_degisim": 0.0340436,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "gvar",
+      "n": 9,
+      "r2": 0.0931277,
+      "har_mse_degisim": 0.202482,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.162893,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "plain",
+      "n": 9,
+      "r2": 0.0948395,
+      "har_mse_degisim": 0.200212,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.160698,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "imv",
+      "n": 9,
+      "r2": 0.123392,
+      "har_mse_degisim": 0.162352,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.124085,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "shared",
+      "n": 9,
+      "r2": 0.257889,
+      "har_mse_degisim": -0.0159859,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0483824,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "clstm",
+      "n": 9,
+      "r2": 0.257589,
+      "har_mse_degisim": -0.0155879,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0479975,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "svb_2023",
+      "model": "own",
+      "n": 9,
+      "r2": 0.25826,
+      "har_mse_degisim": -0.0164774,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0488577,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "egitim_ort",
+      "n": 7,
+      "r2": 0.0,
+      "har_mse_degisim": 0.910826,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.822168,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "har",
+      "n": 7,
+      "r2": 0.476666,
+      "har_mse_degisim": NaN,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0463979,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "har_piyasa",
+      "n": 7,
+      "r2": 0.451203,
+      "har_mse_degisim": 0.0486554,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": NaN,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "gvar",
+      "n": 7,
+      "r2": 0.274104,
+      "har_mse_degisim": 0.387061,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.322705,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "plain",
+      "n": 7,
+      "r2": 0.29139,
+      "har_mse_degisim": 0.35403,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.291206,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "imv",
+      "n": 7,
+      "r2": 0.291651,
+      "har_mse_degisim": 0.353533,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": 0.290732,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "shared",
+      "n": 7,
+      "r2": 0.466467,
+      "har_mse_degisim": 0.0194894,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0278128,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "clstm",
+      "n": 7,
+      "r2": 0.475745,
+      "har_mse_degisim": 0.00175932,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0447202,
+      "harp_dm_p_iyi": NaN
+    },
+    {
+      "bolum": "tarife_2025",
+      "model": "own",
+      "n": 7,
+      "r2": 0.475568,
+      "har_mse_degisim": 0.00209804,
+      "har_dm_p_iyi": NaN,
+      "har_iyi_sektor": NaN,
+      "harp_mse_degisim": -0.0443972,
+      "harp_dm_p_iyi": NaN
+    }
+  ],
+  "svb_finans": {
+    "HAR + piyasa": {
+      "Banks": -0.0703,
+      "Insur": 0.2823,
+      "RlEst": 0.0054,
+      "Fin": -0.0264
+    },
+    "M1 cLSTM": {
+      "Banks": -0.0468,
+      "Insur": -0.0731,
+      "RlEst": -0.036,
+      "Fin": -0.0028
+    },
+    "M5 Paylaşımlı": {
+      "Banks": -0.0397,
+      "Insur": 0.0058,
+      "RlEst": -0.014,
+      "Fin": 0.018
+    }
+  },
+  "svb_butun_sektor_ort": {
+    "HAR + piyasa": 0.0378,
+    "M1 cLSTM": -0.0187,
+    "M5 Paylaşımlı": -0.0193
+  },
+  "kriz_ag_modeli": "imv",
+  "kriz_aglari": {
+    "covid_2020": [
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Books",
+        "etki": 0.04802047638222575
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Fun",
+        "etki": 0.04447776097804308
+      },
+      {
+        "etkileyen": "Agric",
+        "etkilenen": "Mines",
+        "etki": 0.04381937757134438
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "BldMt",
+        "etki": 0.04236755548045039
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "PerSv",
+        "etki": 0.041673519369214776
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Banks",
+        "etki": 0.03823274541646242
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Chems",
+        "etki": 0.03780372571200132
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Util",
+        "etki": 0.037586980732157826
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Fin",
+        "etki": 0.03320483430288732
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Mach",
+        "etki": 0.03208928070962429
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Gold",
+        "etki": 0.0320779480971396
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Clths",
+        "etki": 0.029968536738306285
+      },
+      {
+        "etkileyen": "Telcm",
+        "etkilenen": "Chips",
+        "etki": 0.02960489671677351
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Mines",
+        "etki": 0.02901740288361907
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Hshld",
+        "etki": 0.027997517585754396
+      },
+      {
+        "etkileyen": "BldMt",
+        "etkilenen": "Insur",
+        "etki": 0.027600693961721844
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Chips",
+        "etki": 0.027599640656262636
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Telcm",
+        "etki": 0.026799381151795386
+      },
+      {
+        "etkileyen": "Rubbr",
+        "etkilenen": "Toys",
+        "etki": 0.024000803485978398
+      },
+      {
+        "etkileyen": "Agric",
+        "etkilenen": "Txtls",
+        "etki": 0.022850298415869476
+      }
+    ],
+    "faiz_2022": [
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "Beer",
+        "etki": 0.05071281306445599
+      },
+      {
+        "etkileyen": "Telcm",
+        "etkilenen": "Chips",
+        "etki": 0.04994652420282364
+      },
+      {
+        "etkileyen": "Telcm",
+        "etkilenen": "Hardw",
+        "etki": 0.04640199858695269
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Books",
+        "etki": 0.04593866560608149
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "Soda",
+        "etki": 0.04563253819942474
+      },
+      {
+        "etkileyen": "BldMt",
+        "etkilenen": "Insur",
+        "etki": 0.04516466297063744
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Fun",
+        "etki": 0.04273496577516198
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Telcm",
+        "etki": 0.04096795506775379
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "BldMt",
+        "etki": 0.039235685113817455
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "Other",
+        "etki": 0.03865799997001886
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Banks",
+        "etki": 0.03794813929125666
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "LabEq",
+        "etki": 0.037560267932713026
+      },
+      {
+        "etkileyen": "Oil",
+        "etkilenen": "Coal",
+        "etki": 0.03682468496263027
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Guns",
+        "etki": 0.036672304198145864
+      },
+      {
+        "etkileyen": "Telcm",
+        "etkilenen": "Aero",
+        "etki": 0.03665607161819935
+      },
+      {
+        "etkileyen": "BldMt",
+        "etkilenen": "PerSv",
+        "etki": 0.036196620071859795
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "PerSv",
+        "etki": 0.036134606273844835
+      },
+      {
+        "etkileyen": "BldMt",
+        "etkilenen": "Books",
+        "etki": 0.03598848461697344
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Chips",
+        "etki": 0.0351599870249629
+      },
+      {
+        "etkileyen": "BldMt",
+        "etkilenen": "Fun",
+        "etki": 0.033889783796621484
+      },
+      {
+        "etkileyen": "Boxes",
+        "etkilenen": "Chems",
+        "etki": 0.033781588263809684
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Chems",
+        "etki": 0.032420750427991155
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "ElcEq",
+        "etki": 0.032074171118438244
+      },
+      {
+        "etkileyen": "Boxes",
+        "etkilenen": "BldMt",
+        "etki": 0.032009757682681085
+      },
+      {
+        "etkileyen": "Boxes",
+        "etkilenen": "Mach",
+        "etki": 0.029766899533569813
+      }
+    ],
+    "svb_2023": [
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Books",
+        "etki": 0.08638308341614903
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Util",
+        "etki": 0.07856063758954407
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "BldMt",
+        "etki": 0.07795209661126137
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "PerSv",
+        "etki": 0.07472611628472806
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Banks",
+        "etki": 0.07415714035741985
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Fun",
+        "etki": 0.07133101820945739
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Chems",
+        "etki": 0.06432286389172077
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Fin",
+        "etki": 0.06290167206898331
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "Beer",
+        "etki": 0.05977766774594784
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Gold",
+        "etki": 0.05807146048173309
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Mines",
+        "etki": 0.05796036082319916
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Trans",
+        "etki": 0.055495993886142965
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Mach",
+        "etki": 0.0554894101805985
+      },
+      {
+        "etkileyen": "Telcm",
+        "etkilenen": "Chips",
+        "etki": 0.05521494150161743
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "Soda",
+        "etki": 0.05382243804633617
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Steel",
+        "etki": 0.053312203660607335
+      },
+      {
+        "etkileyen": "Toys",
+        "etkilenen": "Rubbr",
+        "etki": 0.05121625345200301
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Telcm",
+        "etki": 0.05110675804316997
+      },
+      {
+        "etkileyen": "Toys",
+        "etkilenen": "BusSv",
+        "etki": 0.049944671988487246
+      },
+      {
+        "etkileyen": "Telcm",
+        "etkilenen": "Hardw",
+        "etki": 0.04609116856008768
+      },
+      {
+        "etkileyen": "Insur",
+        "etkilenen": "Hshld",
+        "etki": 0.04595838077366352
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Guns",
+        "etki": 0.044784965179860595
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "ElcEq",
+        "etki": 0.04382379688322544
+      },
+      {
+        "etkileyen": "Aero",
+        "etkilenen": "Chips",
+        "etki": 0.04364914130419492
+      },
+      {
+        "etkileyen": "Softw",
+        "etkilenen": "Other",
+        "etki": 0.043205774202942845
+      }
+    ]
+  },
+  "yayilim_gucu": {
+    "Doğrulama 2016–19": 0.3237984763278565,
+    "Covid 2020": 0.2832160239880672,
+    "Faiz şoku 2022": 0.32196370934423907,
+    "SVB / banka krizi 2023": 0.3488649189052439
+  }
+}

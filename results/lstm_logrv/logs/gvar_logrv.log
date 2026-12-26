@@ -1,0 +1,48 @@
+Çıktı klasörü: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/lstm_logrv
+[gvar] ızgara: 8 ayar × 3 tohum = 24 eğitim
+  [1/24] gvar L13_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s0  R²oos +0.17969  ep 4  (8 sn)
+  [2/24] gvar L13_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s2  R²oos +0.17956  ep 4  (8 sn)
+  [3/24] gvar L13_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s0  R²oos +0.18039  ep 4  (8 sn)
+  [4/24] gvar L13_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s1  R²oos +0.18290  ep 4  (8 sn)
+  [5/24] gvar L13_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s1  R²oos +0.18049  ep 4  (8 sn)
+  [6/24] gvar L13_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s2  R²oos +0.18466  ep 7  (13 sn)
+  [7/24] gvar L13_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s0  R²oos +0.18964  ep 3  (14 sn)
+  [8/24] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s0  R²oos +0.19054  ep 3  (14 sn)
+  [9/24] gvar L13_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s2  R²oos +0.18196  ep 3  (14 sn)
+  [10/24] gvar L13_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s1  R²oos +0.18171  ep 4  (14 sn)
+  [11/24] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s1  R²oos +0.18513  ep 4  (19 sn)
+  [12/24] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s2  R²oos +0.18656  ep 3  (19 sn)
+  [13/24] gvar L52_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s2  R²oos +0.17967  ep 4  (23 sn)
+  [14/24] gvar L52_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s1  R²oos +0.17525  ep 4  (23 sn)
+  [15/24] gvar L52_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s0  R²oos +0.17924  ep 5  (23 sn)
+  [16/24] gvar L52_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s0  R²oos +0.18015  ep 5  (27 sn)
+  [17/24] gvar L52_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s1  R²oos +0.17775  ep 4  (28 sn)
+  [18/24] gvar L52_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s2  R²oos +0.18332  ep 4  (31 sn)
+  [19/24] gvar L52_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s0  R²oos +0.18240  ep 3  (33 sn)
+  [20/24] gvar L52_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s1  R²oos +0.17906  ep 3  (33 sn)
+  [21/24] gvar L52_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s2  R²oos +0.18129  ep 3  (37 sn)
+  [22/24] gvar L52_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s0  R²oos +0.18404  ep 3  (38 sn)
+  [23/24] gvar L52_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s1  R²oos +0.18150  ep 3  (39 sn)
+  [24/24] gvar L52_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s2  R²oos +0.18636  ep 3  (40 sn)
+[gvar] en iyi ayar: L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse  topluluk R²oos +0.19692
+[gvar] final_logrv: L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse × 5 tohum (logrv)
+  [1/5] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s3  R²oos +0.17327  ep 2  (9 sn)
+  [2/5] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s0  R²oos +0.19054  ep 3  (10 sn)
+  [3/5] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s2  R²oos +0.18656  ep 3  (10 sn)
+  [4/5] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s1  R²oos +0.18513  ep 4  (10 sn)
+  [5/5] gvar L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s4  R²oos +0.18905  ep 4  (10 sn)
+[gvar] final_logrv topluluk R²oos +0.19742  yön 0.6683
+[gvar] etki matrisi (doğrulama)…
+                               dogrulama_r2_egitim_ort  dogrulama_rmse  har_piyasaya_gore_mse  dm_p_har_piyasadan_iyi  har_piyasadan_iyi_sektor  kararlilik_spearman  kararli_kenar  \
+Eğitim ortalaması                               0.0000          1.1086                 0.4047                  1.0000                    0.0000                  NaN            NaN   
+HAR (kendi geçmişi)                             0.2770          0.9426                 0.0155                  0.9872                   11.0000                  NaN            NaN   
+HAR + piyasa ortalaması                         0.2881          0.9354                    NaN                     NaN                       NaN                  NaN            NaN   
+M3 LSTM-GVAR (log RV)                           0.1974          0.9932                 0.1274                  1.0000                    2.0000               0.4939        35.0000   
+M3 LSTM-GVAR (getiri, önceki)                      NaN             NaN                    NaN                     NaN                       NaN               0.3990        50.0000   
+
+                               katki_saglayan_kenar  getiri_r2_oos_zeroya_gore  
+Eğitim ortalaması                               NaN                        NaN  
+HAR (kendi geçmişi)                             NaN                        NaN  
+HAR + piyasa ortalaması                         NaN                        NaN  
+M3 LSTM-GVAR (log RV)                        0.4915                        NaN  
+M3 LSTM-GVAR (getiri, önceki)                0.5004                     0.0003  

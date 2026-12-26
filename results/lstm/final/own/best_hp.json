@@ -1,0 +1,11 @@
+{
+  "ayarlar": {
+    "L": 52,
+    "hidden": 16,
+    "lam": 4.0,
+    "cross_init": 0.1,
+    "loss": "mse"
+  },
+  "secim": "ızgara yok: clstm modelinin seçilen ayarları (ablasyon)",
+  "kaynak_model": "clstm"
+}

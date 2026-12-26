@@ -1,0 +1,15 @@
+=== CUTS+ · ham logrv 2haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_2haftalik
+[cuts] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] cuts L6_hidden32_lam0.1_lossmse s0  R²oos +0.29450  ep 61  (274 sn)
+  [2/4] cuts L6_hidden32_lam0.03_lossmse s0  R²oos +0.29364  ep 61  (274 sn)
+  [3/4] cuts L6_hidden32_lam0.03_lossmse s1  R²oos +0.29748  ep 73  (303 sn)
+  [4/4] cuts L6_hidden32_lam0.1_lossmse s1  R²oos +0.29830  ep 81  (316 sn)
+[cuts] en iyi ayar: L6_hidden32_lam0.1_lossmse  topluluk R²oos +0.29922
+[cuts] final: L6_hidden32_lam0.1_lossmse × 3 tohum (deney)
+  [1/3] cuts L6_hidden32_lam0.1_lossmse s2  R²oos +0.30168  ep 59  (239 sn)
+  [2/3] cuts L6_hidden32_lam0.1_lossmse s0  R²oos +0.29450  ep 61  (244 sn)
+  [3/3] cuts L6_hidden32_lam0.1_lossmse s1  R²oos +0.29830  ep 81  (279 sn)
+[cuts] final topluluk R²oos +0.30163  yön 0.7298
+[cuts] etki matrisi…
+[cuts] öğrenilen ağ kararlılığı (Spearman) 0.537
+[cuts] doğrulama R² +0.3016  HAR'a göre MSE +4.20% (DM p 0.980, 30/49 sektör)

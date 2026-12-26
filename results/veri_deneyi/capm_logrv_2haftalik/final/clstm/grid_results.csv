@@ -1,0 +1,5 @@
+ayar,hp_L,hp_hidden,hp_lam,hp_cross_init,hp_loss,topluluk_r2_oos,topluluk_yon_isabeti,topluluk_rmse,ort_r2_oos,std_r2_oos,ort_en_iyi_epoch,ort_etkin_kenar
+L26_cross_init0.1_hidden16_lam8.0_lossmse,26,16,8,0.1,mse,0.238817,0.675824,0.758897,0.237233,3.0465e-05,34.6667,0
+L6_cross_init0.1_hidden16_lam8.0_lossmse,6,16,8,0.1,mse,0.2266,0.672096,0.764963,0.225174,0.00221213,99.6667,0
+L26_cross_init0.1_hidden16_lam2.0_lossmse,26,16,2,0.1,mse,0.204254,0.650706,0.775935,0.200547,0.00327769,33.6667,2246
+L6_cross_init0.1_hidden16_lam2.0_lossmse,6,16,2,0.1,mse,0.196146,0.648352,0.779878,0.193313,0.00195054,28,2255

@@ -1,0 +1,25 @@
+=== M1 cLSTM + grup-lasso · ham logrv haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/ham_logrv_haftalik
+Ayrım: {'train': ['1985-01-01', '2015-12-31'], 'val': ['2016-01-01', '2019-12-31'], 'test': ['2020-01-01', '2026-09-30']}
+[clstm] ızgara: 4 ayar × 3 tohum = 12 eğitim
+  [1/12] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s2  R²oos +0.29431  ep 36  (197 sn)
+  [2/12] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s1  R²oos +0.29072  ep 38  (205 sn)
+  [3/12] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s0  R²oos +0.29250  ep 49  (238 sn)
+  [4/12] clstm L13_cross_init0.1_hidden16_lam8.0_lossmse s0  R²oos +0.27302  ep 72  (320 sn)
+  [5/12] clstm L13_cross_init0.1_hidden16_lam8.0_lossmse s1  R²oos +0.27142  ep 106  (456 sn)
+  [6/12] clstm L13_cross_init0.1_hidden16_lam8.0_lossmse s2  R²oos +0.27199  ep 98  (713 sn)
+  [7/12] clstm L52_cross_init0.1_hidden16_lam2.0_lossmse s0  R²oos +0.28572  ep 30  (1721 sn)
+  [8/12] clstm L52_cross_init0.1_hidden16_lam2.0_lossmse s1  R²oos +0.28420  ep 34  (1886 sn)
+  [9/12] clstm L52_cross_init0.1_hidden16_lam2.0_lossmse s2  R²oos +0.28811  ep 37  (2033 sn)
+  [10/12] clstm L52_cross_init0.1_hidden16_lam8.0_lossmse s0  R²oos +0.26797  ep 66  (2596 sn)
+  [11/12] clstm L52_cross_init0.1_hidden16_lam8.0_lossmse s2  R²oos +0.26794  ep 100  (3399 sn)
+  [12/12] clstm L52_cross_init0.1_hidden16_lam8.0_lossmse s1  R²oos +0.26920  ep 146  (3439 sn)
+[clstm] en iyi ayar: L13_cross_init0.1_hidden16_lam2.0_lossmse  topluluk R²oos +0.29428
+[clstm] final: L13_cross_init0.1_hidden16_lam2.0_lossmse × 5 tohum (deney)
+  [1/5] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s2  R²oos +0.29431  ep 36  (204 sn)
+  [2/5] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s1  R²oos +0.29072  ep 38  (209 sn)
+  [3/5] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s3  R²oos +0.29276  ep 44  (219 sn)
+  [4/5] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s4  R²oos +0.29054  ep 48  (224 sn)
+  [5/5] clstm L13_cross_init0.1_hidden16_lam2.0_lossmse s0  R²oos +0.29250  ep 49  (225 sn)
+[clstm] final topluluk R²oos +0.29444  yön 0.7044
+[clstm] etki matrisi…
+[clstm] doğrulama R² +0.2944  HAR'a göre MSE -3.29% (DM p 0.000, 44/49 sektör)

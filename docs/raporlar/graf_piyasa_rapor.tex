@@ -1,0 +1,184 @@
+% Graf modelleri + piyasa düğümü: tam protokol (10 tohum, 200 epoch, 8 ayarlı ızgara).
+% Derleme: tectonic docs/raporlar/graf_piyasa_rapor.tex   Grafikler: python scripts/22_graf_piyasa_grafikler.py
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{turkish}
+\usepackage[a4paper,margin=2cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.3em}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\newcommand{\fig}{../../results/graf_piyasa/figures/rapor}
+\newcommand{\hf}{../../results/graf_piyasa/ham_logrv_haftalik/figures}
+\newcommand{\kutu}[1]{\fcolorbox{gray!40}{gray!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}}
+
+\begin{document}
+{\Large\bfseries Graf modelleri + piyasa düğümü: tam protokolle yeniden eğitim}\\[0.3em]
+{\small Salih Cengiz · Bitirme projesi · 15 Aralık 2026}
+
+\vspace{0.6em}
+\kutu{\textbf{Özet.} Önceki graf deneyinde başarılı olan dört modeli (GTS, GAT + GRU, Temporal GAT, StemGNN) tam protokolle
+(10 tohum, 200 epoch, 8 ayarlı ızgara) yeniden eğittik. Her model iki sürümde: 50. düğüm olarak \textbf{piyasa} eklenmiş ve
+düğümsüz; ikisi de aynı ayarlarla, böylece fark yalnızca piyasa düğümünden geliyor. Toplam 802 dakika.
+\begin{itemize}
+  \item \textbf{Tahmin belirgin biçimde güçlendi.} 2 haftalıkta dört modelin dördü de HAR + piyasa'yı anlamlı geçiyor;
+        en iyisi GTS ($-$\%4,7, $p=0{,}004$; kısa protokolde $-$\%3,3). Haftalıkta GAT + GRU ($-$\%1,9, $p=0{,}02$) ve
+        Temporal GAT ($-$\%1,5, $p=0{,}03$).
+  \item \textbf{Piyasa düğümü işe yaramadı.} Düğümlü ve düğümsüz sürümler neredeyse aynı sonucu veriyor. Modeller piyasa
+        düğümüne sıradan bir sektör kadar ağırlık veriyor; ortak bilgiyi orada toplamıyorlar.
+  \item \textbf{Ağ sorusu hâlâ açık.} Dikkat tabanlı modellerin ağı çok kararlı (haftalık GAT + GRU 0,93) ama sentetik
+        veride bilinen ağı bulamıyor (0,52--0,55). Bilinen ağı bulan tek model GTS (0,79), ama gerçek veride kararlılığı orta (0,46--0,57).
+\end{itemize}}
+
+\section{Deney düzeni}
+\textbf{Veri, ayrım, ölçütler} önceki graf deneyiyle aynı: ham log RV, haftalık ve 2 haftalık; eğitim 1985--2015, doğrulama
+2016--2019, test 2020--Eylül 2026; kriz dönemleri ayrıca. Hazır graf yok.
+
+\textbf{Piyasa düğümü:} her dönem 49 sektörün (ölçeklenmiş) log RV ortalaması; kaynak aynı ham veri, yeni veri yok. Model bu
+düğümü girdi olarak görüyor ve onunla ilgili kenarları da öğreniyor; tahmin ve kayıp yalnızca 49 sektörde
+(\path{src/sektorgraf/graf/models.py}, \texttt{MarketNode}). VIX gibi dış bir piyasa verisi 1990'da başladığı için
+kullanılmadı.
+
+\textbf{Protokol:} ızgara piyasa düğümlü sürümde, 8 ayar × 3 tohum (pencere: haftalık 13/26, 2 haftalık 6/13; GTS'te gizli boyut
+16/32 × sıcaklık 0,3/0,5; GAT'larda gizli boyut 16/32 × başlık 2/4; StemGNN'de birim 16/32 × genişlik 3/5). Seçilen ayarla iki
+sürüm 10'ar tohum, en fazla 200 epoch, sabır 30. Sentetik test haftalıkta, piyasa düğümlü sürümde 3 tohum.
+
+\section{Doğrulama sonuçları (2016--2019)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/karsilastirma_dogrulama.png}
+\caption{Her model için piyasa düğümlü (mavi) ve düğümsüz (gri) sürüm; düz: HAR'a göre, taralı: HAR + piyasa'ya göre.}
+\end{figure}
+
+\begin{center}\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Haftalık} & \multicolumn{2}{c}{2 haftalık} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model (piyasa düğümlü) & HAR'a göre & HAR+piyasa'ya & HAR'a göre & HAR+piyasa'ya \\
+\midrule
+GTS & $-$\%4,7 ($p<0{,}001$) & $-$\%1,5 (0,06) & $-$\%6,8 ($p<0{,}001$) & \textbf{$-$\%4,7 (0,004)} \\
+GAT + GRU & $-$\%5,1 ($p<0{,}001$) & \textbf{$-$\%1,9 (0,02)} & $-$\%5,6 (0,001) & \textbf{$-$\%3,5 (0,008)} \\
+Temporal GAT & $-$\%4,7 ($p<0{,}001$) & \textbf{$-$\%1,5 (0,03)} & $-$\%4,8 (0,001) & \textbf{$-$\%2,7 (0,02)} \\
+StemGNN & $-$\%3,0 (0,02) & +\%0,2 (0,56) & $-$\%5,6 (0,003) & \textbf{$-$\%3,5 (0,01)} \\
+\midrule
+Kısa protokol, en iyi & $-$\%4,8 (GAT + GRU) & $-$\%1,6 & $-$\%5,4 (GTS) & $-$\%3,3 \\
+M1 cLSTM (LSTM) & $-$\%3,3 & $-$\%0,1 (0,48) & $-$\%3,4 & $-$\%1,3 (0,23) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Düğümsüz sürümlerin değerleri her satırda düğümlü sürümden en fazla 0,1 puan farklı. Seçilen ayarlar: haftalıkta 26 haftalık
+pencere ve 32 gizli boyut (GTS sıcaklık 0,3; GAT'larda 4 başlık), 2 haftalıkta 13 dönemlik pencere.
+
+\section{Piyasa düğümü neden işe yaramadı?}
+\begin{itemize}
+  \item Modeller 49 sektörün hepsini zaten görüyor; ortalamayı kendileri hesaplayabiliyor. Piyasa düğümü yeni bilgi taşımıyor.
+  \item Öğrenilen ağlarda piyasa düğümünün ağırlığı sıradan bir sektörünkiyle aynı: GTS'te piyasadan sektörlere ortalama
+        kenar ağırlığı 0,87, sektörden sektöre 0,90; GAT + GRU'da 0,019 ve 0,020. Modeller ortak bilgiyi bu düğümde toplamadı.
+  \item Tek küçük etki haftalık GTS'te: kararlı kenar 4'ten 24'e, GIRF kararlılığı 0,33'ten 0,46'ya çıktı.
+\end{itemize}
+Sonuç: ortak piyasa bileşenini ağdan ayırmak için ``ortalama'' yetmiyor; dışarıdan gelen bir piyasa sinyali gerekir (ör. Ken French
+piyasa faktöründen hesaplanan piyasa oynaklığı, 1985'ten beri mevcut).
+
+\section{Ağlar: kararlılık ve sentetik test}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kararlilik_sentetik.png}
+\caption{Haftalık, piyasa düğümlü sürümler. Sol: 10 tohum arası kararlılık. Sağ: bilinen 98 kenarlı ağı bulma.}
+\end{figure}
+\begin{center}\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Haftalık} & \multicolumn{2}{c}{2 haftalık} & Sentetik \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model (piyasa düğümlü) & GIRF kararlılık & kararlı kenar & katkı & GIRF kararlılık & kararlı kenar & GIRF AUROC \\
+\midrule
+GTS & 0,46 & 24 & \%69 & 0,57 & 14 & \textbf{0,79} \\
+GAT + GRU & \textbf{0,93} & 94 & \%71 & 0,65 & 53 & 0,53 \\
+Temporal GAT & 0,70 & 102 & \%63 & 0,44 & 52 & 0,52 \\
+StemGNN & 0,57 & 56 & \%48 & 0,34 & 15 & 0,55 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{10 tohumla kararlılık ölçümü güvenilir hale geldi.} Dikkat tabanlı modellerin ağı çok tutarlı; ilişkilerin
+        \%63--71'i tahmine katkı sağlıyor.
+  \item \textbf{Ama bu modeller bilinen ağı bulamıyor} (sentetik 0,52--0,55): ağları birkaç yayıcı sektörde toplanan, tahmin
+        için yararlı ama tek tek kenarları güvenilmez bir yapı.
+  \item \textbf{GTS} bilinen ağı bulan tek model (0,79), ama kısa protokoldeki 0,94'ün altında: ızgara bu kez 26 haftalık
+        pencereyi ve düşük sıcaklığı seçti. Gerçek veride kararlılığı orta.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{\hf/gts_p/ag_val.png}\hfill
+\includegraphics[width=0.48\linewidth]{\hf/gatgru_p/ag_val.png}
+\caption{Haftalık, piyasa düğümlü: GTS (sol) ve GAT + GRU (sağ), en güçlü kararlı etkiler (GIRF, doğrulama).}
+\end{figure}
+
+\section{Test ve kriz dönemleri (haftalık, betimleyici)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kriz_performans.png}
+\caption{Piyasa düğümlü modeller ve HAR + piyasa: HAR'a göre hata.}
+\end{figure}
+\begin{center}\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+HAR'a göre hata & Bütün test & Kriz haftaları & Covid 2020 & Faiz şoku 2022 & HAR + piyasa'ya göre (test) \\
+\midrule
+Temporal GAT & $-$\%6,5 & $-$\%20,8 & $-$\%40,2 & $-$\%2,5 & $-$\%4,4 \\
+GTS & $-$\%6,0 & $-$\%20,1 & $-$\%40,7 & $-$\%2,4 & $-$\%3,9 \\
+GAT + GRU & $-$\%5,9 & $-$\%21,1 & $-$\%41,6 & $-$\%1,1 & $-$\%3,8 \\
+StemGNN & $-$\%4,1 & $-$\%17,8 & $-$\%44,3 & +\%1,7 & $-$\%1,9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Test döneminde dört model de HAR'ı ve HAR + piyasa'yı geçiyor; Covid'de HAR'dan \%40--44 iyi; 2022 faiz şokunda LSTM'ler gibi
+çökmüyorlar.
+
+\section{Eğitim süreci}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{\hf/gts_p/kayip.png}\hfill
+\includegraphics[width=0.49\linewidth]{\hf/gatgru_p/kayip.png}
+\caption{Haftalık, piyasa düğümlü GTS ve GAT + GRU: 10 tohumun eğitim ve doğrulama hatası. Diğer modellerin eğitim eğrileri her frekans ve modelin \texttt{figures} klasöründe.}
+\end{figure}
+
+\section{Sonuç ve sonraki adımlar}
+\begin{itemize}
+  \item Tam protokol graf modellerinin tahmin üstünlüğünü güçlendirdi: 2 haftalıkta dört model, haftalıkta iki model
+        HAR + piyasa'yı anlamlı geçiyor; testte ve krizlerde de üstünler.
+  \item İçeriden hesaplanan piyasa düğümü ne tahmini ne ağı değiştirdi. Ortak bileşeni ayırmak için dış bir piyasa sinyali
+        denenmeli (Ken French piyasa faktöründen piyasa oynaklığı; VIX 1990'da başladığı için uygun değil).
+  \item Güvenilir yayılım ağı için hâlâ üç koşulu (tahmin, sentetik test, kararlılık) birlikte sağlayan bir model yok; en
+        yakın aday GTS. dNRI bu protokolle henüz denenmedi.
+\end{itemize}
+
+\section{Çıktıların yeri}
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.45\linewidth}X}
+\toprule
+Yer & İçerik \\
+\midrule
+\path{scripts/21_graf_piyasa.py}, \path{21_graf_piyasa_sira.py} & Eğitim (ızgara, iki sürüm × 10 tohum, sentetik test), sıra yöneticisi \\
+\path{scripts/22_graf_piyasa_grafikler.py} & Bu raporun grafikleri \\
+\path{results/graf_piyasa/karsilastirma.csv} & Bütün modeller × frekanslar × bölümler \\
+\path{results/graf_piyasa/kararlilik_sentetik.csv} & Kararlılık, kararlı kenar, katkı, sentetik AUROC \\
+\path{results/graf_piyasa/ham_logrv_<frekans>/} & \path{runs/} (epoch kayıtları, ayarlar, ağırlıklar), \path{final/<model>[_p]/} (tahminler, etki matrisleri, öğrenilen ağ; piyasa düğümlüde \path{native_50x50.npy}), \path{figures/} \\
+\path{results/graf_piyasa/logs/} & Süreç çıktıları ve süreler \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}

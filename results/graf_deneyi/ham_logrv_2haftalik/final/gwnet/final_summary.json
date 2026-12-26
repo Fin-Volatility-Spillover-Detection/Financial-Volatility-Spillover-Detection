@@ -1,0 +1,32 @@
+{
+  "model": "gwnet",
+  "ayarlar": {
+    "L": 6,
+    "emb": 10,
+    "dropout": 0.3,
+    "weight_decay": 0.0001,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.7424954746876514,
+    "r2_oos": 0.3575400014018997,
+    "yon_isabeti": 0.7272370486656201
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.350142610402005,
+    0.3567068697121576,
+    0.3548463319272662
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/gwnet/final/L6_dropout0.3_emb10_lossmse_weight_decay0.0001_s0",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/gwnet/final/L6_dropout0.3_emb10_lossmse_weight_decay0.0001_s1",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/gwnet/final/L6_dropout0.3_emb10_lossmse_weight_decay0.0001_s2"
+  ]
+}

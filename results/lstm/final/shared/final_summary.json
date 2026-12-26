@@ -1,0 +1,50 @@
+{
+  "model": "shared",
+  "ayarlar": {
+    "L": 4,
+    "hidden": 32
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "real",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 1.9227027863324273,
+    "r2_oos": 0.00038416508226879476,
+    "yon_isabeti": 0.5053468961919666
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.00029960474067791676,
+    0.0001249525103609317,
+    0.00024624974964460034,
+    0.0004704273421245464,
+    4.06358667754958e-05,
+    0.0003550813423842669,
+    0.0001351744552214873,
+    0.00020958367315826454,
+    0.0005987090040148191,
+    0.00034032523409366355
+  ],
+  "run_dirs": [
+    "results/lstm/runs/shared/final/L4_hidden32_s0",
+    "results/lstm/runs/shared/final/L4_hidden32_s1",
+    "results/lstm/runs/shared/final/L4_hidden32_s2",
+    "results/lstm/runs/shared/final/L4_hidden32_s3",
+    "results/lstm/runs/shared/final/L4_hidden32_s4",
+    "results/lstm/runs/shared/final/L4_hidden32_s5",
+    "results/lstm/runs/shared/final/L4_hidden32_s6",
+    "results/lstm/runs/shared/final/L4_hidden32_s7",
+    "results/lstm/runs/shared/final/L4_hidden32_s8",
+    "results/lstm/runs/shared/final/L4_hidden32_s9"
+  ]
+}

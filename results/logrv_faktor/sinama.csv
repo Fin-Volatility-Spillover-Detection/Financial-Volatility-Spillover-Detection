@@ -1,0 +1,4 @@
+,r2_egitim_ort,rmse,mse_degisim_A+_gore,dm_p_A+_dan_iyi,A+_dan_iyi_sektor
+A: HAR (kendi geçmişi),0.209606,0.883896,1.83647e-05,0.5279,17
+A+: HAR + piyasa (geçen hafta),0.209621,0.883888,,,
+B: A+ + diğer 48 sektör,0.209774,0.883802,-0.000194239,0.360248,31

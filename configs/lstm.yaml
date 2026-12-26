@@ -1,0 +1,72 @@
+# LSTM modelleri (Salih). Dönem tarihleri BURADA YAZILMAZ: configs/config.yaml → split kullanılır.
+# Ayarlar sadece doğrulama döneminde seçilir. Test, seçilen model için bir kez çalıştırılır
+# (scripts/12_lstm_select.py).
+
+freq: haftalik            # ana frekans; sağlamlık için gunluk
+seeds_grid: [0, 1, 2]     # ayar ızgarasında her ayar 3 tohumla
+seeds_final: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]   # seçilen ayar 10 tohumla (topluluk)
+
+train:                    # ortak eğitim ayarları (ızgarada değiştirilebilir)
+  batch_size: 128
+  max_epochs: 300
+  patience: 30            # doğrulama R²_oos bu kadar epoch iyileşmezse dur
+  lr: 1.0e-3
+  weight_decay: 0.0
+  grad_clip: 1.0
+  loss: mse               # mse | huber
+  huber_delta: 1.0        # ölçeklenmiş uzayda (1 = 1 eğitim std'si)
+
+# Her model için ızgara: bütün kombinasyonlar denenir.
+# L = pencere uzunluğu (dönem); train bölümündeki anahtarlar (loss, weight_decay, lr) de ızgarada olabilir.
+grid:
+  clstm:                  # M1
+    L: [13, 52]
+    hidden: [8, 16]
+    lam: [2.0, 4.0, 8.0]
+    cross_init: [0.1]
+    loss: [mse, huber]
+  own:                    # ablasyon: LSTM-own. KULLANILMIYOR: own, M1'in seçilen ayarlarıyla eğitilir
+                          # (python scripts/10_lstm_train.py --model own --hp-from clstm)
+    L: [13, 52]
+    hidden: [8, 16]
+    loss: [mse, huber]
+  gvar:                   # M3
+    L: [13, 52]
+    hidden: [16]
+    lags: [1, 2]
+    lam: [0.003, 0.01, 0.03]
+    lam_dyn: [0.1, 1.0]
+    loss: [mse, huber]
+  imv:                    # M2
+    L: [13, 52]
+    hidden: [4, 8]
+    dropout: [0.0, 0.2]
+    loss: [mse, huber]
+  shared:                 # M5: ekip planı (docs/is_bolumu.md §4) — ızgara oradaki gibi, kayıp MSE
+    L: [4, 8, 12]
+    hidden: [16, 32, 64]
+  plain:                  # M4
+    L: [13, 52]
+    hidden: [16, 64]
+    dropout: [0.0, 0.3]
+    weight_decay: [0.0, 1.0e-3]
+    loss: [mse, huber]
+
+# Sentetik veri (model seçim ölçütü 2: bilinen ağı geri bulma)
+synthetic:
+  seed: 123
+  sources_per_target: 2   # her hedefin 2 gerçek kaynağı (toplam 98 kenar)
+  coef: 0.2               # kenar katsayısı (ölçeklenmiş uzayda)
+  own: 0.05               # kendi gecikme katsayısı
+  t_df: 5                 # gürültü: t dağılımı (kalın kuyruk)
+  seeds: [0, 1, 2]
+
+interpret:
+  shock: 1.0              # GIRF şoku: ±1σ
+  stable_share: 0.7       # kararlı kenar: tohumların en az %70'inde seçilmiş
+  top_share: 0.05         # kararlılık için en güçlü %5 kenar (Jaccard)
+  regime_quantile: 0.75   # kriz rejimi: piyasa geneli oynaklık eğitim döneminin %75'lik diliminin üstü
+
+parallel:
+  workers: 5
+  threads: 2

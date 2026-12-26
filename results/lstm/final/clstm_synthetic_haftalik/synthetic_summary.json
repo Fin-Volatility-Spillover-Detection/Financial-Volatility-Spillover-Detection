@@ -1,0 +1,32 @@
+{
+  "model": "clstm",
+  "ayarlar": {
+    "L": 52,
+    "hidden": 16,
+    "lam": 4.0,
+    "cross_init": 0.1,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "synthetic",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.282938534308914,
+    "r2_oos": 0.04639152283544501,
+    "yon_isabeti": 0.5881202321184065
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.04401285892335194,
+    0.042800968483809654,
+    0.038372170847080556
+  ],
+  "run_dirs": [
+    "results/lstm/runs/clstm/synthetic/L52_cross_init0.1_hidden16_lam4.0_lossmse_s0",
+    "results/lstm/runs/clstm/synthetic/L52_cross_init0.1_hidden16_lam4.0_lossmse_s1",
+    "results/lstm/runs/clstm/synthetic/L52_cross_init0.1_hidden16_lam4.0_lossmse_s2"
+  ]
+}

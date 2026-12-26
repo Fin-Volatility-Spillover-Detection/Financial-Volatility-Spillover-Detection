@@ -1,0 +1,4 @@
+2 iş sırada
+[1/2] capm_logrv_haftalik clstm: TAMAM 98.4 dk  doğrulama R² +0.1889  HAR'a göre MSE +0.12% (DM p 0.613, 37/49 sektör)
+[2/2] capm_logrv_haftalik own: TAMAM 52.4 dk  doğrulama R² +0.1884  HAR'a göre MSE +0.19% (DM p 0.666, 38/49 sektör)
+Bitti: 151 dk. Tablo: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/karsilastirma.csv

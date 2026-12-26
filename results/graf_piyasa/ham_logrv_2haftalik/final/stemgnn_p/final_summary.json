@@ -1,0 +1,52 @@
+{
+  "model": "stemgnn_p",
+  "ayarlar": {
+    "L": 6,
+    "units": 16,
+    "multi": 5,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.7370046084963482,
+    "r2_oos": 0.36700704385301275,
+    "yon_isabeti": 0.7323390894819466
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.3628402446535681,
+    0.3637456023324729,
+    0.3741386352021311,
+    0.3625324684092529,
+    0.3631214170568049,
+    0.3618398400129088,
+    0.36041437199242643,
+    0.3637423024599069,
+    0.36176708996035123,
+    0.35859299182005466
+  ],
+  "run_dirs": [
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s0",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s1",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s2",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s3",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s4",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s5",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s6",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s7",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s8",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/stemgnn_p/final/L6_lossmse_multi5_units16_s9"
+  ]
+}

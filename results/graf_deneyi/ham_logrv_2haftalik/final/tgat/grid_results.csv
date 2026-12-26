@@ -1,0 +1,3 @@
+ayar,hp_L,hp_hidden,hp_heads,hp_loss,topluluk_r2_oos,topluluk_yon_isabeti,topluluk_rmse,ort_r2_oos,std_r2_oos,ort_en_iyi_epoch,ort_etkin_kenar
+L13_heads2_hidden16_lossmse,13,16,2,mse,0.358678,0.727433,0.741837,0.358394,0.00146723,89,
+L6_heads2_hidden16_lossmse,6,16,2,mse,0.355639,0.732143,0.743593,0.355458,0.000465339,89,

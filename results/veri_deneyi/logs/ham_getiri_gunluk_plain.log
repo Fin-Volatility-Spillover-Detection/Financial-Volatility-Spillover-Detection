@@ -1,0 +1,25 @@
+=== M4 Düz LSTM · ham getiri gunluk  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/ham_getiri_gunluk
+Ayrım: {'train': ['1985-01-01', '2015-12-31'], 'val': ['2016-01-01', '2019-12-31'], 'test': ['2020-01-01', '2026-09-30']}
+[plain] ızgara: 4 ayar × 3 tohum = 12 eğitim
+  [1/12] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s2  R²oos -0.00162  ep 5  (19 sn)
+  [2/12] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s0  R²oos -0.00051  ep 7  (21 sn)
+  [3/12] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s1  R²oos -0.00043  ep 10  (21 sn)
+  [4/12] plain L22_dropout0.3_hidden64_lossmse_weight_decay0.001 s0  R²oos -0.00111  ep 2  (43 sn)
+  [5/12] plain L22_dropout0.3_hidden64_lossmse_weight_decay0.001 s1  R²oos -0.00143  ep 2  (43 sn)
+  [6/12] plain L22_dropout0.3_hidden64_lossmse_weight_decay0.001 s2  R²oos -0.00115  ep 6  (63 sn)
+  [7/12] plain L66_dropout0.3_hidden16_lossmse_weight_decay0.001 s0  R²oos -0.00072  ep 9  (70 sn)
+  [8/12] plain L66_dropout0.3_hidden16_lossmse_weight_decay0.001 s1  R²oos -0.00091  ep 14  (72 sn)
+  [9/12] plain L66_dropout0.3_hidden16_lossmse_weight_decay0.001 s2  R²oos -0.00122  ep 9  (87 sn)
+  [10/12] plain L66_dropout0.3_hidden64_lossmse_weight_decay0.001 s0  R²oos -0.00115  ep 7  (148 sn)
+  [11/12] plain L66_dropout0.3_hidden64_lossmse_weight_decay0.001 s1  R²oos -0.00121  ep 4  (153 sn)
+  [12/12] plain L66_dropout0.3_hidden64_lossmse_weight_decay0.001 s2  R²oos -0.00146  ep 3  (156 sn)
+[plain] en iyi ayar: L22_dropout0.3_hidden16_lossmse_weight_decay0.001  topluluk R²oos +0.00003
+[plain] final: L22_dropout0.3_hidden16_lossmse_weight_decay0.001 × 5 tohum (deney)
+  [1/5] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s2  R²oos -0.00162  ep 5  (18 sn)
+  [2/5] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s0  R²oos -0.00051  ep 7  (20 sn)
+  [3/5] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s3  R²oos -0.00159  ep 8  (20 sn)
+  [4/5] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s4  R²oos -0.00008  ep 12  (20 sn)
+  [5/5] plain L22_dropout0.3_hidden16_lossmse_weight_decay0.001 s1  R²oos -0.00043  ep 10  (21 sn)
+[plain] final topluluk R²oos +0.00028  yön 0.5022
+[plain] etki matrisi…
+[plain] doğrulama R² +0.0003  HAR'a göre MSE -0.30% (DM p 0.064, 40/49 sektör)

@@ -1,0 +1,28 @@
+{
+  "model": "agcrn",
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "emb": 10,
+    "cheb_k": 2,
+    "num_layers": 2,
+    "directed": true,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.01586525364195415,
+    "jaccard_top": 0.026125583496461376,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 0,
+  "katki_saglayan_kenar": 0.6628401360544217,
+  "native_ad": "öğrenilen destek matrisi (j→i)",
+  "kararlilik_native": {
+    "spearman": -0.024065240792861337,
+    "jaccard_top": 0.030620094775684104,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

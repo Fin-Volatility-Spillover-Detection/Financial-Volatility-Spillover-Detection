@@ -1,0 +1,25 @@
+{
+  "model": "stemgnn_p",
+  "ayarlar": {
+    "L": 26,
+    "units": 16,
+    "multi": 3,
+    "loss": "mse"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.5728653800164698,
+    "jaccard_top": 0.30063085964005115,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 56,
+  "katki_saglayan_kenar": 0.475765306122449,
+  "native_ad": "öğrenilen ağ, sektörler arası kısım (piyasa düğümü ayrı)",
+  "kararlilik_native": {
+    "spearman": 0.35866687764818395,
+    "jaccard_top": 0.35305833998087094,
+    "k_top": 118,
+    "n_tohum": 10
+  }
+}

@@ -1,0 +1,24 @@
+22 iş sırada
+[1/22] 2haftalik gnnhar: zaten var, atlandı
+[2/22] haftalik gnnhar: zaten var, atlandı
+[3/22] 2haftalik tgat: TAMAM 1.8 dk  doğrulama R² +0.3594  HAR'a göre MSE -4.42% (DM p 0.002, 42/49 sektör)
+[4/22] haftalik tgat: TAMAM 6.4 dk  sentetik: L26_heads2_hidden16_lossmse × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.520  öğrenilen ağ AUROC 0.518 | doğrulama R² +0.3035  HAR'a göre MSE -4.52% (DM p 0.000, 46/49 sektör)
+[5/22] 2haftalik stemgnn: TAMAM 1.9 dk  doğrulama R² +0.3565  HAR'a göre MSE -3.98% (DM p 0.028, 43/49 sektör)
+[6/22] haftalik stemgnn: TAMAM 4.1 dk  sentetik: L13_lossmse_multi3_units16 × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.545  öğrenilen ağ AUROC 0.547 | doğrulama R² +0.2907  HAR'a göre MSE -2.78% (DM p 0.021, 43/49 sektör)
+[7/22] 2haftalik gts: TAMAM 4.4 dk  doğrulama R² +0.3658  HAR'a göre MSE -5.37% (DM p 0.000, 44/49 sektör)
+[8/22] haftalik gts: TAMAM 21.6 dk  sentetik: L13_featssentetik_lossmse_rnn_units32_temperature0.5 × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.943  öğrenilen ağ AUROC 0.499 | doğrulama R² +0.3035  HAR'a göre MSE -4.53% (DM p 0.000, 45/49 sektör)
+[9/22] 2haftalik gatgru: TAMAM 5.6 dk  doğrulama R² +0.3641  HAR'a göre MSE -5.13% (DM p 0.001, 43/49 sektör)
+[10/22] haftalik gatgru: TAMAM 29.4 dk  sentetik: L26_heads2_hidden16_lossmse × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.526  öğrenilen ağ AUROC 0.528 | doğrulama R² +0.3056  HAR'a göre MSE -4.82% (DM p 0.000, 47/49 sektör)
+[11/22] 2haftalik agcrn: TAMAM 4.4 dk  doğrulama R² +0.3535  HAR'a göre MSE -3.54% (DM p 0.014, 44/49 sektör)
+[12/22] haftalik agcrn: TAMAM 18.9 dk  sentetik: L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.512  öğrenilen ağ AUROC 0.501 | doğrulama R² +0.2945  HAR'a göre MSE -3.30% (DM p 0.000, 47/49 sektör)
+[13/22] 2haftalik mtgnn: TAMAM 11.6 dk  doğrulama R² +0.3621  HAR'a göre MSE -4.83% (DM p 0.021, 41/49 sektör)
+[14/22] haftalik mtgnn: TAMAM 37.3 dk  sentetik: L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.550  öğrenilen ağ AUROC 0.526 | doğrulama R² +0.3002  HAR'a göre MSE -4.08% (DM p 0.003, 45/49 sektör)
+[15/22] 2haftalik gwnet: TAMAM 17.3 dk  doğrulama R² +0.3575  HAR'a göre MSE -4.14% (DM p 0.007, 42/49 sektör)
+[16/22] haftalik gwnet: TAMAM 59.2 dk  sentetik: L13_dropout0.3_emb10_lossmse_weight_decay0.0001 × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.617  öğrenilen ağ AUROC 0.511 | doğrulama R² +0.2945  HAR'a göre MSE -3.30% (DM p 0.004, 44/49 sektör)
+[17/22] 2haftalik cuts: TAMAM 10.6 dk  doğrulama R² +0.3016  HAR'a göre MSE +4.20% (DM p 0.980, 30/49 sektör)
+[18/22] haftalik cuts: TAMAM 53.4 dk  sentetik: L13_hidden32_lam0.1_lossmse × 3 tohum (sentetik) | sentetik: GIRF AUROC 1.000  öğrenilen ağ AUROC 1.000 | doğrulama R² +0.2627  HAR'a göre MSE +1.07% (DM p 0.771, 34/49 sektör)
+[19/22] 2haftalik nri: TAMAM 8.9 dk  doğrulama R² +0.3418  HAR'a göre MSE -1.79% (DM p 0.166, 38/49 sektör)
+[20/22] haftalik nri: TAMAM 71.5 dk  sentetik: L13_lossmse_n_hid16 × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.507  öğrenilen ağ AUROC 0.495 | doğrulama R² +0.2891  HAR'a göre MSE -2.55% (DM p 0.011, 43/49 sektör)
+[21/22] 2haftalik dnri: TAMAM 24.2 dk  doğrulama R² +0.3547  HAR'a göre MSE -3.72% (DM p 0.023, 43/49 sektör)
+[22/22] haftalik dnri: TAMAM 182.0 dk  sentetik: L13_batch_size32_lossmse_n_hid8 × 3 tohum (sentetik) | sentetik: GIRF AUROC 0.491  öğrenilen ağ AUROC 0.511 | doğrulama R² +0.2976  HAR'a göre MSE -3.71% (DM p 0.000, 47/49 sektör)
+Bitti: 575 dk. Tablo: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/karsilastirma.csv

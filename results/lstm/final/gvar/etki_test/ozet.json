@@ -1,0 +1,27 @@
+{
+  "model": "gvar",
+  "veri": "real",
+  "bolum": "test",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 16,
+    "lags": 1,
+    "lam": 0.03,
+    "lam_dyn": 1.0,
+    "loss": "huber"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.40032312840011597,
+    "jaccard_top": 0.2786016649729817,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 46,
+  "birimler": "etki/asimetri/buyukluk: σ_i cinsinden, ±1σ_j şok; etki_yuzde: yüzde puan, 1σ_j şok",
+  "rejim": {
+    "esik_log_rv": 0.9902788739670398,
+    "sakin_n": 187,
+    "stresli_n": 217
+  }
+}

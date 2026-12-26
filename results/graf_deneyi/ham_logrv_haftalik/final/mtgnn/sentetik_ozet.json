@@ -1,0 +1,12 @@
+{
+  "kenar_auroc": 0.5501240425185159,
+  "isaret_dogrulugu": 0.5714285714285714,
+  "asimetri_isaret_dogrulugu": 0.5277777777777778,
+  "asimetri_auroc": 0.5501792114695341,
+  "gercek_kenar": 98,
+  "dogrusal_kenar": 62,
+  "dogrusal_olmayan_kenar": 36,
+  "native_kenar_auroc": 0.5258701084692972,
+  "native_kenar_auroc_ters": 0.51460894916973,
+  "sentetik_r2": 0.0020599108994299176
+}

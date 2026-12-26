@@ -1,0 +1,31 @@
+{
+  "model": "stemgnn",
+  "ayarlar": {
+    "L": 6,
+    "units": 16,
+    "multi": 3,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.743110468610086,
+    "r2_oos": 0.356475287505591,
+    "yon_isabeti": 0.7339089481946625
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.3601188362842289,
+    0.3636927127686487,
+    0.3259208306941107
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/stemgnn/final/L6_lossmse_multi3_units16_s0",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/stemgnn/final/L6_lossmse_multi3_units16_s1",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/stemgnn/final/L6_lossmse_multi3_units16_s2"
+  ]
+}

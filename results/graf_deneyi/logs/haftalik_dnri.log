@@ -1,0 +1,16 @@
+=== dNRI (sade) · ham logrv haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_haftalik
+[dnri] final: L13_batch_size32_lossmse_n_hid8 × 3 tohum (deney)
+  [1/3] dnri L13_batch_size32_lossmse_n_hid8 s0  R²oos +0.29490  ep 43  (3698 sn)
+  [2/3] dnri L13_batch_size32_lossmse_n_hid8 s2  R²oos +0.29849  ep 55  (4203 sn)
+  [3/3] dnri L13_batch_size32_lossmse_n_hid8 s1  R²oos +0.29465  ep 77  (4933 sn)
+[dnri] final topluluk R²oos +0.29757  yön 0.7066
+[dnri] etki matrisi…
+[dnri] öğrenilen ağ kararlılığı (Spearman) 0.820
+[dnri] sentetik test…
+[dnri] sentetik: L13_batch_size32_lossmse_n_hid8 × 3 tohum (sentetik)
+  [1/3] dnri L13_batch_size32_lossmse_n_hid8 s1  R²oos -0.00001  ep 51  (4129 sn)
+  [2/3] dnri L13_batch_size32_lossmse_n_hid8 s2  R²oos -0.00045  ep 51  (4199 sn)
+  [3/3] dnri L13_batch_size32_lossmse_n_hid8 s0  R²oos -0.00023  ep 88  (5169 sn)
+[dnri] sentetik topluluk R²oos +0.00011  yön 0.5244
+[dnri] sentetik: GIRF AUROC 0.491  öğrenilen ağ AUROC 0.511
+[dnri] doğrulama R² +0.2976  HAR'a göre MSE -3.71% (DM p 0.000, 47/49 sektör)

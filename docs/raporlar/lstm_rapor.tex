@@ -1,0 +1,284 @@
+% LSTM modelleri: eğitim ve test bulguları. Derleme: tectonic docs/raporlar/lstm_rapor.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{turkish}
+\usepackage[a4paper,margin=2cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.3em}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.25em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\newcommand{\Rtwo}{R^2_{\mathrm{oos}}}
+\newcommand{\fig}{../../results/lstm/figures}
+\newcommand{\kutu}[1]{\fcolorbox{gray!40}{gray!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}}
+
+\begin{document}
+
+{\Large\bfseries LSTM ile sektörler arası etki: eğitim ve test bulguları}\\[0.3em]
+{\small Salih Cengiz · Bitirme projesi, LSTM bölümü · 29 Kasım 2026}
+
+\vspace{0.6em}
+\kutu{\textbf{Özet.} Projenin sorusu: \emph{49 ABD sektöründen hangisi, hangisindeki artışı veya düşüşü ne kadar etkiliyor?}
+Bu soruya dört LSTM mimarisi (M1–M4) ve bir referans modelle (M5) haftalık FF3 artıkları üzerinde cevap aradık. Toplam 452 eğitim yapıldı.
+\begin{itemize}
+  \item \textbf{Yöntem çalışıyor.} Bilinen bir ağın yerleştirildiği sentetik veride modeller ağı neredeyse kusursuz buldu
+        (en iyi model M3: kenar AUROC, etki işareti ve asimetri doğruluğu 1,00).
+  \item \textbf{Gerçek veride işe yarayan bir sektörler arası ilişki bulunamadı.} Hiçbir modelin bulduğu ilişkiler, örneklem dışında
+        tahmini yazı-turadan daha sık iyileştirmedi (ilişkilerin \%38–52'si).
+  \item \textbf{Test (2019–2026).} Ana model M3, Zero'dan anlamlı derecede kötü ($\Rtwo = -\%0{,}265$, DM $p = 0{,}002$).
+        Hiçbir LSTM, Zero'yu anlamlı biçimde geçmedi.
+  \item \textbf{Sonuç.} Haftalık FF3 artıklarında, örneklem dışında ölçülebilir bir sektörler arası etki görülmüyor.
+        Bu, modelden değil veriden kaynaklanan, raporlanabilir bir negatif bulgu.
+\end{itemize}}
+
+\section{Amaç ve kurulum}
+
+\textbf{Veri.} 49 sektörün haftalık \emph{FF3 artıkları} (Kenneth R.\ French). Artık, sektör getirisinden piyasa (Mkt-RF),
+küçük/büyük şirket (SMB) ve value/growth (HML) etkileri çıkarıldıktan sonra kalan, \textbf{sektöre özgü} harekettir.
+Ham getiride sektörler piyasayla birlikte hareket ettiği için birbirini etkiliyormuş gibi görünür (ortalama korelasyon 0,54). Artıklarda bu oran 0,03'tür.
+
+\textbf{Görev.} Her sektörün \textbf{gelecek haftaki} artığını, son $L$ haftanın 49 sektör artığından tahmin etmek. Ardından modelden
+\textbf{49×49 etki matrisi} çıkarmak (satır $i$: etkilenen, sütun $j$: etkileyen).
+
+\textbf{Ortak ayrım} (bütün ekip için aynı):
+\begin{itemize}
+  \item \textbf{Eğitim 1985–2012:} model burada öğrenir.
+  \item \textbf{Doğrulama 2013–2018, 313 hafta:} ayarlar ve model burada seçilir.
+  \item \textbf{Test 2019–2026, 404 hafta:} seçimden sonra bir kez çalıştırılır.
+\end{itemize}
+Ölçekleme sadece eğitim döneminden yapılır. Her tahmin yalnızca o tarihe kadar gerçekleşmiş değerleri kullanır.
+
+\vspace{0.3em}
+\kutu{\textbf{Metrikler, basitçe.}
+\begin{itemize}
+  \item \textbf{Zero:} Her hafta, her sektör için “0” tahmin eden en basit model. Artıkların ortalaması sıfıra çok yakın olduğu için anlamlı bir alt çıtadır.
+  \item \textbf{$\Rtwo$ (Zero'ya göre):} Modelin hatası Zero'nun hatasından ne kadar küçük? $\Rtwo = 1 - \text{(model hatası)} / \text{(Zero hatası)}$.
+        $+\%1$: Zero'dan \%1 az hata. $0$: Zero ile aynı. Negatif: Zero'dan kötü.
+  \item \textbf{Yön isabeti:} Bir sektörün gelecek hafta “beklenenden iyi mi kötü mü” gideceğini doğru bilme oranı. \%50 = yazı-tura.
+  \item \textbf{Diebold–Mariano (DM) $p$:} Model ile Zero'nun hata farkı şansla açıklanabilir mi? $p < 0{,}05$ ise fark gerçektir;
+        kimin iyi olduğu $\Rtwo$'nun işaretinden okunur. (Çift yönlü test.)
+  \item \textbf{İlişkinin tahmine katkısı (ablasyon):} “$j$, $i$'yi etkiliyor” ilişkisi gerçekse, $j$'nin bilgisini silmek $i$'nin tahminini kötüleştirmelidir.
+        2352 ilişkinin kaçında bu oluyor? Hiçbir ilişki gerçek değilse oran \textbf{\%50 civarında} çıkar.
+  \item \textbf{Etki (GIRF):} $j$'ye $\pm1\sigma$ şok verildiğinde $i$'nin gelecek hafta tahmininin ortalama değişimi. Etki $=(E^+ - E^-)/2$,
+        asimetri $= E^+ + E^-$ (artış ve düşüş şoku farklı mı aktarılıyor?).
+\end{itemize}}
+
+\section{Modeller}
+
+Bütün modellerin girdisi ve hedefi aynı, fark mimaride. Hepsi tek katmanlı LSTM. CNN kullanan model yok.
+\begin{itemize}
+  \item \textbf{M1 — cLSTM + grup-lasso} (Tank vd., 2022, \emph{Neural Granger Causality}): Her sektör için ayrı bir LSTM (49 adet).
+        Bir ceza terimi, işe yaramayan kaynak sektörlerin bağlantısını \textbf{tamamen keser}. Sonuçta seyrek bir “kim kimi dinliyor” ağı çıkar.
+  \item \textbf{M2 — IMV-LSTM} (Guo vd., 2019): Her sektörün kendi küçük hafızası var. Hedef sektör, \textbf{dikkat (attention)} ile
+        49 sektöre önem puanı verir. Puanlar önemi gösterir, yönü göstermez.
+  \item \textbf{M3 — LSTM-GVAR} (Marcinkevičs \& Vogt, 2021'in uyarlaması): Tek bir LSTM piyasanın durumunu özetler ve her hafta için
+        49×49'luk \textbf{işaretli katsayı tablosu} üretir. Etkinin yönü ve büyüklüğü doğrudan okunur ve zamanla değişebilir.
+  \item \textbf{M4 — Düz LSTM:} 49 sektörü birlikte okuyup 49 tahmin üreten tek LSTM. İçinde ağ yapısı yok, etki matrisi GIRF ve
+        ablasyonla dışarıdan çıkarılır.
+  \item \textbf{M5 — Paylaşımlı LSTM (referans):} Bütün sektörler için tek, ortak bir LSTM. Her sektör \textbf{sadece kendi geçmişini} görür,
+        dolayısıyla sektörler arası etki tanım gereği sıfırdır. Bu model, “kendi geçmişi ne kadar bilgi taşıyor” sorusunun referansıdır.
+\end{itemize}
+
+\section{Eğitim süreci}
+
+Her model için bir ayar ızgarası denendi (her ayar 3 tohum). Doğrulamada en iyi ayar 10 tohumla yeniden eğitildi ve tahminlerin
+ortalaması (\textbf{topluluk}) alındı. Erken durdurma: doğrulama $\Rtwo$'su 30 epoch iyileşmezse eğitim durur. Her epoch'un kaybı ve metrikleri kaydedildi.
+
+\begin{center}\small
+\begin{tabular}{lrrrrl}
+\toprule
+Model & Izgara & Eğitim & CPU-saat & Parametre & Seçilen ayar \\
+\midrule
+M1 cLSTM        & 24 & 85  & 17,2 & 207\,809 & $L=52$, gizli 16, $\lambda=4$, MSE \\
+M2 IMV-LSTM     & 16 & 61  & 1,8  & 20\,313  & $L=52$, gizli 8, dropout 0,2, MSE \\
+M3 LSTM-GVAR    & 48 & 157 & 0,3  & 47\,555  & $L=13$, gizli 16, 1 gecikme, $\lambda=0{,}03$, Huber \\
+M4 Düz LSTM     & 32 & 109 & 0,5  & 32\,625  & $L=52$, gizli 64, dropout 0,3, Huber \\
+M5 Paylaşımlı   & 9  & 40  & 1,2  & 4\,513   & $L=4$, gizli 32, MSE \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Eğitim sayısı = ızgara + 10 tohum + 3 sentetik. Toplam 452 eğitim, $\approx$21 CPU-saat (Apple Mac, CPU).}
+
+\textbf{Öğrenme davranışı.} Bütün modellerde aynı desen görüldü. Eğitim hatası düşmeye devam ederken doğrulama hatası çok erken
+en düşük noktasına ulaşıyor, sonra yükseliyor. En iyi epoch medyanı M3'te \textbf{1}, M5'te 1,5, M2'de 9,5, M1'de 23,5, M4'te 40,5.
+Model, eğitim verisindeki gerçek ve genellenebilir sinyali birkaç epoch içinde tüketiyor, sonrasında eğitim dönemine özgü gürültüyü ezberliyor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/gvar/kayip.png}
+\caption{M3'ün kayıp eğrileri (10 tohum; ince çizgi: her tohum, kalın çizgi: ortalama). Eğitim hatası 0,97'den 0,68'e düşerken
+doğrulama hatası ilk epoch'tan itibaren yükseliyor: model genellenmeyen bir yapıyı ezberliyor.}
+\end{figure}
+
+\section{Doğrulama sonuçları (2013–2018)}
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{Tahmin} & \multicolumn{3}{c}{Etki matrisi} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Model & $\Rtwo$ & Yön & DM $p$ & Pozitif tohum & Kararlılık & Kararlı kenar & Katkı oranı \\
+\midrule
+M1 cLSTM      & $+\%0{,}121$ & \%50,24 & 0,081 & 9/10  & 0,01 & 0  & \%41,5 \\
+M4 Düz LSTM   & $+\%0{,}056$ & \%50,32 & 0,59  & 4/10  & 0,25 & 24 & \%49,0 \\
+M5 Paylaşımlı & $+\%0{,}038$ & \%50,54 & 0,60  & 10/10 & —    & —  & — \\
+M3 LSTM-GVAR  & $+\%0{,}029$ & \%50,29 & 0,76  & 4/10  & 0,40 & 50 & \%50,0 \\
+M2 IMV-LSTM   & $+\%0{,}028$ & \%50,03 & 0,18  & 10/10 & 0,02 & 0  & \%52,1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Kararlılık: 10 tohumun etki matrisleri arasındaki Spearman korelasyonu. Kararlı kenar: tohumların en az \%70'inde seçilen ilişki.
+Katkı oranı: 2352 ilişkiden tahmini iyileştirenlerin oranı (\%50 = rastgele).}
+
+\begin{itemize}
+  \item \textbf{Tahmin:} Bütün modeller Zero'nun çok az üstünde. Hiçbirinde fark anlamlı değil, en yakını M1 ($p = 0{,}081$).
+  \item \textbf{İlişkiler:} Hiçbir modelde katkı oranı \%50'yi belirgin biçimde geçmiyor. M3 ve M4 \emph{kararlı} ağlar buluyor, yani her tohum
+        benzer ilişkileri öğreniyor. Ama bu ilişkiler tahmine katkı sağlamıyor. Kararlılık tek başına gerçekliğin kanıtı değil:
+        tohumlar aynı eğitim verisinden aynı rastlantısal ilişkileri öğrenebiliyor.
+  \item \textbf{M1 ızgarasından ipucu:} Sektörler arası bağlantısı tamamen kapalı olan M1 ayarı ($\lambda=8$, 0 kenar, $\Rtwo = +\%0{,}140$),
+        384 kenarlı seçilen ayar kadar iyi tahmin etti ($+\%0{,}144$). M1'in küçük üstünlüğü sektörlerin \textbf{kendi geçmişinden} geliyor.
+  \item M3'ün en güçlü ilişkileri (ör.\ Beer→Gold, Hlth→Gold, Autos→Mines) ekonomik olarak açıklaması zor ve küçük, oynak sektörlerde
+        yoğunlaşıyor. Bu, rastlantısal uyumun tipik işareti.
+\end{itemize}
+
+\section{Sentetik deney: yöntem bir ağı bulabiliyor mu?}
+
+Gerçek veride ilişki bulunamaması iki nedenden kaynaklanabilir: (a) veride ilişki yoktur, (b) yöntem ilişkiyi bulamıyordur.
+Bunları ayırmak için gerçek veriyle aynı tarihler ve ölçekle sentetik bir seri ürettik ve içine \textbf{bilinen bir ağ} yerleştirdik.
+Her sektörün 2 rastgele kaynağı var (toplam \textbf{98 ilişki}, katsayı $\pm0{,}2$). Bu ilişkilerin 62'si doğrusal, 36'sı asimetrik:
+yalnızca düşüşü ya da yalnızca artışı aktarıyor. Gürültü kalın kuyruklu ($t_5$):
+\[
+z_{i,t+1} = 0{,}05\,z_{i,t} + \textstyle\sum_{j \in \mathcal{K}(i)} c_{ij}\, f_{ij}(z_{j,t}) + \varepsilon_{i,t+1},\qquad
+f \in \{x,\ 2\min(x,0),\ 2\max(x,0)\}.
+\]
+Her model, gerçek veride seçilen ayarlarla, 3 tohumla bu veride eğitildi.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Model & $\Rtwo$ (sentetik) & Kenar AUROC & İşaret doğruluğu & Asimetri işareti doğruluğu \\
+\midrule
+M3 LSTM-GVAR  & $+\%6{,}66$ & \textbf{1,00} & \textbf{1,00} & \textbf{1,00} \\
+M4 Düz LSTM   & $+\%2{,}72$ & 0,995 & 1,00 & 0,78 \\
+M1 cLSTM      & $+\%4{,}64$ & 0,99  & 0,99 & 0,72 \\
+M2 IMV-LSTM   & $-\%0{,}01$ & 0,68  & 0,93 & 0,47 \\
+M5 Paylaşımlı\textsuperscript{*} & $+\%0{,}32$ & — & — & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Kenar AUROC: modelin etki büyüklüğü gerçek ilişkileri olmayanlardan ne kadar iyi ayırıyor (1 = kusursuz, 0,5 = rastgele).
+\textsuperscript{*}Sektörler arası bağlantısı olmadığı için ağ ölçütleri tanımsız.}
+
+M3, M4 ve M1, bilinen ağı neredeyse kusursuz buluyor. Sentetik veride sektörler arası sinyal $\Rtwo$'u \%3–7'ye çıkarıyor.
+Gerçek veride ise toplam kazanç en fazla \%0,12, ve bunun neredeyse tamamı sektörlerin kendi geçmişinden geliyor. M2 bu testte zayıf kaldı.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/gvar_synthetic/sentetik_ag.png}
+\caption{Sentetik veride bilinen ağ (sol) ve M3'ün bulduğu etki matrisi (sağ). Satır: etkilenen sektör, sütun: etkileyen sektör.
+Mavi: pozitif etki, kırmızı: negatif etki. Her panel kendi renk ölçeğinde. Desen birebir örtüşüyor (kenar AUROC 1,00).}
+\end{figure}
+
+\section{Model seçimi ve test}
+
+\textbf{Seçim süreci} (test görülmeden yapıldı, \texttt{docs/kararlar.md} madde 19–20c):
+\begin{enumerate}
+  \item \textbf{Ön koşul:} doğrulama $\Rtwo > 0$, M5'ten yüksek $\Rtwo$ ve sentetik kenar AUROC $\geq 0{,}7$.
+        Ön koşul başlangıçta “LSTM-own'u geçmek”ti. LSTM-own (M1'in sektörler arası bağlantıları kapalı hali) eğitilmediği için bu koşul M5 ile değiştirildi.
+        Ön koşulu M1 ve M4 sağladı.
+  \item \textbf{Öncelik:} Proje için önemli olan, gerçek ilişkileri yakalamaya en yakın model. İlişki ölçütlerinde en iyisi
+        M3 (sentetik veride kusursuz, gerçek veride en kararlı ağ). M3 tahminde M5'i çok küçük bir farkla geçemediği için
+        ($+\%0{,}029 < +\%0{,}038$), \textbf{ön koşul M3 için esnetildi} ve M3 \textbf{ana model} ilan edildi.
+  \item Beş modelin hepsi aynı tek test çalıştırmasında değerlendirildi. Ana model test sonucuna göre değiştirilmez, diğerleri ikincil sonuçtur.
+\end{enumerate}
+
+\subsection*{Test sonuçları (2019–2026, 404 hafta)}
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Model & $\Rtwo$ & Yön isabeti & DM $p$ (Zero'ya karşı) & Tahmine katkı sağlayan ilişki \\
+\midrule
+\textbf{M3 LSTM-GVAR (ana)} & $\mathbf{-\%0{,}265}$ & \%49,44 & \textbf{0,002} (Zero iyi) & \%43,9 \\
+M4 Düz LSTM   & $-\%0{,}201$ & \%50,05 & 0,007 (Zero iyi) & \%47,2 \\
+M2 IMV-LSTM   & $-\%0{,}003$ & \%50,63 & 0,84 & \%45,9 \\
+M5 Paylaşımlı & $+\%0{,}029$ & \%50,94 & 0,55 & — \\
+M1 cLSTM      & $+\%0{,}049$ & \%50,61 & 0,39 & \%37,9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{M3 ve M4, Zero'dan anlamlı derecede kötü.} Bunlar en kararlı sektörler arası ağları öğrenen iki model. 1985–2012'de
+        öğrenilen ilişkiler 2019–2026'da geçerli değil ve kullanılmaları tahmini bozuyor. M3'ün ilişkileri silindiğinde
+        ortalama hata \emph{azalıyor} (ortalama $\Delta$MSE $= -\%0{,}0085$).
+  \item \textbf{M1 ve M5, Zero'nun çok az üstünde}, ama fark anlamlı değil. Bu iki model fiilen sektörlerin kendi geçmişini kullanıyor.
+  \item Testte \textbf{hiçbir modelin} ilişkileri yazı-turadan sık katkı sağlamıyor (\%38–47).
+  \item Ana model M3, M1, M2 ve M5'ten anlamlı derecede kötü (DM $p \leq 0{,}001$). M4'ten farkı anlamlı değil ($p = 0{,}35$).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/karsilastirma/r2_dogrulama_test.png}
+\caption{Doğrulama ve testte Zero'ya göre $\Rtwo$. Doğrulamada bütün modeller Zero'nun hemen üstünde. Testte ilişki öğrenen
+M3 ve M4 belirgin şekilde altına düşüyor.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/karsilastirma/iliski_katki.png}
+\caption{Bulunan 2352 ilişkiden tahmini iyileştirenlerin oranı. Gerçek ilişkiler olsaydı oran \%50 çizgisinin belirgin şekilde sağında olurdu.
+Hiçbir model çizginin belirgin şekilde sağında değil; testte hepsi solunda.}
+\end{figure}
+
+\section{Yorum}
+
+\begin{itemize}
+  \item \textbf{Yöntem değil, veri.} Aynı modeller, veride bir ağ olduğunda onu buluyor (Bölüm 5). Gerçek veride bulamamaları,
+        haftalık FF3 artıklarında örneklem dışında işe yarayan bir sektörler arası etki olmadığını gösteriyor. Dört farklı mimari aynı sonuca varıyor.
+  \item \textbf{Olası nedenler:}
+        (i) FF3, büyük sektörlerden yayılan etkinin bir kısmını “piyasa” olarak çıkarıyor olabilir (ör.\ 2008'de bankalar);
+        (ii) haftalık ufukta bilgi hızla fiyatlanıyor olabilir, literatürdeki çapraz öngörülebilirlik bulguları çoğunlukla aylık
+        (Rapach vd., 2019; Menzly \& Ozbas, 2010);
+        (iii) ilişkiler zamanla değişiyor olabilir, oysa kurallarımız gereği katsayılar 1985–2012'de öğrenilip sabit tutuluyor.
+  \item \textbf{Bulunan matrisler nasıl yorumlanmalı?} M3'ün etki matrisi, eğitim döneminin ilişkilerini tutarlı biçimde özetliyor.
+        Ama örneklem dışında tahmine katkı sağlamadığı için “$j$, $i$'yi etkiliyor” diye yorumlanmamalı.
+\end{itemize}
+
+\textbf{Sınırlılıklar.} Doğrulama dönemi hem erken durdurmada hem ayar seçiminde kullanıldığı için doğrulama sonuçları hafif iyimser.
+Tek bir zaman ayrımı kullanıldı. Doğrulamada yalnızca 15 stresli hafta vardı (testte 210). LSTM-own eğitilmedi.
+Ana model seçiminde ön koşul M3 için esnetildi, ancak bu karar test öncesi kayda geçirildi.
+
+\section{Sonuç ve öneriler}
+
+LSTM modelleri, sektörler arası etkiyi bulabilecek kapasitede. Buna rağmen haftalık FF3 artıklarında, örneklem dışında
+güvenilir bir “hangi sektör hangisini etkiliyor” ağı ortaya çıkmadı. Testte ana model M3 Zero'nun altında kaldı.
+Sonucu sağlamlaştırmak ya da etkiyi bulunabileceği yerde aramak için:
+\begin{enumerate}
+  \item \textbf{CAPM artıkları:} sadece piyasa çıkarılır, daha az etki silinir (veri betiği hazır: \texttt{--capm}).
+  \item \textbf{2 haftalık ve aylık frekans:} literatürdeki bulguların çoğu aylık.
+  \item \textbf{Zamanla güncellenen eğitim:} katsayıları kayan pencereyle yeniden tahmin etmek. Ortak karardan sapma olduğu için ekip onayı gerekir.
+  \item \textbf{Kriz dönemlerine odaklanma:} test döneminde 210 stresli hafta var, rejime göre etki ayrı incelenebilir.
+\end{enumerate}
+
+\vspace{0.3em}
+{\small\textbf{Yeniden üretim.} Kod: \texttt{src/sektorgraf/dl/}, betikler \texttt{scripts/10–13\_lstm\_*.py}.
+Bütün eğitimlerin epoch kayıtları \texttt{results/lstm/runs/}, grafikler \texttt{results/lstm/figures/}, model raporları
+\texttt{docs/deneyler/}. Ekip tahmin dosyaları: \texttt{results/haftalik/predictions/lstm\_val.csv} ve \texttt{lstm\_test.csv}
+(ana model M3) ile \texttt{lstm\_<model>\_*.csv}. Literatür: \texttt{docs/literatur\_lstm.md}.}
+
+\end{document}

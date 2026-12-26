@@ -1,0 +1,24 @@
+{
+  "model": "nri",
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 16,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.4548039800590647,
+    "jaccard_top": 0.12478660547626065,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 2,
+  "katki_saglayan_kenar": 0.7746598639455783,
+  "native_ad": "kenar olasılığı (j→i)",
+  "kararlilik_native": {
+    "spearman": -0.3156695137451841,
+    "jaccard_top": 0.2493827160493827,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

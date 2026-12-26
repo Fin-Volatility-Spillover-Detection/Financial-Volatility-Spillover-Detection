@@ -1,0 +1,9 @@
+ayar,hp_L,hp_hidden,hp_lags,hp_lam,hp_lam_dyn,hp_loss,topluluk_r2_oos,topluluk_yon_isabeti,topluluk_rmse,ort_r2_oos,std_r2_oos,ort_en_iyi_epoch,ort_etkin_kenar
+L6_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse,6,16,2,0.03,1,mse,0.135777,0.619898,0.808633,0.12712,0.0027643,5,590.667
+L26_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse,26,16,2,0.03,1,mse,0.135301,0.618524,0.808855,0.125204,0.0023402,3.66667,349.333
+L6_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse,6,16,2,0.003,1,mse,0.134451,0.618917,0.809252,0.124026,0.00201484,3.66667,439.333
+L26_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse,26,16,2,0.003,1,mse,0.133375,0.617739,0.809755,0.12281,0.00324528,3.66667,389.667
+L26_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse,26,16,1,0.03,1,mse,0.128792,0.617151,0.811894,0.119789,0.0022982,9.33333,886.667
+L6_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse,6,16,1,0.03,1,mse,0.127536,0.618721,0.812479,0.119126,0.00195982,10.3333,953
+L26_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse,26,16,1,0.003,1,mse,0.124098,0.618132,0.814078,0.113706,0.00224184,7.33333,834.333
+L6_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse,6,16,1,0.003,1,mse,0.123609,0.617347,0.814305,0.114197,0.00291819,6.66667,851

@@ -1,0 +1,11 @@
+{
+  "ayarlar": {
+    "L": 6,
+    "hidden": 64,
+    "dropout": 0.3,
+    "weight_decay": 0.001,
+    "loss": "mse"
+  },
+  "secim": "3 tohum topluluğunun doğrulama R²_oos'u",
+  "dogrulama_r2_oos": 0.2995482584751573
+}

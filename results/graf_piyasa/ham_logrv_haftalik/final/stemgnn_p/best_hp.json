@@ -1,0 +1,10 @@
+{
+  "ayarlar": {
+    "L": 26,
+    "units": 16,
+    "multi": 3,
+    "loss": "mse"
+  },
+  "secim": "3 tohum topluluğunun doğrulama R²_oos'u",
+  "dogrulama_r2_oos": 0.29307942618706595
+}

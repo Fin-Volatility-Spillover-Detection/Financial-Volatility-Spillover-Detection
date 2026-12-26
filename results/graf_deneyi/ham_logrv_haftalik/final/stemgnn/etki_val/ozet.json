@@ -1,0 +1,25 @@
+{
+  "model": "stemgnn",
+  "ayarlar": {
+    "L": 13,
+    "units": 16,
+    "multi": 3,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.8127322326241693,
+    "jaccard_top": 0.32351784751381857,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 34,
+  "katki_saglayan_kenar": 0.47959183673469385,
+  "native_ad": "gizli korelasyon matrisi (simetrik)",
+  "kararlilik_native": {
+    "spearman": 0.9562635365458704,
+    "jaccard_top": 0.514599825906963,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

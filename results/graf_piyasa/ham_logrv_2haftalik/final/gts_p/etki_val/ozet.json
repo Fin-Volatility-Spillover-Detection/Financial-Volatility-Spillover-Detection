@@ -1,0 +1,26 @@
+{
+  "model": "gts_p",
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "real",
+    "loss": "mse"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.5727615162991071,
+    "jaccard_top": 0.14034273380024945,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 14,
+  "katki_saglayan_kenar": 0.7878401360544217,
+  "native_ad": "öğrenilen ağ, sektörler arası kısım (piyasa düğümü ayrı)",
+  "kararlilik_native": {
+    "spearman": 0.2376801319116924,
+    "jaccard_top": 0.07480462128527728,
+    "k_top": 118,
+    "n_tohum": 10
+  }
+}

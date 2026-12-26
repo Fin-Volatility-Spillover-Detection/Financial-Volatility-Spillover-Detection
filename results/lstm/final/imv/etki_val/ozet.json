@@ -1,0 +1,25 @@
+{
+  "model": "imv",
+  "veri": "real",
+  "bolum": "val",
+  "ayarlar": {
+    "L": 52,
+    "hidden": 8,
+    "dropout": 0.2,
+    "loss": "mse"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.023203733005939798,
+    "jaccard_top": 0.035037526494571244,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 0,
+  "birimler": "etki/asimetri/buyukluk: σ_i cinsinden, ±1σ_j şok; etki_yuzde: yüzde puan, 1σ_j şok",
+  "rejim": {
+    "esik_log_rv": 1.010565156972146,
+    "sakin_n": 298,
+    "stresli_n": 15
+  }
+}

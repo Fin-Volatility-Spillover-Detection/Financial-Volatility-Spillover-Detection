@@ -1,0 +1,22 @@
+=== Temporal GAT · ham logrv haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_haftalik
+[tgat] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] tgat L13_heads2_hidden16_lossmse s0  R²oos +0.30058  ep 88  (106 sn)
+  [2/4] tgat L13_heads2_hidden16_lossmse s1  R²oos +0.30317  ep 93  (107 sn)
+  [3/4] tgat L26_heads2_hidden16_lossmse s0  R²oos +0.30134  ep 91  (152 sn)
+  [4/4] tgat L26_heads2_hidden16_lossmse s1  R²oos +0.30504  ep 93  (153 sn)
+[tgat] en iyi ayar: L26_heads2_hidden16_lossmse  topluluk R²oos +0.30346
+[tgat] final: L26_heads2_hidden16_lossmse × 3 tohum (deney)
+  [1/3] tgat L26_heads2_hidden16_lossmse s2  R²oos +0.30304  ep 82  (152 sn)
+  [2/3] tgat L26_heads2_hidden16_lossmse s1  R²oos +0.30504  ep 93  (152 sn)
+  [3/3] tgat L26_heads2_hidden16_lossmse s0  R²oos +0.30134  ep 91  (152 sn)
+[tgat] final topluluk R²oos +0.30347  yön 0.7108
+[tgat] etki matrisi…
+[tgat] öğrenilen ağ kararlılığı (Spearman) 0.961
+[tgat] sentetik test…
+[tgat] sentetik: L26_heads2_hidden16_lossmse × 3 tohum (sentetik)
+  [1/3] tgat L26_heads2_hidden16_lossmse s0  R²oos +0.00260  ep 8  (45 sn)
+  [2/3] tgat L26_heads2_hidden16_lossmse s1  R²oos +0.00256  ep 10  (47 sn)
+  [3/3] tgat L26_heads2_hidden16_lossmse s2  R²oos +0.00247  ep 11  (48 sn)
+[tgat] sentetik topluluk R²oos +0.00256  yön 0.5307
+[tgat] sentetik: GIRF AUROC 0.520  öğrenilen ağ AUROC 0.518
+[tgat] doğrulama R² +0.3035  HAR'a göre MSE -4.52% (DM p 0.000, 46/49 sektör)

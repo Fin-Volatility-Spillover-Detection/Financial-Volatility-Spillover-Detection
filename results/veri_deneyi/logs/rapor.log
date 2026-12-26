@@ -1,0 +1,11 @@
+veri  hedef   frekans  model    n     r2  ort_dm_p_iyi  har_mse_degisim  har_dm_p_iyi  har_iyi_sektor  harp_mse_degisim  kararlilik  katki_orani
+ ham getiri     aylik  plain   48 0.0922        0.1234          -0.1150        0.0781         41.0000           -0.1261      0.5883       0.5986
+ ham  logrv 2haftalik  clstm  104 0.3528        0.0000          -0.0343        0.0145         41.0000           -0.0129      0.8217       0.5591
+ ham  logrv  haftalik  clstm  208 0.2944        0.0000          -0.0329        0.0000         44.0000           -0.0006      0.8006       0.6246
+capm  logrv 2haftalik shared  104 0.2467        0.0000          -0.0193        0.0064         42.0000           -0.0099         NaN          NaN
+ ham getiri  haftalik   gvar  208 0.0151        0.0837          -0.0167        0.0763         43.0000           -0.0176      0.5031       0.5965
+ ham  logrv     aylik   gvar   48 0.3395        0.0000          -0.0161        0.3491         33.0000           -0.0078      0.2519       0.5629
+ ham getiri 2haftalik   gvar  104 0.0118        0.1561          -0.0155        0.1556         40.0000           -0.0204      0.4069       0.5642
+capm  logrv  haftalik shared  208 0.1949        0.0000          -0.0062        0.0694         40.0000            0.0086         NaN          NaN
+ ham getiri    gunluk  plain 1006 0.0003        0.4406          -0.0030        0.0639         40.0000           -0.0039      0.1417       0.5791
+capm  logrv     aylik shared   48 0.3143        0.0000           0.0199        0.9827         14.0000            0.0191         NaN          NaN

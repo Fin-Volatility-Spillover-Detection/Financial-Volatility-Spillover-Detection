@@ -1,0 +1,32 @@
+{
+  "ayarlar": {
+    "L": 52,
+    "hidden": 8,
+    "dropout": 0.2,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "hidden": 8,
+    "dropout": 0.2
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 300,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 0,
+  "frekans": "haftalik",
+  "veri": "real",
+  "L": 52,
+  "veri_dosyasi": "artik_ff3_haftalik_1985.csv",
+  "model": "imv",
+  "asama": "grid",
+  "run_id": "L52_dropout0.2_hidden8_lossmse_s0",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-11-29T09:39:03"
+}

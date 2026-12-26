@@ -1,0 +1,52 @@
+{
+  "model": "gatgru_p",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 32,
+    "heads": 4,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.7367145016335052,
+    "r2_oos": 0.36750527536034594,
+    "yon_isabeti": 0.7313579277864992
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.3653237739983991,
+    0.36690826405815424,
+    0.3661210205488491,
+    0.3669118605048485,
+    0.36721880448724664,
+    0.3687693784974675,
+    0.3676860659003641,
+    0.36467481915249955,
+    0.3645921084870384,
+    0.3656007132682153
+  ],
+  "run_dirs": [
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s0",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s1",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s2",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s3",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s4",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s5",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s6",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s7",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s8",
+    "results/graf_piyasa/ham_logrv_2haftalik/runs/gatgru_p/final/L13_heads4_hidden32_lossmse_s9"
+  ]
+}

@@ -1,0 +1,11 @@
+9 iş sırada
+[1/9] ham_logrv_aylik shared: TAMAM 3.2 dk  doğrulama R² +0.3298  HAR'a göre MSE -0.17% (DM p 0.465, 32/49 sektör)
+[2/9] ham_logrv_aylik clstm: TAMAM 2.4 dk  doğrulama R² +0.3370  HAR'a göre MSE -1.25% (DM p 0.398, 33/49 sektör)
+[3/9] ham_logrv_aylik own: TAMAM 0.5 dk  doğrulama R² +0.3120  HAR'a göre MSE +2.49% (DM p 0.836, 20/49 sektör)
+[4/9] ham_logrv_2haftalik shared: TAMAM 8.9 dk  doğrulama R² +0.3372  HAR'a göre MSE -1.11% (DM p 0.101, 43/49 sektör)
+[5/9] ham_logrv_2haftalik clstm: TAMAM 13.3 dk  doğrulama R² +0.3528  HAR'a göre MSE -3.43% (DM p 0.014, 41/49 sektör)
+[6/9] ham_logrv_2haftalik own: TAMAM 1.7 dk  doğrulama R² +0.3330  HAR'a göre MSE -0.48% (DM p 0.289, 36/49 sektör)
+[7/9] ham_logrv_haftalik shared: TAMAM 28.4 dk  doğrulama R² +0.2757  HAR'a göre MSE -0.72% (DM p 0.137, 39/49 sektör)
+[8/9] ham_logrv_haftalik clstm: TAMAM 61.3 dk  doğrulama R² +0.2944  HAR'a göre MSE -3.29% (DM p 0.000, 44/49 sektör)
+[9/9] ham_logrv_haftalik own: TAMAM 5.6 dk  doğrulama R² +0.2723  HAR'a göre MSE -0.25% (DM p 0.353, 37/49 sektör)
+Bitti: 125 dk. Tablo: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/karsilastirma.csv

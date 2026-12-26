@@ -1,0 +1,26 @@
+{
+  "model": "gwnet",
+  "ayarlar": {
+    "L": 6,
+    "emb": 10,
+    "dropout": 0.3,
+    "weight_decay": 0.0001,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.07208189067526648,
+    "jaccard_top": 0.03387476665254816,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 1,
+  "katki_saglayan_kenar": 0.5289115646258503,
+  "native_ad": "öğrenilen uyarlanabilir matris (j→i)",
+  "kararlilik_native": {
+    "spearman": -0.025067705278111727,
+    "jaccard_top": 0.03220695568521655,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "hedef": "log RV (haftalık FF3 artıklarının gerçekleşen varyansı, 5 güne ölçekli, eğitim ortalaması çıkarılmış)",
+  "veri_dosyasi": "oynaklik_rv_ff3_haftalik_1985.csv",
+  "donem": "doğrulama 2013–2018 (test kullanılmadı)",
+  "izgara": {
+    "gvar": {
+      "L": [
+        13,
+        52
+      ],
+      "hidden": [
+        16
+      ],
+      "lags": [
+        1,
+        2
+      ],
+      "lam": [
+        0.003,
+        0.03
+      ],
+      "lam_dyn": [
+        1.0
+      ],
+      "loss": [
+        "mse"
+      ]
+    },
+    "imv": {
+      "L": [
+        13,
+        52
+      ],
+      "hidden": [
+        8
+      ],
+      "dropout": [
+        0.2
+      ],
+      "loss": [
+        "mse"
+      ]
+    }
+  },
+  "tohum_izgara": [
+    0,
+    1,
+    2
+  ],
+  "tohum_son": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "en_fazla_epoch": 200,
+  "tablo": [
+    {
+      "model": "Eğitim ortalaması",
+      "dogrulama_r2_egitim_ort": 0.0,
+      "dogrulama_rmse": 1.108598137002914,
+      "har_piyasaya_gore_mse": 0.40467108983273636,
+      "dm_p_har_piyasadan_iyi": 1.0,
+      "har_piyasadan_iyi_sektor": 0.0,
+      "kararlilik_spearman": NaN,
+      "kararli_kenar": NaN,
+      "katki_saglayan_kenar": NaN,
+      "getiri_r2_oos_zeroya_gore": NaN
+    },
+    {
+      "model": "HAR (kendi geçmişi)",
+      "dogrulama_r2_egitim_ort": 0.277023876917985,
+      "dogrulama_rmse": 0.9426188530591236,
+      "har_piyasaya_gore_mse": 0.015543658732660504,
+      "dm_p_har_piyasadan_iyi": 0.9872147407751259,
+      "har_piyasadan_iyi_sektor": 11.0,
+      "kararlilik_spearman": NaN,
+      "kararli_kenar": NaN,
+      "katki_saglayan_kenar": NaN,
+      "getiri_r2_oos_zeroya_gore": NaN
+    },
+    {
+      "model": "HAR + piyasa ortalaması",
+      "dogrulama_r2_egitim_ort": 0.28808956969486954,
+      "dogrulama_rmse": 0.9353772919334818,
+      "har_piyasaya_gore_mse": NaN,
+      "dm_p_har_piyasadan_iyi": NaN,
+      "har_piyasadan_iyi_sektor": NaN,
+      "kararlilik_spearman": NaN,
+      "kararli_kenar": NaN,
+      "katki_saglayan_kenar": NaN,
+      "getiri_r2_oos_zeroya_gore": NaN
+    },
+    {
+      "model": "M3 LSTM-GVAR (log RV)",
+      "dogrulama_r2_egitim_ort": 0.19741986581029147,
+      "dogrulama_rmse": 0.9931580046350216,
+      "har_piyasaya_gore_mse": 0.1273611117703617,
+      "dm_p_har_piyasadan_iyi": 1.0,
+      "har_piyasadan_iyi_sektor": 2.0,
+      "kararlilik_spearman": 0.4939477390677018,
+      "kararli_kenar": 35.0,
+      "katki_saglayan_kenar": 0.4914965986394558,
+      "getiri_r2_oos_zeroya_gore": NaN
+    },
+    {
+      "model": "M2 IMV-LSTM (log RV)",
+      "dogrulama_r2_egitim_ort": 0.22019041220028412,
+      "dogrulama_rmse": 0.9789678504671143,
+      "har_piyasaya_gore_mse": 0.0953759835566439,
+      "dm_p_har_piyasadan_iyi": 1.0,
+      "har_piyasadan_iyi_sektor": 7.0,
+      "kararlilik_spearman": 0.5183463079374977,
+      "kararli_kenar": 38.0,
+      "katki_saglayan_kenar": 0.5391156462585034,
+      "getiri_r2_oos_zeroya_gore": NaN
+    },
+    {
+      "model": "M3 LSTM-GVAR (getiri, önceki)",
+      "dogrulama_r2_egitim_ort": NaN,
+      "dogrulama_rmse": NaN,
+      "har_piyasaya_gore_mse": NaN,
+      "dm_p_har_piyasadan_iyi": NaN,
+      "har_piyasadan_iyi_sektor": NaN,
+      "kararlilik_spearman": 0.3989593678359009,
+      "kararli_kenar": 50.0,
+      "katki_saglayan_kenar": 0.5004251700680272,
+      "getiri_r2_oos_zeroya_gore": 0.0002891325039280357
+    },
+    {
+      "model": "M2 IMV-LSTM (getiri, önceki)",
+      "dogrulama_r2_egitim_ort": NaN,
+      "dogrulama_rmse": NaN,
+      "har_piyasaya_gore_mse": NaN,
+      "dm_p_har_piyasadan_iyi": NaN,
+      "har_piyasadan_iyi_sektor": NaN,
+      "kararlilik_spearman": 0.023203733005939798,
+      "kararli_kenar": 0.0,
+      "katki_saglayan_kenar": 0.5212585034013606,
+      "getiri_r2_oos_zeroya_gore": 0.00027591825951467364
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 16,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "n_hid": 16,
+    "seq": 13
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 100,
+    "patience": 20,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 0,
+  "frekans": "haftalik",
+  "veri": "sentetik",
+  "L": 13,
+  "veri_dosyasi": "sentetik",
+  "model": "nri",
+  "asama": "sentetik",
+  "run_id": "L13_lossmse_n_hid16_s0",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-14T05:00:56"
+}

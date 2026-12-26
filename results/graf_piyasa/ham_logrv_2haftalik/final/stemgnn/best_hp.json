@@ -1,0 +1,9 @@
+{
+  "ayarlar": {
+    "L": 6,
+    "units": 16,
+    "multi": 5,
+    "loss": "mse"
+  },
+  "secim": "stemgnn_p ızgarasından (aynı ayar)"
+}

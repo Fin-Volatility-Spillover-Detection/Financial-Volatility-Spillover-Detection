@@ -1,0 +1,9 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 8,
+    "batch_size": 32,
+    "loss": "mse"
+  },
+  "secim": "tek ayar (ızgara yok)"
+}

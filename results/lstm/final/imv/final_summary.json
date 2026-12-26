@@ -1,0 +1,52 @@
+{
+  "model": "imv",
+  "ayarlar": {
+    "L": 52,
+    "hidden": 8,
+    "dropout": 0.2,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "real",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 1.9228068867409713,
+    "r2_oos": 0.00027591825951467364,
+    "yon_isabeti": 0.5002608242044861
+  },
+  "tohum_dogrulama_r2_oos": [
+    9.354769970382204e-05,
+    0.00015182954705217355,
+    0.0002846456271713427,
+    3.494547734395059e-05,
+    0.0001880161621784504,
+    0.00010740424000987847,
+    0.00027430753697155197,
+    5.947921794313693e-05,
+    0.00016382144169413415,
+    0.0001138641212371505
+  ],
+  "run_dirs": [
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s0",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s1",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s2",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s3",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s4",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s5",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s6",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s7",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s8",
+    "results/lstm/runs/imv/final/L52_dropout0.2_hidden8_lossmse_s9"
+  ]
+}

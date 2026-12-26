@@ -1,0 +1,33 @@
+{
+  "model": "mtgnn",
+  "ayarlar": {
+    "L": 26,
+    "subgraph_size": 10,
+    "node_dim": 16,
+    "dropout": 0.3,
+    "weight_decay": 0.0001,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "deney",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.9298994985572986,
+    "r2_oos": 0.30023580741324707,
+    "yon_isabeti": 0.7077119309262166
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.29783393299341754,
+    0.29658806066422094,
+    0.29632288511763927
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_haftalik/runs/mtgnn/final/L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001_s0",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/mtgnn/final/L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001_s1",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/mtgnn/final/L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001_s2"
+  ]
+}

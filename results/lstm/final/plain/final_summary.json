@@ -1,0 +1,53 @@
+{
+  "model": "plain",
+  "ayarlar": {
+    "L": 52,
+    "hidden": 64,
+    "dropout": 0.3,
+    "weight_decay": 0.001,
+    "loss": "huber"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "real",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 1.9225362667327366,
+    "r2_oos": 0.0005573051242383498,
+    "yon_isabeti": 0.5031950965049556
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.00028331633774136833,
+    0.0007780047805249213,
+    -0.0004053079605992327,
+    -0.0007302667820228148,
+    3.171895193920804e-05,
+    -0.0004001156512476456,
+    -0.00043904560024166095,
+    -0.0005025374365807966,
+    0.0003820813394981304,
+    -0.00036632127683100535
+  ],
+  "run_dirs": [
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s0",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s1",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s2",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s3",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s4",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s5",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s6",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s7",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s8",
+    "results/lstm/runs/plain/final/L52_dropout0.3_hidden64_losshuber_weight_decay0.001_s9"
+  ]
+}

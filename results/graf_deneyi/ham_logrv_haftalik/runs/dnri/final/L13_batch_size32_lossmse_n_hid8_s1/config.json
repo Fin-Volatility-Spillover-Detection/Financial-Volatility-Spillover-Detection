@@ -1,0 +1,47 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 8,
+    "batch_size": 32,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "n_hid": 8,
+    "seq": 13
+  },
+  "egitim_ayarlari": {
+    "batch_size": 32,
+    "max_epochs": 100,
+    "patience": 20,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 1,
+  "frekans": "haftalik",
+  "veri": "ham",
+  "L": 13,
+  "veri_dosyasi": "49_sektor_gunluk_1983.csv",
+  "model": "dnri",
+  "asama": "final",
+  "run_id": "L13_batch_size32_lossmse_n_hid8_s1",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-14T06:06:55",
+  "hedef": "logrv",
+  "ayrim": {
+    "train": [
+      "1985-01-01",
+      "2015-12-31"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "test": [
+      "2020-01-01",
+      "2026-09-30"
+    ]
+  }
+}

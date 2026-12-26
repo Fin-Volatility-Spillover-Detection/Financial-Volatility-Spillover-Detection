@@ -1,0 +1,31 @@
+{
+  "model": "stemgnn_p",
+  "ayarlar": {
+    "L": 26,
+    "units": 16,
+    "multi": 3,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "sentetik",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.3708423426705942,
+    "r2_oos": 0.0022851320410612885,
+    "yon_isabeti": 0.5221742543171115
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.002439684468839798,
+    0.002479891483750829,
+    0.001380622088299699
+  ],
+  "run_dirs": [
+    "results/graf_piyasa/ham_logrv_haftalik/runs/stemgnn_p/sentetik/L26_lossmse_multi3_units16_s0",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/stemgnn_p/sentetik/L26_lossmse_multi3_units16_s1",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/stemgnn_p/sentetik/L26_lossmse_multi3_units16_s2"
+  ]
+}

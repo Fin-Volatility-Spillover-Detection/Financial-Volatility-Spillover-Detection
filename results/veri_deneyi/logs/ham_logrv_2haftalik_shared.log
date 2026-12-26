@@ -1,0 +1,18 @@
+=== M5 Paylaşımlı LSTM (kendi geçmişi) · ham logrv 2haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/ham_logrv_2haftalik
+Ayrım: {'train': ['1985-01-01', '2015-12-31'], 'val': ['2016-01-01', '2019-12-31'], 'test': ['2020-01-01', '2026-09-30']}
+[shared] ızgara: 2 ayar × 3 tohum = 6 eğitim
+  [1/6] shared L6_hidden32_lossmse s2  R²oos +0.33716  ep 118  (154 sn)
+  [2/6] shared L6_hidden32_lossmse s0  R²oos +0.33708  ep 129  (162 sn)
+  [3/6] shared L6_hidden32_lossmse s1  R²oos +0.33777  ep 135  (167 sn)
+  [4/6] shared L26_hidden32_lossmse s0  R²oos +0.33570  ep 84  (307 sn)
+  [5/6] shared L26_hidden32_lossmse s2  R²oos +0.33681  ep 93  (373 sn)
+  [6/6] shared L26_hidden32_lossmse s1  R²oos +0.33804  ep 187  (404 sn)
+[shared] en iyi ayar: L6_hidden32_lossmse  topluluk R²oos +0.33757
+[shared] final: L6_hidden32_lossmse × 5 tohum (deney)
+  [1/5] shared L6_hidden32_lossmse s3  R²oos +0.33654  ep 86  (103 sn)
+  [2/5] shared L6_hidden32_lossmse s4  R²oos +0.33597  ep 96  (109 sn)
+  [3/5] shared L6_hidden32_lossmse s2  R²oos +0.33716  ep 118  (120 sn)
+  [4/5] shared L6_hidden32_lossmse s0  R²oos +0.33708  ep 129  (123 sn)
+  [5/5] shared L6_hidden32_lossmse s1  R²oos +0.33777  ep 135  (125 sn)
+[shared] final topluluk R²oos +0.33724  yön 0.7188
+[shared] doğrulama R² +0.3372  HAR'a göre MSE -1.11% (DM p 0.101, 43/49 sektör)

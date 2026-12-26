@@ -1,0 +1,20 @@
+Çıktı klasörü: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/lstm_logrv
+[gvar] etki matrisi (doğrulama)…
+[imv] etki matrisi (doğrulama)…
+                               dogrulama_r2_egitim_ort  dogrulama_rmse  har_piyasaya_gore_mse  dm_p_har_piyasadan_iyi  har_piyasadan_iyi_sektor  kararlilik_spearman  kararli_kenar  \
+Eğitim ortalaması                               0.0000          1.1086                 0.4047                  1.0000                    0.0000                  NaN            NaN   
+HAR (kendi geçmişi)                             0.2770          0.9426                 0.0155                  0.9872                   11.0000                  NaN            NaN   
+HAR + piyasa ortalaması                         0.2881          0.9354                    NaN                     NaN                       NaN                  NaN            NaN   
+M3 LSTM-GVAR (log RV)                           0.1974          0.9932                 0.1274                  1.0000                    2.0000               0.4939        35.0000   
+M2 IMV-LSTM (log RV)                            0.2202          0.9790                 0.0954                  1.0000                    7.0000               0.5183        38.0000   
+M3 LSTM-GVAR (getiri, önceki)                      NaN             NaN                    NaN                     NaN                       NaN               0.3990        50.0000   
+M2 IMV-LSTM (getiri, önceki)                       NaN             NaN                    NaN                     NaN                       NaN               0.0232         0.0000   
+
+                               katki_saglayan_kenar  getiri_r2_oos_zeroya_gore  
+Eğitim ortalaması                               NaN                        NaN  
+HAR (kendi geçmişi)                             NaN                        NaN  
+HAR + piyasa ortalaması                         NaN                        NaN  
+M3 LSTM-GVAR (log RV)                        0.4915                        NaN  
+M2 IMV-LSTM (log RV)                         0.5391                        NaN  
+M3 LSTM-GVAR (getiri, önceki)                0.5004                     0.0003  
+M2 IMV-LSTM (getiri, önceki)                 0.5213                     0.0003  

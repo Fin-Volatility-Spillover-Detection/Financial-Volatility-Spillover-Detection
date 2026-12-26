@@ -1,0 +1,455 @@
+% Veri seti deneyi, 2. adım (CAPM artıkları, log RV): eğitim süreçleri, ilişki ağları ve kriz dönemleri.
+% Derleme: tectonic docs/raporlar/capm_deneyi_rapor.tex
+% Grafikler: python scripts/17_veri_deneyi_grafikler.py --veri capm
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{turkish}
+\usepackage[a4paper,margin=2cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.3em}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.25em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\newcommand{\fig}{../../results/veri_deneyi/figures/rapor_capm}
+\newcommand{\kutu}[1]{\fcolorbox{gray!40}{gray!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}}
+\newcommand{\iyi}[1]{\textbf{#1}}
+
+\begin{document}
+
+{\Large\bfseries Veri seti deneyi, 2. adım: CAPM artıklarında oynaklık yayılım ağı}\\[0.3em]
+{\small Salih Cengiz · Bitirme projesi, LSTM bölümü · 11 Aralık 2026}
+
+\vspace{0.6em}
+\kutu{\textbf{Özet.} Projenin sorusu: \emph{49 ABD sektörü arasında oynaklık nasıl yayılıyor; hangi sektördeki çalkantı,
+hangisine geçiyor?} Bu raporda 49 sektörün \textbf{CAPM artıklarıyla} (piyasa etkisi çıkarılmış), oynaklık (log RV) üzerinden
+6 LSTM modeli üç frekansta eğitildi (270 eğitim). Kurulum 1. adımla (ham veri) birebir aynı; tek fark veri.
+\begin{itemize}
+  \item \textbf{Piyasa etkisi çıkarılınca sektörler arası ağ kayboluyor.} M1 cLSTM'in grup-lasso'su haftalık ve 2 haftalık
+        frekansta sektörler arası bağlantıların \emph{tamamını} kapattı; model kendi başına ``diğer sektörlere bakmak işe
+        yaramıyor'' kararını verdi ve yalnızca kendi geçmişine bakan LSTM-own ile aynı sonuca indi.
+  \item \textbf{Doğrulamada HAR'ı anlamlı geçen tek model M5} (2 haftalık, \%1,9, $p=0{,}006$); ama M5 diğer sektörlere hiç
+        bakmıyor. Ağ kullanan modeller (M2, M3, M4) HAR'dan \%6--37 kötü.
+  \item \textbf{Ham veriyle karşılaştırma:} ham veride cLSTM'in HAR'a karşı \%3,3'lük kazancı vardı; CAPM'de yok. Bu, ham
+        verideki kazancın ortak piyasa etkisinden geldiğini doğruluyor. Oynaklığın tahmin edilebilir kısmı da azalıyor
+        (haftalık HAR $R^2$: \%27 $\to$ \%19).
+  \item \textbf{Krizler:} Covid'de haftalık 6 modelin 6'sı da HAR'ı anlamlı geçti (en iyisi M3, \%41). Kural tabanlı kriz
+        haftalarında M1, M5 ve LSTM-own HAR'dan \%4--5 iyi ($p<0{,}05$). 2022 faiz şokunda ağ kullanan modeller yine kötü.
+        SVB'de cLSTM dört finans sektörünün dördünde de HAR'dan iyi.
+\end{itemize}}
+
+\section{Deney düzeni}
+
+\textbf{Soru.} Hangi veri sürümü (ham / CAPM / FF3) ve hangi frekans en doğru oynaklık yayılım ağını veriyor?
+Bu rapor \textbf{2. adım: CAPM} sonuçlarını içeriyor. 1. adım (ham veri): \path{docs/raporlar/veri_deneyi_rapor.pdf}.
+
+\textbf{Veri: CAPM artıkları.} Her sektörün günlük getirisinden, piyasanın (Mkt$-$RF) etkisi kayan pencereli bir regresyonla
+çıkarıldı: $\varepsilon_{i,d} = (r_{i,d} - RF_d) - (\alpha_i + \beta_i \cdot (Mkt_d - RF_d))$. $\alpha$ ve $\beta$ yalnızca geçmiş
+252 günden tahmin edildi (geleceği görme yok). Hesap, ekibin veri betiğindekiyle aynı (\path{scripts/18_capm_artiklari.py};
+\path{00_build_processed_data.py --capm} ile birebir). Sektörler arası ortalama korelasyon ham veride 0,536, CAPM artıklarında 0,059
+(haftalık): ortak piyasa hareketi büyük ölçüde çıkmış durumda.
+
+\textbf{Tahmin edilen şey: oynaklık (log RV)}, CAPM artıklarından hesaplanıyor:
+\[ \text{logRV}_{i,t} = \log\Big(\sum_{d \in t} \varepsilon_{i,d}^2 \cdot \tfrac{n_{\text{medyan}}}{n_t}\Big) \]
+Yani her sektörün \textbf{piyasadan bağımsız} oynaklığı. Model, son $L$ dönemin 49 sektör log RV'sini görüp bir sonraki dönemi
+tahmin eder; sonra modelden 49×49 etki matrisi çıkarılır. Günlük frekans yok (gün içi veri gerekir).
+
+\textbf{Zaman ayrımı ve kriz dönemleri} 1. adımla aynı (bu deneye özel, jüri önerisiyle):
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Bölüm & Dönem & Kullanım \\
+\midrule
+Eğitim & 1985 -- 2015 & model öğrenir; HAR, ölçekleme ve ortalama da yalnızca buradan \\
+Doğrulama & 2016 -- 2019 & ayar seçimi, erken durdurma, \textbf{veri seti seçimi} \\
+Test & 2020 -- Eylül 2026 & tek seferlik değerlendirme; kriz dönemleri ayrıca \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{llcX}
+\toprule
+Kriz & Dönem & Hafta & Açıklama \\
+\midrule
+Covid 2020 & 20.02.2020 -- 30.04.2020 & 10 & pandemi çöküşü \\
+Faiz şoku 2022 & 03.01.2022 -- 14.10.2022 & 41 & enflasyon ve hızlı faiz artışı, ayı piyasası \\
+SVB / banka krizi 2023 & 08.03.2023 -- 05.05.2023 & 9 & Silicon Valley Bank ve bölgesel banka batışları \\
+Tarife şoku 2025 & 02.04.2025 -- 16.05.2025 & 7 & ABD gümrük tarifesi açıklamaları \\
+Kural tabanlı & test boyunca & 57 & piyasa oynaklığı eğitimin en yüksek \%10'unda olan haftalar \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Modeller.}
+\begin{itemize}
+  \item \textbf{M1 cLSTM + grup-lasso:} her sektör için ayrı bir LSTM; zayıf sektörler arası bağlantıları tam sıfıra çeker.
+  \item \textbf{M2 IMV-LSTM:} her sektörü ayrı kodlar, dikkat (attention) ile hangi sektöre bakacağını seçer.
+  \item \textbf{M3 LSTM-GVAR:} LSTM'in piyasa durumuna göre ürettiği, zamanla değişen VAR katsayıları.
+  \item \textbf{M4 Düz LSTM:} 49 sektörü birlikte okuyan tek LSTM.
+  \item \textbf{M5 Paylaşımlı LSTM} ve \textbf{LSTM-own:} her sektör \emph{yalnızca kendi geçmişini} görür; ``diğer sektörlere
+        bakmak işe yarıyor mu?'' sorusunun karşılaştırma ölçütü.
+\end{itemize}
+
+\textbf{Ölçütler.} Ana amaç ağı bulmak; tahmin başarısı, ağa güvenmenin ön koşulu.
+\begin{itemize}
+  \item \textbf{HAR:} sektörün kendi log RV'sinin son dönemi, kısa ve uzun ortalamaları (haftalık 1/4/13 hafta).
+  \item \textbf{HAR + piyasa:} HAR'a geçen dönemin 49 sektör ortalaması eklenir. CAPM'de bu ortalama, sektörlerin
+        \emph{piyasadan bağımsız} oynaklıklarının ortalaması (artıklarda kalan ortak oynaklık).
+  \item \textbf{DM testi:} fark şans eseri mi? $p<0{,}05$ ise anlamlı.
+  \item \textbf{Kararlılık:} 5 tohumun etki matrisleri arası Spearman. \textbf{Katkı oranı:} bulunan ilişkilerden silindiğinde
+        tahmini kötüleştirenlerin oranı (\%50 = rastgele).
+\end{itemize}
+
+\textbf{Protokol} 1. adımla aynı: küçük ayar ızgarası, ızgarada 3 tohum, seçilen ayarla 5 tohum, en fazla 200 epoch,
+kayıp MSE. Her model ayrı süreçte, hızlıdan yavaşa sırayla. Toplam süre yaklaşık 5 saat; en uzunlar haftalık cLSTM (98 dk),
+M5 (84 dk) ve LSTM-own (52 dk). CAPM verisinde modeller ham veriye göre çok daha geç yakınsadı.
+
+\section{Ham veriyle karşılaştırma: piyasa çıkınca ne değişti?}
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Ham veri (1. adım)} & \multicolumn{2}{c}{CAPM (2. adım)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Haftalık, doğrulama & $R^2$ & HAR'a göre & $R^2$ & HAR'a göre \\
+\midrule
+HAR & \%27,1 & -- & \%19,0 & -- \\
+HAR + piyasa & \%29,4 & $-$\%3,2 ($p<0{,}001$) & \%20,2 & $-$\%1,5 ($p=0{,}047$) \\
+M1 cLSTM & \%29,4 & \iyi{$-$\%3,3 ($p<0{,}001$)} & \%18,9 & +\%0,1 ($p=0{,}61$) \\
+M5 Paylaşımlı & \%27,6 & $-$\%0,7 & \%19,5 & $-$\%0,6 ($p=0{,}07$) \\
+LSTM-own & \%27,2 & $-$\%0,3 & \%18,8 & +\%0,2 \\
+cLSTM kararlı kenar sayısı & \multicolumn{2}{c}{80} & \multicolumn{2}{c}{\iyi{0}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{Tahmin edilebilirlik düştü:} piyasa etkisi oynaklığın kalıcı ve tahmin edilebilir kısmının önemli bir payını
+        taşıyordu (HAR $R^2$ \%27 $\to$ \%19).
+  \item \textbf{cLSTM'in kazancı kayboldu:} ham veride HAR'ı geçiren bilgi, sektörlerin ortak piyasa oynaklığıydı. CAPM bunu
+        çıkardığında cLSTM'in diğer sektörlerden alacağı bilgi kalmadı.
+  \item \textbf{``HAR + piyasa'' hâlâ HAR'ı geçiyor:} artıklarda bile sektörlerin oynaklığında küçük bir ortak bileşen kalıyor;
+        ama LSTM'ler bunu HAR + piyasa kadar iyi kullanamıyor.
+\end{itemize}
+
+\section{Eğitim süreci: her epoch'ta öğrenme nasıl değişiyor?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kayip_haftalik.png}
+\caption{Haftalık CAPM log RV, 6 model, 5 tohum: eğitim (gri) ve doğrulama (renkli) hatası. 2 haftalık ve aylık: Ek~A.}
+\label{fig:kayip}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{M1 cLSTM, M5 ve LSTM-own düzgün ve uzun öğreniyor} (100--200 epoch); tohumlar neredeyse aynı yolu izliyor.
+        M1 ile LSTM-own'un eğrileri üst üste: bağlantılar kapandıktan sonra iki model aynı şeyi öğreniyor.
+  \item \textbf{M3 LSTM-GVAR ve M4 Düz LSTM yine hızla aşırı öğreniyor:} doğrulama hatası ilk epoch'lardan sonra yükseliyor.
+        M3'te en iyi epoch neredeyse hep ilk birkaç epoch.
+  \item \textbf{M2 IMV-LSTM yavaş öğreniyor} ve 200 epoch'ta hâlâ HAR'ın çok altında.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{\fig/ogrenme_r2_haftalik.png}
+\caption{Haftalık: epoch başına doğrulama $R^2$ (5 tohum ortalaması, ölçeklenmiş uzayda). Kesikli çizgi HAR, noktalı HAR + piyasa.}
+\end{figure}
+
+M5 yaklaşık 15. epoch'ta, M1 ve LSTM-own yaklaşık 30. epoch'ta HAR'ı geçiyor; hiçbiri HAR + piyasa çizgisine ulaşmıyor.
+Sektörler arası ilişki kullanan M2, M3 ve M4, HAR'ın çok altında kalıyor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{\fig/clstm_seyreklesme.png}
+\caption{M1 cLSTM: grup-lasso CAPM verisinde sektörler arası bağlantıların neredeyse hepsini kapatıyor. Haftalıkta 10., 2 haftalıkta
+15., aylıkta yaklaşık 60. epoch'ta açık bağlantı kalmıyor (2352'den ortalama 0--2). Ham veride haftalıkta 1962 bağlantı açık kalmıştı.}
+\end{figure}
+
+\textbf{Bu grafik raporun ana bulgusu.} Grup-lasso, bir bağlantıyı ancak tahmine katkısı cezasından büyükse açık tutar. CAPM'de
+hiçbir sektörler arası bağlantı bu eşiği geçemedi: piyasadan bağımsız oynaklıkta, bir sektörün geçen haftası diğerinin gelecek
+haftasını tahmin etmeye yetecek kadar bilgi taşımıyor.
+
+\section{Doğrulama sonuçları (2016--2019)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/karsilastirma_dogrulama.png}
+\caption{Her model ve frekans için HAR'a göre hata değişimi. Negatif = HAR'dan iyi, * = anlamlı ($p<0{,}05$).}
+\end{figure}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccccc}
+\toprule
+ & & & \multicolumn{2}{c}{HAR'a göre} & HAR + piyasa'ya göre & \multicolumn{2}{c}{Ağ} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}
+Frekans & Model & $R^2$ & hata & DM $p$ (iyi sektör) & hata (DM $p$) & kararlılık & kararlı kenar \\
+\midrule
+Haftalık & HAR & \%19,0 & -- & -- & +\%1,5 & -- & -- \\
+ & HAR + piyasa & \%20,2 & $-$\%1,5 & 0,047 (36/49) & -- & -- & -- \\
+ & M5 Paylaşımlı & \%19,5 & $-$\%0,6 & 0,07 (40/49) & +\%0,9 & -- & -- \\
+ & M1 cLSTM & \%18,9 & +\%0,1 & 0,61 (37/49) & +\%1,6 & -- & 0 \\
+ & LSTM-own & \%18,8 & +\%0,2 & 0,67 (38/49) & +\%1,7 & -- & -- \\
+ & M2 IMV-LSTM & \%13,8 & +\%6,4 & 1,00 (21/49) & +\%8,0 & 0,56 & 37 \\
+ & M4 Düz LSTM & \%13,6 & +\%6,6 & 1,00 (18/49) & +\%8,2 & 0,71 & 66 \\
+ & M3 LSTM-GVAR & \%11,7 & +\%9,0 & 1,00 (15/49) & +\%10,6 & 0,68 & 51 \\
+\midrule
+2 haftalık & HAR & \%23,2 & -- & -- & +\%1,0 & -- & -- \\
+ & HAR + piyasa & \%23,9 & $-$\%1,0 & 0,20 (33/49) & -- & -- & -- \\
+ & \iyi{M5 Paylaşımlı} & \iyi{\%24,7} & \iyi{$-$\%1,9} & \iyi{0,006 (42/49)} & $-$\%1,0 (0,24) & -- & -- \\
+ & LSTM-own & \%24,1 & $-$\%1,1 & 0,09 (38/49) & $-$\%0,2 (0,46) & -- & -- \\
+ & M1 cLSTM & \%24,0 & $-$\%1,0 & 0,17 (37/49) & 0,0 (0,49) & -- & 0 \\
+ & M4 / M2 / M3 & \%14--15 & +\%10,3 -- +\%12,1 & 1,00 & +\%11 -- +\%13 & 0,45--0,65 & 30--43 \\
+\midrule
+Aylık & HAR & \%32,8 & -- & -- & $-$\%0,1 & -- & -- \\
+ & HAR + piyasa & \%32,7 & +\%0,1 & 0,52 (32/49) & -- & -- & -- \\
+ & M5 Paylaşımlı & \%31,4 & +\%2,0 & 0,98 (14/49) & +\%1,9 & -- & -- \\
+ & M1 cLSTM & \%31,2 & +\%2,4 & 0,98 (19/49) & +\%2,3 & 0,61 & 1 \\
+ & LSTM-own & \%30,9 & +\%2,7 & 0,99 (18/49) & +\%2,7 & -- & -- \\
+ & M3 / M4 / M2 & \%8--17 & +\%23 -- +\%37 & 1,00 & +\%23 -- +\%37 & 0,27--0,62 & 0--55 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Okuma.} CAPM'de HAR'ı anlamlı biçimde geçen tek model 2 haftalık M5; o da diğer sektörlere bakmıyor (kazancı, LSTM'in
+sektörün kendi geçmişini HAR'dan biraz daha iyi kullanmasından). Sektörler arası ilişki kullanan modellerin hepsi HAR'dan kötü.
+\textbf{CAPM'de ağ için seçilebilecek bir model yok:} ön koşulu (HAR'ı geçmek) sağlayan ve aynı zamanda ağı olan bir model çıkmadı.
+
+\section{Bulunan ilişki ağları}
+
+cLSTM haftalık ve 2 haftalıkta hiç kararlı bağlantı bırakmadığı için (aylıkta tek bağlantı: Oil $\to$ Txtls), ağ grafiklerinde
+sabit bir kural uygulandı: \textbf{kararlı bağlantısı olan modeller arasında doğrulamada HAR'a en yakın olan}. Bu modeller
+haftalıkta M2 IMV-LSTM, 2 haftalıkta M4 Düz LSTM. İkisi de HAR'dan kötü olduğu için bu ağlar \textbf{yayılımın kanıtı değil},
+yalnızca bu modellerin neyi öğrendiğinin betimlemesi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth]{\fig/ag_grup_haftalik.png}
+\caption{Haftalık M2 IMV-LSTM, doğrulama: 37 kararlı ilişki (cLSTM'de kararlı ilişki yok). 2 haftalık (M4) ve aylık (M1): Ek~B.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Util (elektrik, su, gaz) baskın yayıcı:} Util $\to$ Steel, Coal, FabPr, Cnstr, Mach, Chems, Fin, Rtail.
+        Aynı desen, eski ayrımla yapılan FF3 log RV denemesinde de IMV'de görülmüştü.
+  \item \textbf{Boxes ve Toys} de çok sayıda sektöre ok veriyor; bunların ekonomik açıklaması zayıf.
+  \item İlişkilerin çoğu pozitif; 2 haftalık M4 ağında RlEst'ten çıkan birkaç negatif ilişki var.
+\end{itemize}
+
+\subsection*{Mantıklı ilişki ağları}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{\fig/grup_ici_oran.png}
+\caption{En güçlü ilişkilerden aynı sektör grubu içinde olanların oranı; kesikli çizgi rastgele beklenen (\%13,6). $p$: binom testi.}
+\end{figure}
+
+Haftalık IMV ağında 37 ilişkinin 11'i (\%30) aynı grup içinde ve bu rastgeleden \textbf{anlamlı yüksek} ($p = 0{,}008$).
+2 haftalık M4 ağında \%16, anlamlı değil. Ekonomik olarak açıklanabilen ilişkiler:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+İlişki & Olası ekonomik açıklama \\
+\midrule
+Util $\leftrightarrow$ Coal, Oil $\to$ Coal & Enerji: kömür elektrik üretiminin girdisi; enerji fiyatları birlikte hareket eder. \\
+Util $\to$ Steel, FabPr, Cnstr, Mach & Enerji yoğun ağır sanayi: elektrik maliyeti çelik, metal ürünleri ve makineyi etkiler. \\
+Oil $\to$ Trans & Yakıt maliyeti taşımacılığı doğrudan etkiler (haftalık ve 2 haftalık ağların ikisinde de var). \\
+Telcm $\to$ Chips, Hardw & Teknoloji: telekom yatırımları çip ve donanım talebini belirler. \\
+Banks $\to$ RlEst, Insur $\to$ Banks & Finans: kredi koşulları gayrimenkulü, sigorta ve banka bilançoları birbirini etkiler. \\
+Drugs $\to$ Hlth, MedEq $\to$ Drugs & Sağlık sektörü içi (ham veride de vardı). \\
+Boxes $\to$ Chems & Ambalaj ve kimya: ortak hammadde. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{İki frekansta birden çıkan ilişkiler:} Util $\to$ Steel, Util $\to$ Coal, Oil $\to$ Trans, Banks $\to$ Agric,
+Drugs $\to$ Food, Drugs $\to$ Softw. İlk üçü mantıklı, son üçünün açıklaması zor.
+\textbf{Ham veriyle ortak tek güçlü desen} sağlık (Drugs $\to$ Hlth) ve Banks $\to$ RlEst; ham verideki Aero--Guns--Trans ve
+Steel--Autos zincirleri CAPM'de kayboluyor. Bu da ham verideki o ilişkilerin bir kısmının ortak piyasa etkisi olduğunu gösteriyor.
+
+\section{Kriz dönemleri (test 2020--2026, haftalık)}
+
+Bu bölümdeki bütün sonuçlar \textbf{test} döneminden ve yalnızca betimleyici; model seçimi doğrulamaya göre yapıldı.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kriz_zaman_serisi.png}
+\caption{Test dönemi boyunca 49 sektörün ortalama CAPM log RV'si (gerçekleşen) ve tahminler. Turuncu alanlar kriz dönemleri.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kriz_yakin.png}
+\caption{Covid, 2022 faiz şoku ve SVB krizine yakından bakış (her krizin 8 hafta öncesi ve sonrasıyla).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kriz_performans.png}
+\caption{Haftalık modellerin kriz dönemlerinde HAR'a göre hata değişimi (negatif = HAR'dan iyi).}
+\end{figure}
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+HAR'a göre hata (DM $p$) & Bütün test & Kriz haftaları & Covid 2020 & Faiz şoku 2022 & SVB 2023 \\
+ & 352 hafta & 57 hafta & 10 hafta & 41 hafta & 9 hafta \\
+\midrule
+HAR + piyasa & $-$\%2,6 (0,03) & $-$\%14,4 (0,006) & $-$\%30,7 (0,006) & $-$\%0,4 (0,41) & +\%3,4 \\
+M1 cLSTM & $-$\%0,4 (0,12) & \iyi{$-$\%3,9 (0,001)} & \iyi{$-$\%7,1 ($<$0,001)} & +\%1,8 (0,99) & $-$\%1,6 \\
+M3 LSTM-GVAR & +\%15,6 (1,00) & $-$\%4,1 (0,33) & \iyi{$-$\%41,0 (0,02)} & +\%20,8 (1,00) & +\%20,3 \\
+M4 Düz LSTM & +\%17,3 (1,00) & $-$\%1,4 (0,42) & \iyi{$-$\%30,5 (0,01)} & +\%16,6 (1,00) & +\%20,0 \\
+M2 IMV-LSTM & +\%14,7 (1,00) & +\%3,0 (0,74) & \iyi{$-$\%19,7 (0,01)} & +\%14,8 (1,00) & +\%16,2 \\
+M5 Paylaşımlı & \iyi{$-$\%1,3 (0,007)} & \iyi{$-$\%4,6 (0,02)} & \iyi{$-$\%11,1 (0,004)} & +\%1,1 (0,90) & $-$\%1,6 \\
+LSTM-own & $-$\%0,6 (0,08) & \iyi{$-$\%4,5 (0,001)} & \iyi{$-$\%8,3 ($<$0,001)} & +\%1,7 (0,99) & $-$\%1,7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small SVB'de 9 hafta DM testi için çok az; yalnızca değişim veriliyor. Tarife şoku 2025 (7 hafta): M1, M5 ve LSTM-own HAR
+düzeyinde (0 -- +\%2), M2--M4 \%35--39 kötü, HAR + piyasa \%5 kötü. 2 haftalık ve aylık frekansta krizlerde anlamlı sonuç yok
+(5 ve 3 Covid gözlemi).}
+
+\subsection*{Covid 2020: herkes HAR'dan iyi, en iyisi yine M3}
+CAPM artıklarında bile Covid'de oynaklık bütün sektörlerde aynı anda fırladı. 6 modelin 6'sı da HAR'ı anlamlı biçimde geçti.
+M3 LSTM-GVAR \%41 ile en iyisi (ham veride \%46); HAR + piyasa'ya göre de \%15 iyi ama bu fark anlamlı değil ($p = 0{,}11$).
+Kendi geçmişine bakan modellerin kazancı ham veriye göre daha küçük (\%7--11; ham veride \%20--26): piyasa etkisi çıkarılınca
+LSTM'lerin hızlı uyum avantajı azalıyor.
+
+\subsection*{Kural tabanlı kriz haftaları: küçük ama tutarlı kazanç}
+Test boyunca piyasa oynaklığının çok yüksek olduğu 57 haftada M1, M5 ve LSTM-own HAR'dan \%4--5 iyi ve fark \textbf{anlamlı}
+($p = 0{,}001$--$0{,}02$; ham veride sınırdaydı). M5, bütün testte de HAR'ı anlamlı geçiyor (\%1,3, $p = 0{,}007$). Kazanç sektörler
+arası ağdan değil: üç model de (bağlantıları kapanmış M1 dahil) yalnızca kendi geçmişine bakıyor.
+
+\subsection*{Faiz şoku 2022: ağ kullanan modeller yine yanılıyor}
+Ağ kullanan modeller (M2--M4) HAR'dan \%15--21 kötü; kendi geçmişine bakan modeller HAR düzeyinde (+\%1--2). Ham verideki desen
+aynen tekrarlanıyor: eğitimde öğrenilen sektörler arası ilişkiler bu uzun ve ayrışan rejimde geçerli değil.
+
+\subsection*{SVB 2023: finans sektörlerinde cLSTM HAR'dan iyi}
+Dört finans sektöründe M1 cLSTM'in HAR'a göre hatası: Banks $-$\%4,7, Insur $-$\%7,3, RlEst $-$\%3,6, Fin $-$\%0,3. Ham veride
+Banks'te \%10,7 kötüydü. HAR + piyasa ise Insur'da \%28 kötü: krizde sektörlerin ortalamasına bakmak, finans sektörünün kendine
+özgü sıçramasını kaçırıyor. Bu, piyasa etkisi çıkarılmış verinin sektöre özgü krizleri daha iyi izlediğine işaret ediyor; ama
+9 haftalık bir örnek.
+
+\subsection*{Kriz sırasında ağ nasıl değişiyor?}
+Haftalık M2 IMV-LSTM'in ağı kriz haftalarının girdileriyle yeniden yorumlandı. Ham verideki cLSTM'den farklı olarak bu modelin ağı
+krizde \textbf{yapı değiştiriyor}: Covid ve SVB haftalarında \textbf{Insur} (sigorta) baskın yayıcı olarak çıkıyor
+(Insur $\to$ Banks, Fin, Util, BldMt, Books, ...); 2022'de ise \textbf{Telcm ve Softw} (teknoloji) öne çıkıyor
+(Telcm $\to$ Chips, Hardw; Softw $\to$ Beer, Soda). 2022'deki teknoloji hisselerindeki sert düşüşle ve SVB'deki finans krizinin
+yapısıyla uyumlu bir tablo; ancak bu model doğrulamada HAR'dan kötü olduğu için betimleyici olarak okunmalı. Grafikler: Ek~C.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{\fig/kriz_yayilim_gucu.png}
+\caption{M2 IMV-LSTM (haftalık): sektör başına toplam yayılım gücü. SVB'de \%8 artıyor, Covid'de \%13 azalıyor, 2022'de değişmiyor.}
+\end{figure}
+
+\section{Sonuç ve sonraki adımlar}
+
+\begin{itemize}
+  \item \textbf{Piyasa etkisi çıkarılınca sektörden sektöre oynaklık yayılımı ölçülemiyor.} cLSTM'in grup-lasso'su bağlantıları
+        tamamen kapattı; ağ kullanan diğer modeller HAR'dan kötü. Ham verideki ağ büyük ölçüde ortak piyasa etkisiydi.
+  \item \textbf{Ham veri ile CAPM birlikte okunduğunda:} haftalık oynaklıkta ``yayılım'' var, ama sektörden sektöre değil,
+        piyasa genelindeki oynaklık üzerinden. Bu, projenin raporlanabilir ana bulgularından biri.
+  \item \textbf{Krizlerde HAR'ı geçmek mümkün:} Covid'de bütün modeller, kural tabanlı kriz haftalarında kendi geçmişine bakan
+        LSTM'ler HAR'ı anlamlı geçiyor. Kazanç ağdan değil, LSTM'in doğrusal olmayan hızlı uyumundan.
+  \item \textbf{Veri seti seçimi (doğrulamaya göre):} ağ açısından ham veri, CAPM'den açıkça daha iyi (ham'da cLSTM HAR'ı geçiyor
+        ve kararlı bir ağ buluyor; CAPM'de ağ yok).
+  \item \textbf{Sıradaki adım:} 4. adım FF3 artıkları (aylık, 2 haftalık, haftalık; log RV). CAPM'e çok yakın olduğu için benzer
+        sonuç bekleniyor. Ayrıca kriz bulgusunu güçlendirmek için geçmiş krizlerde (1987, 2000--02, 2008, 2011) kayan
+        değerlendirme önerildi.
+\end{itemize}
+
+\section{Çıktıların yeri}
+
+Bütün çıktılar \path{results/veri_deneyi/} altında. \textbf{Dikkat:} \path{results/} klasörü git'e eklenmiyor (şu an 316 MB);
+yalnızca bu bilgisayarda. Yedeklenmesi önerilir. Her şey betiklerle yeniden üretilebilir (aynı tohumlarla).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.47\linewidth}X}
+\toprule
+Yer & İçerik \\
+\midrule
+\path{scripts/18_capm_artiklari.py} & CAPM artıklarını ve betalarını üretir (yalnızca yeni dosyalar). \\
+\path{data/processed/artik_capm_<frekans>_1985.csv} & CAPM artıkları (günlük, haftalık, 2 haftalık, aylık). Git'te henüz takip edilmiyor. \\
+\path{data/processed/beta_capm_<frekans>_1985.csv} & Kayan pencere piyasa betaları (\path{<sektör>_mkt}). \\
+\path{scripts/16_veri_deneyi.py}, \path{16_veri_deneyi_sira.py} & Eğitim, değerlendirme ve sıra yöneticisi (1. adımla aynı). \\
+\path{scripts/17_veri_deneyi_grafikler.py --veri capm} & Bu raporun grafikleri ve sayıları. \\
+\midrule
+\path{results/veri_deneyi/karsilastirma.csv} & Bütün veri sürümleri × frekanslar × modeller × bölümler: bütün ölçütler. \\
+\path{results/veri_deneyi/rapor_sayilar_capm.json} & Bu rapordaki sayılar, ağ kenar listeleri, kriz ağları. \\
+\path{results/veri_deneyi/figures/rapor_capm/} & Bu rapordaki grafikler (PNG ve PDF). \\
+\path{results/veri_deneyi/logs/capm_*.log}, \path{sira_capm*.log} & Her eğitim sürecinin konsol çıktısı ve süreleri. \\
+\midrule
+\path{results/veri_deneyi/capm_logrv_<frekans>/} & Bir veri birleşimi, ör. \path{capm_logrv_haftalik}. \\
+\quad \path{olcutler.csv} & O birleşimdeki modeller ve ölçütler (doğrulama, test, krizler). \\
+\quad \path{runs/<model>/{grid,final}/<ayar>_s<tohum>/} & \path{config.json} (bütün ayarlar, ayrım, veri dosyası, git commit), \path{epochs.csv} (her epoch: eğitim/doğrulama MSE ve $R^2$, açık kenar sayısı, süre), \path{summary.json}, \path{model.pt}. \\
+\quad \path{final/<model>/} & \path{grid_results.csv}, \path{best_hp.json}, \path{final_summary.json}, \path{final_val_predictions.csv}, \path{final_test_predictions.csv}, \path{final_val_per_sector.csv}. \\
+\quad \path{final/<model>/etki_val/} & 49×49 matrisler: \path{etki.csv}, \path{buyukluk.csv}, \path{asimetri.csv}, \path{ablasyon.csv}, \path{kararli_kenar.csv}, \path{ozet.json}. \\
+\quad \path{figures/<model>/} & Model başına etki ısı haritası, ablasyon, ağ, kayıp eğrisi. \\
+\midrule
+\path{results/veri_deneyi/ham_logrv_<frekans>/} & 1. adım (ham veri), \path{docs/raporlar/veri_deneyi_rapor.pdf}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\appendix
+\section*{Ek A: 2 haftalık ve aylık eğitim süreçleri}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kayip_2haftalik.png}
+\includegraphics[width=0.8\linewidth]{\fig/ogrenme_r2_2haftalik.png}
+\caption{2 haftalık CAPM log RV: eğitim/doğrulama hatası ve epoch başına doğrulama $R^2$.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kayip_aylik.png}
+\includegraphics[width=0.8\linewidth]{\fig/ogrenme_r2_aylik.png}
+\caption{Aylık CAPM log RV: eğitim/doğrulama hatası ve epoch başına doğrulama $R^2$. Doğrulamada yalnızca 48 ay var.}
+\end{figure}
+
+\section*{Ek B: 2 haftalık ve aylık ağlar}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{\fig/ag_grup_2haftalik.png}
+\caption{2 haftalık M4 Düz LSTM, doğrulama: 32 kararlı ilişki (cLSTM'de kararlı ilişki yok; M4, kararlı ilişkisi olan modeller
+arasında doğrulamada HAR'a en yakın olan).}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{\fig/ag_grup_aylik.png}
+\caption{Aylık M1 cLSTM, doğrulama: tek kararlı ilişki (Oil $\to$ Txtls).}
+\end{figure}
+
+\section*{Ek C: Kriz dönemlerinde ağ (haftalık M2 IMV-LSTM)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{\fig/ag_kriz_covid_2020.png}
+\caption{Covid 2020 haftalarının girdileriyle: en güçlü 25 kararlı ilişki. Insur baskın yayıcı.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{\fig/ag_kriz_faiz_2022.png}
+\caption{2022 faiz şoku haftalarının girdileriyle. Telcm ve Softw (teknoloji) öne çıkıyor.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{\fig/ag_kriz_svb_2023.png}
+\caption{SVB 2023 haftalarının girdileriyle. Insur $\to$ Banks, Fin: finans sektörü içi yayılım görünüyor.}
+\end{figure}
+
+\end{document}

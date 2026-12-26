@@ -1,0 +1,7 @@
+{
+  "secilen": "gvar",
+  "secilen_ad": "M3 LSTM-GVAR",
+  "gerekce": "Test öncesi kullanıcı kararı (29 Kasım 2026): öncelik gerçek ilişkileri yakalamaya en yakın model. M3 sentetikte AUROC/işaret/asimetri 1,00 ve gerçek veride en kararlı ağ (Spearman 0,40). M5'i doğrulamada geçemediği için ön koşul esnetildi (kararlar.md 20c).",
+  "kural": "uygun = doğrulama R²_oos > 0 (Zero'yu geçer) VE > M5 paylaşımlı LSTM VE sentetik veride kenar AUROC ≥ 0,7 (bilinen ağı bulabiliyor); uygunlar arasında puan = 0,5·kararlılık (tohumlar arası Spearman) + 0,5·sentetik kenar AUROC; puanlar 0,01 içindeyse doğrulama R²_oos yüksek olan",
+  "kural_secimi": "plain"
+}

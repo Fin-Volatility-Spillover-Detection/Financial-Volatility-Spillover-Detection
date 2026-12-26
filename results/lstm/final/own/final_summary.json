@@ -1,0 +1,53 @@
+{
+  "model": "own",
+  "ayarlar": {
+    "L": 52,
+    "hidden": 16,
+    "lam": 4.0,
+    "cross_init": 0.1,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "real",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 1.9219383810926953,
+    "r2_oos": 0.0011788377630144176,
+    "yon_isabeti": 0.5046296296296297
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.0008337128163344865,
+    0.00015405036278881568,
+    0.0011431607104136488,
+    0.0006540557560226201,
+    0.0005300973577341273,
+    0.00041364016360956324,
+    0.0005730721137088279,
+    -0.0005423207774988281,
+    -5.642000406091974e-05,
+    0.0005021937625594441
+  ],
+  "run_dirs": [
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s0",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s1",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s2",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s3",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s4",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s5",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s6",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s7",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s8",
+    "results/lstm/runs/own/final/L52_cross_init0.1_hidden16_lam4.0_lossmse_s9"
+  ]
+}

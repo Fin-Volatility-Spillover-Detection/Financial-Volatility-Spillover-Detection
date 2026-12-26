@@ -1,0 +1,13 @@
+{
+  "ayarlar": {
+    "L": 6,
+    "rnn_units": 32,
+    "emb": 10,
+    "cheb_k": 2,
+    "num_layers": 2,
+    "directed": true,
+    "loss": "mse"
+  },
+  "secim": "3 tohum topluluğunun doğrulama R²_oos'u",
+  "dogrulama_r2_oos": 0.3522255155129058
+}

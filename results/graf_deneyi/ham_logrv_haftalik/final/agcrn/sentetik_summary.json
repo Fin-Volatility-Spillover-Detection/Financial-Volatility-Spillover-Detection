@@ -1,0 +1,34 @@
+{
+  "model": "agcrn",
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "emb": 10,
+    "cheb_k": 2,
+    "num_layers": 2,
+    "directed": true,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "sentetik",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.3699249541541945,
+    "r2_oos": 0.003057106677762045,
+    "yon_isabeti": 0.5245290423861853
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.0006821582262644954,
+    0.0005589760268706057,
+    -0.0020574290590078537
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_haftalik/runs/agcrn/sentetik/L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32_s0",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/agcrn/sentetik/L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32_s1",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/agcrn/sentetik/L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32_s2"
+  ]
+}

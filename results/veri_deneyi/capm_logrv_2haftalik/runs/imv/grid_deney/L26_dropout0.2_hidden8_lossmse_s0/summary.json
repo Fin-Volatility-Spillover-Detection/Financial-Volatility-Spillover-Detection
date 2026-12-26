@@ -1,0 +1,21 @@
+{
+  "en_iyi_epoch": 21,
+  "son_epoch": 51,
+  "erken_durdu": true,
+  "egitim": {
+    "rmse": 0.82107398551633,
+    "r2_oos": 0.30309288401301226,
+    "yon_isabeti": 0.6822008496885344,
+    "loss": 0.6988899111747742
+  },
+  "dogrulama": {
+    "rmse": 0.8534525833311561,
+    "r2_oos": 0.03731952187370058,
+    "yon_isabeti": 0.570839874411303,
+    "loss": 0.7599828243255615
+  },
+  "etkin_kenar": null,
+  "parametre_sayisi": 20313,
+  "sure_sn": 51.7,
+  "bitis": "2026-12-10T22:28:36"
+}

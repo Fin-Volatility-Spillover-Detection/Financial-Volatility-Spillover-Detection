@@ -1,0 +1,53 @@
+{
+  "model": "gts_p",
+  "ayarlar": {
+    "L": 26,
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "real",
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "veri": "deney",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.9271236346973253,
+    "r2_oos": 0.30440733543315535,
+    "yon_isabeti": 0.7116365777080063
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.3021880015940025,
+    0.3049903728139717,
+    0.3038867276099878,
+    0.3007978608556725,
+    0.3028697878881864,
+    0.3036957159958813,
+    0.299752964297327,
+    0.3002927211751164,
+    0.30196261935229973,
+    0.30344881381109834
+  ],
+  "run_dirs": [
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s0",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s1",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s2",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s3",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s4",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s5",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s6",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s7",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s8",
+    "results/graf_piyasa/ham_logrv_haftalik/runs/gts_p/final/L26_featsreal_lossmse_rnn_units32_temperature0.3_s9"
+  ]
+}

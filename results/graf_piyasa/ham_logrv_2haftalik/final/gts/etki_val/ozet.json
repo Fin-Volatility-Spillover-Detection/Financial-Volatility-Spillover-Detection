@@ -1,0 +1,26 @@
+{
+  "model": "gts",
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "real",
+    "loss": "mse"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.5028129590549023,
+    "jaccard_top": 0.12316029926447387,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 5,
+  "katki_saglayan_kenar": 0.7738095238095238,
+  "native_ad": "kenar olasılığı (j→i)",
+  "kararlilik_native": {
+    "spearman": 0.20994388854644197,
+    "jaccard_top": 0.0585303874251604,
+    "k_top": 118,
+    "n_tohum": 10
+  }
+}

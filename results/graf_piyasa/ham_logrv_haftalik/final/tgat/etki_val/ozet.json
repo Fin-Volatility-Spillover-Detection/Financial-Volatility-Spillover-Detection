@@ -1,0 +1,25 @@
+{
+  "model": "tgat",
+  "ayarlar": {
+    "L": 26,
+    "hidden": 32,
+    "heads": 2,
+    "loss": "mse"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.6997256611020664,
+    "jaccard_top": 0.6842919723033387,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 102,
+  "katki_saglayan_kenar": 0.6258503401360545,
+  "native_ad": "dikkat ağırlığı α_ij (j→i)",
+  "kararlilik_native": {
+    "spearman": 0.955811748628602,
+    "jaccard_top": 0.5698311489670667,
+    "k_top": 118,
+    "n_tohum": 10
+  }
+}

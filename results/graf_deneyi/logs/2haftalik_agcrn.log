@@ -1,0 +1,15 @@
+=== G2 AGCRN · ham logrv 2haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_2haftalik
+[agcrn] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] agcrn L6_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 s1  R²oos +0.34675  ep 39  (111 sn)
+  [2/4] agcrn L6_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 s0  R²oos +0.34844  ep 45  (119 sn)
+  [3/4] agcrn L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 s1  R²oos +0.34525  ep 31  (161 sn)
+  [4/4] agcrn L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 s0  R²oos +0.34778  ep 33  (164 sn)
+[agcrn] en iyi ayar: L6_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32  topluluk R²oos +0.35223
+[agcrn] final: L6_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 × 3 tohum (deney)
+  [1/3] agcrn L6_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 s1  R²oos +0.34675  ep 39  (80 sn)
+  [2/3] agcrn L6_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 s2  R²oos +0.34725  ep 40  (81 sn)
+  [3/3] agcrn L6_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32 s0  R²oos +0.34844  ep 45  (84 sn)
+[agcrn] final topluluk R²oos +0.35351  yön 0.7292
+[agcrn] etki matrisi…
+[agcrn] öğrenilen ağ kararlılığı (Spearman) -0.025
+[agcrn] doğrulama R² +0.3535  HAR'a göre MSE -3.54% (DM p 0.014, 44/49 sektör)

@@ -1,0 +1,11 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "temperature": 0.5,
+    "feats": "real",
+    "loss": "mse"
+  },
+  "secim": "3 tohum topluluğunun doğrulama R²_oos'u",
+  "dogrulama_r2_oos": 0.3025173815222947
+}

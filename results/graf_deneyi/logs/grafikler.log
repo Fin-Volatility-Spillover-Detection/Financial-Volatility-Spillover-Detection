@@ -1,0 +1,6 @@
+veri hedef   frekans  model   n     r2  ort_dm_p_iyi  har_mse_degisim  har_dm_p_iyi  har_iyi_sektor  harp_mse_degisim  kararlilik  katki_orani
+ ham logrv 2haftalik    gts 104 0.3658        0.0000          -0.0537        0.0004         44.0000           -0.0328      0.1688       0.6152
+ ham logrv  haftalik gatgru 208 0.3056        0.0000          -0.0482        0.0000         47.0000           -0.0164      0.8597       0.6990
+eğitim eğrileri tamam
+ağlar tamam
+Bitti: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/figures/rapor

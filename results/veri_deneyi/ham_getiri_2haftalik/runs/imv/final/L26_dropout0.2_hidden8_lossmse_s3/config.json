@@ -1,0 +1,47 @@
+{
+  "ayarlar": {
+    "L": 26,
+    "hidden": 8,
+    "dropout": 0.2,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "hidden": 8,
+    "dropout": 0.2
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 200,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 3,
+  "frekans": "2haftalik",
+  "veri": "ham",
+  "L": 26,
+  "veri_dosyasi": "49_sektor_2haftalik_1983.csv",
+  "model": "imv",
+  "asama": "final",
+  "run_id": "L26_dropout0.2_hidden8_lossmse_s3",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-10T11:39:44",
+  "hedef": "getiri",
+  "ayrim": {
+    "train": [
+      "1985-01-01",
+      "2015-12-31"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "test": [
+      "2020-01-01",
+      "2026-09-30"
+    ]
+  }
+}

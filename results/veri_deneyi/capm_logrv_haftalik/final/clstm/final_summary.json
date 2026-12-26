@@ -1,0 +1,38 @@
+{
+  "model": "clstm",
+  "ayarlar": {
+    "L": 52,
+    "hidden": 16,
+    "lam": 8.0,
+    "cross_init": 0.1,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "veri": "deney",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.9592778257931222,
+    "r2_oos": 0.1888998696009201,
+    "yon_isabeti": 0.6544348508634223
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.18763825517295518,
+    0.18769059722774073,
+    0.1882962921259672,
+    0.18860055332607084,
+    0.18808657399761985
+  ],
+  "run_dirs": [
+    "results/veri_deneyi/capm_logrv_haftalik/runs/clstm/final/L52_cross_init0.1_hidden16_lam8.0_lossmse_s0",
+    "results/veri_deneyi/capm_logrv_haftalik/runs/clstm/final/L52_cross_init0.1_hidden16_lam8.0_lossmse_s1",
+    "results/veri_deneyi/capm_logrv_haftalik/runs/clstm/final/L52_cross_init0.1_hidden16_lam8.0_lossmse_s2",
+    "results/veri_deneyi/capm_logrv_haftalik/runs/clstm/final/L52_cross_init0.1_hidden16_lam8.0_lossmse_s3",
+    "results/veri_deneyi/capm_logrv_haftalik/runs/clstm/final/L52_cross_init0.1_hidden16_lam8.0_lossmse_s4"
+  ]
+}

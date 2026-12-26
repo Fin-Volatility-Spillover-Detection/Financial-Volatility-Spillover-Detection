@@ -1,0 +1,22 @@
+=== G3 MTGNN · ham logrv haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_haftalik
+[mtgnn] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] mtgnn L13_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s0  R²oos +0.29483  ep 26  (608 sn)
+  [2/4] mtgnn L13_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s1  R²oos +0.29311  ep 33  (686 sn)
+  [3/4] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s0  R²oos +0.29783  ep 15  (708 sn)
+  [4/4] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s1  R²oos +0.29659  ep 21  (771 sn)
+[mtgnn] en iyi ayar: L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001  topluluk R²oos +0.29927
+[mtgnn] final: L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 × 3 tohum (deney)
+  [1/3] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s0  R²oos +0.29783  ep 15  (621 sn)
+  [2/3] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s1  R²oos +0.29659  ep 21  (695 sn)
+  [3/3] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s2  R²oos +0.29632  ep 28  (767 sn)
+[mtgnn] final topluluk R²oos +0.30024  yön 0.7077
+[mtgnn] etki matrisi…
+[mtgnn] öğrenilen ağ kararlılığı (Spearman) 0.004
+[mtgnn] sentetik test…
+[mtgnn] sentetik: L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 × 3 tohum (sentetik)
+  [1/3] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s0  R²oos +0.00102  ep 2  (389 sn)
+  [2/3] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s1  R²oos +0.00234  ep 8  (472 sn)
+  [3/3] mtgnn L26_dropout0.3_lossmse_node_dim16_subgraph_size10_weight_decay0.0001 s2  R²oos +0.00036  ep 9  (482 sn)
+[mtgnn] sentetik topluluk R²oos +0.00206  yön 0.5155
+[mtgnn] sentetik: GIRF AUROC 0.550  öğrenilen ağ AUROC 0.526
+[mtgnn] doğrulama R² +0.3002  HAR'a göre MSE -4.08% (DM p 0.003, 45/49 sektör)

@@ -1,0 +1,9 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "hidden": 32,
+    "heads": 4,
+    "loss": "mse"
+  },
+  "secim": "gatgru_p ızgarasından (aynı ayar)"
+}

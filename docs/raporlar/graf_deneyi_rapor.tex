@@ -1,0 +1,270 @@
+% Graf modelleri deneyi: grafı veriden öğrenen 11 model, ham log RV, haftalık ve 2 haftalık.
+% Derleme: tectonic docs/raporlar/graf_deneyi_rapor.tex
+% Grafikler: python scripts/20_graf_grafikler.py
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{turkish}
+\usepackage[a4paper,margin=2cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.3em}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.25em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\newcommand{\fig}{../../results/graf_deneyi/figures/rapor}
+\newcommand{\kutu}[1]{\fcolorbox{gray!40}{gray!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}}
+\newcommand{\iyi}[1]{\textbf{#1}}
+
+\begin{document}
+
+{\Large\bfseries Graf modelleri: grafı veriden öğrenen 11 modelle oynaklık yayılım ağı}\\[0.3em]
+{\small Salih Cengiz · Bitirme projesi · 14 Aralık 2026}
+
+\vspace{0.6em}
+\kutu{\textbf{Özet.} LSTM deneylerini, \textbf{grafı veriden öğrenen} 11 graf modeliyle tekrarladık (ham veri, log RV,
+haftalık ve 2 haftalık; hazır graf yok, piyasa düğümü yok). Toplam yaklaşık 300 eğitim, 575 dakika.
+\begin{itemize}
+  \item \textbf{Ön koşul büyük ölçüde sağlandı.} 11 modelin 10'u doğrulamada HAR'ı geçiyor; çoğu anlamlı biçimde.
+        Beş model en iyi LSTM'den (M1 cLSTM) daha iyi.
+  \item \textbf{İlk kez ``HAR + piyasa'' da anlamlı biçimde geçildi.} 2 haftalıkta GTS ($-$\%3,3, $p=0{,}001$),
+        GAT + GRU ($-$\%3,0, $p=0{,}013$) ve Temporal GAT ($-$\%2,3, $p=0{,}026$); haftalıkta GAT + GRU ($-$\%1,6, $p=0{,}036$)
+        ve Temporal GAT ($-$\%1,3, $p=0{,}044$). LSTM'lerin hiçbiri bunu başaramamıştı: graf modelleri ortak piyasa
+        şokunun ötesinde bir bilgi kullanıyor.
+  \item \textbf{Ama çoğu bilinen ağı bulamıyor.} Sentetik testte yalnızca GTS (GIRF ile 0,94) ve CUTS+ (1,00) bilinen ağı
+        buluyor; diğerleri rastgele düzeyde (0,49--0,62). Dikkat tabanlı modellerin ağı birkaç ``yayıcı'' sektörde toplanıyor.
+  \item \textbf{Krizler ve test.} Bütün graf modelleri Covid'de HAR'ı \%32--45 geçiyor (LSTM: \%27). Test döneminin tamamında
+        Temporal GAT, GAT + GRU, GTS ve dNRI HAR'ı anlamlı geçiyor (\%5--6,5); 2022 faiz şokunda LSTM'ler gibi çökmüyorlar.
+  \item \textbf{En dengeli aday: GTS.} Hem HAR + piyasa'yı geçiyor hem bilinen ağı buluyor. Sıradaki adım: başarılı modellere
+        (GTS, GAT + GRU, Temporal GAT, dNRI) piyasa düğümü ekleyip yeniden eğitmek.
+\end{itemize}}
+
+\section{Deney düzeni}
+
+\textbf{Veri ve hedef} LSTM veri deneyiyle aynı: ham sektör getirilerinden log RV, haftalık ve 2 haftalık. Ayrım: eğitim
+1985--2015, doğrulama 2016--2019, test 2020--Eylül 2026; kriz dönemleri (Covid 2020, 2022 faiz şoku, SVB 2023, tarife 2025,
+kural tabanlı kriz haftaları) test içinde ayrıca. Ölçütler: HAR, HAR + piyasa, DM testi, GIRF etki matrisi, tohumlar arası
+kararlılık, ablasyon katkı oranı, sentetik veride bilinen 98 kenarlı ağı bulma (LSTM'lerle aynı sentetik veri).
+
+\textbf{Kural: hazır graf yok.} Hiçbir modele Diebold--Yılmaz, korelasyon, grafiksel LASSO, Granger testi ya da sektör grubu
+ağı verilmedi; her model ağı eğitim sırasında veriden öğrendi (\path{docs/literatur_graf.md}).
+
+\textbf{Modeller.} Resmi kodlardan uyarlananlar (lisanslarıyla, \path{src/sektorgraf/graf/THIRD_PARTY_NOTICES.md}):
+AGCRN, Graph WaveNet (yalnızca öğrenilen matris), MTGNN, GTS (kNN önsel graf cezası kapalı), NRI, CUTS+ (çekirdek, tek aşamalı
+eğitim). Makalelere göre yazılanlar: GNNHAR (grafiksel LASSO yerine öğrenilen graf), StemGNN (grafı her örnek için ayrı;
+resmi depoda lisans yok), GAT + GRU ve Temporal GAT (tam bağlantılı grafta dikkat), dNRI sadeleştirilmiş (zamanla değişen graf,
+yalnızca geçmişten). Kod: \path{src/sektorgraf/graf/models.py}.
+
+\textbf{Protokol} (süre nedeniyle LSTM'den kısa): ızgara 2 ayar × 2 tohum, son eğitim 3 tohum, en fazla 100 epoch, sabır 20,
+kayıp MSE; pencere haftalık 13/26, 2 haftalık 6/13 (NRI, dNRI, GTS yalnızca kısa pencere). Eğitim MSE'si eğitim döneminden
+512 pencerelik sabit alt örneklemle kaydedildi. Her model ayrı süreçte, hızlıdan yavaşa sırayla.
+
+\section{Doğrulama sonuçları (2016--2019)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/karsilastirma_dogrulama.png}
+\caption{Graf modelleri, HAR + piyasa ve en iyi LSTM (M1 cLSTM): HAR'a göre hata değişimi (* = DM $p<0{,}05$).}
+\end{figure}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Haftalık} & \multicolumn{4}{c}{2 haftalık} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & HAR & $p$ & HAR+piy. & $p$ & HAR & $p$ & HAR+piy. & $p$ \\
+\midrule
+HAR + piyasa & $-$\%3,2 & $<$0,001 & -- & -- & $-$\%2,2 & 0,023 & -- & -- \\
+M1 cLSTM (LSTM) & $-$\%3,3 & $<$0,001 & $-$\%0,1 & 0,48 & $-$\%3,4 & 0,015 & $-$\%1,3 & 0,23 \\
+\midrule
+G5 GAT + GRU & \iyi{$-$\%4,8} & $<$0,001 & \iyi{$-$\%1,6} & \iyi{0,036} & \iyi{$-$\%5,1} & 0,001 & \iyi{$-$\%3,0} & \iyi{0,013} \\
+G4 GTS & \iyi{$-$\%4,5} & $<$0,001 & $-$\%1,4 & 0,087 & \iyi{$-$\%5,4} & $<$0,001 & \iyi{$-$\%3,3} & \iyi{0,001} \\
+Temporal GAT & \iyi{$-$\%4,5} & $<$0,001 & \iyi{$-$\%1,3} & \iyi{0,044} & \iyi{$-$\%4,4} & 0,003 & \iyi{$-$\%2,3} & \iyi{0,026} \\
+G3 MTGNN & $-$\%4,1 & 0,003 & $-$\%0,9 & 0,26 & $-$\%4,8 & 0,021 & $-$\%2,7 & 0,09 \\
+dNRI (sade) & $-$\%3,7 & $<$0,001 & $-$\%0,5 & 0,28 & $-$\%3,7 & 0,023 & $-$\%1,6 & 0,13 \\
+G1 GNNHAR & $-$\%3,4 & $<$0,001 & $-$\%0,2 & 0,37 & $-$\%1,7 & 0,083 & +\%0,5 & 0,68 \\
+G2 AGCRN & $-$\%3,3 & $<$0,001 & $-$\%0,1 & 0,47 & $-$\%3,5 & 0,014 & $-$\%1,4 & 0,14 \\
+Graph WaveNet & $-$\%3,3 & 0,005 & $-$\%0,1 & 0,47 & $-$\%4,1 & 0,007 & $-$\%2,0 & 0,08 \\
+StemGNN & $-$\%2,8 & 0,021 & +\%0,5 & 0,64 & $-$\%4,0 & 0,028 & $-$\%1,9 & 0,13 \\
+NRI & $-$\%2,6 & 0,012 & +\%0,7 & 0,72 & $-$\%1,8 & 0,17 & +\%0,4 & 0,58 \\
+CUTS+ & +\%1,1 & 0,77 & +\%4,4 & 1,00 & +\%4,2 & 0,98 & +\%6,5 & 1,00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Okuma.} Graf modellerinin çoğu HAR'ı LSTM'lerden daha fazla geçiyor. Asıl yenilik son iki sütunda: GAT + GRU, GTS ve
+Temporal GAT, HAR + piyasa'yı da anlamlı biçimde geçiyor. Yani bu modellerin kullandığı sektörler arası bilgi, ``bütün
+sektörlerin ortalaması''ndan fazlası. Sektöre özgü sinyal küçük (\%1,3--3,3), ama ilk kez istatistiksel olarak görünür.
+
+\section{Eğitim süreci}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kayip_haftalik.png}
+\caption{Haftalık: eğitim (gri) ve doğrulama (renkli) hatası, her çizgi bir tohum; nokta = seçilen epoch. 2 haftalık: Ek~A.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{\fig/ogrenme_r2_haftalik.png}
+\caption{Haftalık: epoch başına doğrulama $R^2$ (3 tohum ortalaması, ölçeklenmiş uzayda). Kesikli HAR, noktalı HAR + piyasa.}
+\end{figure}
+
+\section{Bulunan ağlara güvenebilir miyiz?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kararlilik_sentetik.png}
+\caption{Haftalık. Sol: tohumlar arası kararlılık (GIRF ve modelin öğrendiği ağ). Sağ: sentetik veride bilinen 98 kenarı bulma
+(kenar AUROC; 0,5 = rastgele, LSTM M1 cLSTM 0,99).}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Haftalık & \multicolumn{2}{c}{Kararlılık (GIRF / ağ)} & \multicolumn{2}{c}{Sentetik AUROC (GIRF / ağ)} \\
+\midrule
+G4 GTS & 0,45 & 0,55 & \iyi{0,94} & 0,50 \\
+CUTS+ & 0,66 & 0,66 & \iyi{1,00} & \iyi{1,00} \\
+G5 GAT + GRU & 0,86 & $-$0,04 & 0,53 & 0,53 \\
+Temporal GAT & 0,89 & 0,96 & 0,52 & 0,52 \\
+dNRI (sade) & 0,84 & 0,82 & 0,49 & 0,51 \\
+StemGNN & 0,81 & 0,96 & 0,55 & 0,55 \\
+Diğer 5 model\textsuperscript{*} & $-$0,01 -- 0,46 & $-$0,32 -- 0,06 & 0,51--0,62 & 0,50--0,63 \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small \textsuperscript{*}G1 GNNHAR, G2 AGCRN, G3 MTGNN, Graph WaveNet, NRI.}
+
+\begin{itemize}
+  \item \textbf{GTS} tek ``hem tahmin hem ağ'' modeli: HAR + piyasa'yı geçiyor ve etki analizinde (GIRF) bilinen ağı \%94
+        doğrulukla ayırıyor. Modelin kendi öğrendiği kenar olasılıkları ise bilgi taşımıyor (0,50); GTS'te ağın okunacağı yer GIRF.
+  \item \textbf{CUTS+} bilinen ağı kusursuz buluyor, ama gerçek veride HAR'ı geçemiyor: ağ bulma mekanizması çalışıyor,
+        tahmin gövdesi zayıf.
+  \item \textbf{Dikkat tabanlı modeller} (GAT + GRU, Temporal GAT) çok kararlı ama bilinen ağı bulamıyor. Öğrendikleri ağ
+        birkaç yayıcı sektörde toplanıyor (haftalık GAT + GRU: Toys ve Coal'dan herkese; 2 haftalık: Soda ve Agric). Bu,
+        sektörler arası ortak bilginin birkaç temsilci düğüm üzerinden taşındığını gösteriyor; tek tek kenarlar yorumlanmamalı.
+  \item \textbf{Graph WaveNet, MTGNN, AGCRN, GNNHAR}: öğrendikleri ağ tohumdan tohuma değişiyor (kararlılık $\approx$ 0);
+        literatürdeki ``rastgele başlatılan gömmelerden gelen graf yorumlanamaz'' uyarısıyla tutarlı.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{\fig/ag_girf_haftalik_gts.png}
+\caption{Haftalık GTS: en güçlü kararlı etkiler (GIRF, doğrulama). Softw, Soda ve Other yayıcı. Diğer ağlar: Ek~B.}
+\end{figure}
+
+2 haftalık GTS'in 7 kararlı ilişkisinin 5'i aynı sektör grubu içinde (tüketim: Beer, Soda $\to$ Toys, Food, Hshld, Meals;
+rastgele beklenen \%14, $p=0{,}001$); 2 haftalık GAT + GRU'da oran \%25 ($p=0{,}04$).
+
+\section{Test ve kriz dönemleri (haftalık, betimleyici)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kriz_performans.png}
+\caption{Haftalık graf modelleri, HAR + piyasa ve M1 cLSTM: kriz dönemlerinde HAR'a göre hata.}
+\end{figure}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+HAR'a göre hata (DM $p$) & Bütün test (352) & Kriz haftaları (57) & Covid (10) & Faiz şoku 2022 (41) & SVB (9) \\
+\midrule
+HAR + piyasa & $-$\%2,2 (0,07) & $-$\%12,5 (0,01) & $-$\%21,2 (0,01) & $-$\%1,8 (0,24) & $-$\%1,3 \\
+M1 cLSTM (LSTM) & $-$\%0,8 (0,34) & $-$\%10,9 (0,08) & $-$\%27,2 (0,02) & +\%9,0 (0,99) & +\%1,5 \\
+\midrule
+Temporal GAT & \iyi{$-$\%6,5 (0,02)} & \iyi{$-$\%21,8 (0,03)} & \iyi{$-$\%41,8 (0,02)} & $-$\%3,1 (0,22) & $-$\%3,2 \\
+GTS & \iyi{$-$\%6,3 (0,03)} & $-$\%20,1 (0,06) & \iyi{$-$\%42,8 (0,03)} & $-$\%1,5 (0,36) & $-$\%1,8 \\
+GAT + GRU & \iyi{$-$\%6,1 (0,02)} & \iyi{$-$\%22,0 (0,03)} & \iyi{$-$\%41,9 (0,02)} & $-$\%1,4 (0,37) & $-$\%1,6 \\
+dNRI (sade) & \iyi{$-$\%5,3 (0,04)} & \iyi{$-$\%21,8 (0,03)} & \iyi{$-$\%41,0 (0,02)} & $-$\%1,9 (0,28) & $-$\%2,4 \\
+Diğer graf modelleri & $-$\%2,3 -- +\%8,8 & $-$\%15 -- $-$\%19 & $-$\%32 -- $-$\%45 & $-$\%0,4 -- +\%19 & $-$\%3 -- +\%11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Test dönemi:} LSTM'ler testte HAR'ı geçemiyordu; dört graf modeli geçiyor ve HAR + piyasa'dan da \%3--4 iyi.
+  \item \textbf{Covid:} bütün graf modelleri HAR'dan \%32--45, HAR + piyasa'dan \%14--30 iyi; ani ortak şoka hızlı uyum.
+  \item \textbf{2022 faiz şoku:} LSTM'ler bu rejimde çökmüştü (+\%9); en iyi graf modelleri HAR düzeyinde ya da biraz iyi.
+  \item \textbf{SVB:} küçük farklar (9 hafta); hiçbir model krizi önceden görmüyor.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kriz_yakin.png}
+\caption{Covid, 2022 ve SVB'ye yakından bakış: doğrulamada en iyi graf modeli (GAT + GRU), HAR ve HAR + piyasa.}
+\end{figure}
+
+\section{Sonuç ve sonraki adımlar}
+
+\begin{itemize}
+  \item \textbf{Graf modelleri, LSTM'lerin yapamadığını yaptı:} ortak piyasa şokunun ötesinde sektörler arası bilgiyle
+        HAR + piyasa'yı anlamlı biçimde geçtiler, testte ve krizlerde de daha iyiler.
+  \item \textbf{Ağın yorumu için en güvenilir model GTS:} tahmin ön koşulunu sağlıyor ve sentetik veride bilinen ağı buluyor.
+        Dikkat tabanlı modellerin ağı tahmin için yararlı ama tek tek kenarları güvenilir değil.
+  \item \textbf{Sıradaki adım (karar gereği):} başarılı modellere (GTS, GAT + GRU, Temporal GAT, dNRI) 50. düğüm olarak piyasa
+        ekleyip yeniden eğitmek. Böylece yayıcı sektörlerin taşıdığı ortak bilgi piyasa düğümüne geçer ve kalan kenarlar
+        sektörden sektöre yayılımı daha temiz gösterir. Ertelenen ``ek piyasa verisi'' deneyleri de bu adımla birleştirilebilir.
+  \item \textbf{Sınırlılıklar:} protokol LSTM'den kısa (3 tohum, 100 epoch); bazı modeller sadeleştirildi (dNRI, CUTS+).
+        Doğrulamada en iyi sonuçlar için 5 tohumlu tam protokol önerilir.
+\end{itemize}
+
+\section{Çıktıların yeri}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.47\linewidth}X}
+\toprule
+Yer & İçerik \\
+\midrule
+\path{src/sektorgraf/graf/models.py} & 11 graf modeli; lisans notları \path{THIRD_PARTY_NOTICES.md}. \\
+\path{scripts/19_graf_deneyi.py}, \path{19_graf_deneyi_sira.py} & Eğitim, değerlendirme, sentetik test; sıra yöneticisi. \\
+\path{scripts/20_graf_grafikler.py} & Bu raporun grafikleri ve sayıları. \\
+\path{results/graf_deneyi/karsilastirma.csv} & Bütün modeller × frekanslar × bölümler (doğrulama, test, krizler). \\
+\path{results/graf_deneyi/rapor_sayilar.json} & Bu rapordaki sayılar, ağ kenar listeleri. \\
+\path{results/graf_deneyi/ham_logrv_<frekans>/} & \path{runs/<model>/{grid,final,sentetik}/...} (epoch kayıtları, ayarlar, ağırlıklar), \path{final/<model>/} (tahminler, \path{etki_val/} etki, ablasyon, öğrenilen ağ \path{native.csv} ve tohum başına \path{native_tohum*.npy}, \path{sentetik_ozet.json}), \path{figures/<model>/}. \\
+\path{results/graf_deneyi/logs/} & Her sürecin konsol çıktısı ve süreleri. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+\appendix
+\section*{Ek A: 2 haftalık eğitim süreci}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{\fig/kayip_2haftalik.png}
+\includegraphics[width=0.85\linewidth]{\fig/ogrenme_r2_2haftalik.png}
+\caption{2 haftalık: eğitim/doğrulama hatası ve epoch başına doğrulama $R^2$.}
+\end{figure}
+
+\section*{Ek B: Diğer ağlar}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{\fig/ag_girf_haftalik_gatgru.png}
+\caption{Haftalık GAT + GRU: en güçlü kararlı etkiler (GIRF). Birkaç yayıcı sektör.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{\fig/ag_girf_2haftalik_gts.png}
+\caption{2 haftalık GTS: 7 kararlı etki, 5'i aynı sektör grubunda.}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{\fig/ag_girf_2haftalik_gatgru.png}
+\caption{2 haftalık GAT + GRU: en güçlü kararlı etkiler (GIRF).}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,23 @@
+21 iş sırada
+[1/21] ham_logrv_aylik gvar: zaten var, atlandı
+[2/21] ham_getiri_aylik gvar: TAMAM 0.3 dk  doğrulama R² +0.0101  HAR'a göre MSE -3.50% (DM p 0.172, 37/49 sektör)
+[3/21] ham_logrv_aylik plain: TAMAM 0.3 dk  doğrulama R² +0.3081  HAR'a göre MSE +3.07% (DM p 0.686, 27/49 sektör)
+[4/21] ham_getiri_aylik plain: TAMAM 0.3 dk  doğrulama R² +0.0922  HAR'a göre MSE -11.50% (DM p 0.078, 41/49 sektör)
+[5/21] ham_logrv_aylik imv: TAMAM 1.0 dk  doğrulama R² +0.2435  HAR'a göre MSE +12.68% (DM p 1.000, 19/49 sektör)
+[6/21] ham_getiri_aylik imv: TAMAM 0.5 dk  doğrulama R² +0.0000  HAR'a göre MSE -2.52% (DM p 0.030, 38/49 sektör)
+[7/21] ham_logrv_2haftalik gvar: TAMAM 0.6 dk  doğrulama R² +0.2932  HAR'a göre MSE +5.46% (DM p 0.959, 23/49 sektör)
+[8/21] ham_getiri_2haftalik gvar: TAMAM 0.5 dk  doğrulama R² +0.0118  HAR'a göre MSE -1.55% (DM p 0.156, 40/49 sektör)
+[9/21] ham_logrv_2haftalik plain: TAMAM 0.5 dk  doğrulama R² +0.3033  HAR'a göre MSE +3.96% (DM p 0.927, 28/49 sektör)
+[10/21] ham_getiri_2haftalik plain: TAMAM 0.5 dk  doğrulama R² +0.0105  HAR'a göre MSE -1.42% (DM p 0.280, 38/49 sektör)
+[11/21] ham_logrv_2haftalik imv: TAMAM 2.8 dk  doğrulama R² +0.2794  HAR'a göre MSE +7.52% (DM p 1.000, 24/49 sektör)
+[12/21] ham_getiri_2haftalik imv: TAMAM 1.5 dk  doğrulama R² +0.0001  HAR'a göre MSE -0.38% (DM p 0.271, 35/49 sektör)
+[13/21] ham_logrv_haftalik gvar: TAMAM 1.0 dk  doğrulama R² +0.2434  HAR'a göre MSE +3.71% (DM p 0.968, 26/49 sektör)
+[14/21] ham_getiri_haftalik gvar: TAMAM 1.1 dk  doğrulama R² +0.0151  HAR'a göre MSE -1.67% (DM p 0.076, 43/49 sektör)
+[15/21] ham_logrv_haftalik plain: TAMAM 0.9 dk  doğrulama R² +0.2502  HAR'a göre MSE +2.78% (DM p 0.971, 28/49 sektör)
+[16/21] ham_getiri_haftalik plain: TAMAM 1.4 dk  doğrulama R² +0.0045  HAR'a göre MSE -0.61% (DM p 0.157, 33/49 sektör)
+[17/21] ham_logrv_haftalik imv: TAMAM 8.6 dk  doğrulama R² +0.2329  HAR'a göre MSE +5.15% (DM p 1.000, 23/49 sektör)
+[18/21] ham_getiri_haftalik imv: TAMAM 7.3 dk  doğrulama R² +0.0088  HAR'a göre MSE -1.04% (DM p 0.016, 41/49 sektör)
+[19/21] ham_getiri_gunluk gvar: TAMAM 4.7 dk  doğrulama R² -0.0031  HAR'a göre MSE +0.04% (DM p 0.542, 20/49 sektör)
+[20/21] ham_getiri_gunluk plain: TAMAM 3.1 dk  doğrulama R² +0.0003  HAR'a göre MSE -0.30% (DM p 0.064, 40/49 sektör)
+[21/21] ham_getiri_gunluk imv: TAMAM 29.0 dk  doğrulama R² +0.0000  HAR'a göre MSE -0.27% (DM p 0.049, 41/49 sektör)
+Bitti: 66 dk. Tablo: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/karsilastirma.csv

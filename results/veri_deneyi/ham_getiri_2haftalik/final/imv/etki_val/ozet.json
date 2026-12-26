@@ -1,0 +1,18 @@
+{
+  "model": "imv",
+  "ayarlar": {
+    "L": 26,
+    "hidden": 8,
+    "dropout": 0.2,
+    "loss": "mse"
+  },
+  "n_tohum": 5,
+  "kararlilik": {
+    "spearman": 0.02064550621279911,
+    "jaccard_top": 0.03339842801327479,
+    "k_top": 118,
+    "n_tohum": 5
+  },
+  "kararli_kenar": 0,
+  "katki_saglayan_kenar": 0.445578231292517
+}

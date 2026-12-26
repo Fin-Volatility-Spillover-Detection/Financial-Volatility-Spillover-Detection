@@ -1,0 +1,39 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "emb": 10,
+    "cheb_k": 2,
+    "num_layers": 2,
+    "directed": true,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "rnn_units": 32,
+    "emb": 10,
+    "cheb_k": 2,
+    "num_layers": 2,
+    "directed": true,
+    "seq": 13
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 100,
+    "patience": 20,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 2,
+  "frekans": "haftalik",
+  "veri": "sentetik",
+  "L": 13,
+  "veri_dosyasi": "sentetik",
+  "model": "agcrn",
+  "asama": "sentetik",
+  "run_id": "L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32_s2",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-14T01:10:02"
+}

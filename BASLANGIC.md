@@ -10,7 +10,7 @@
 
 - **Soru:** Hangi sektör, hangi sektördeki artışı veya düşüşü ne kadar etkiliyor?
 - **Kapsam:** ABD'deki 49 sektör (Kenneth R. French sınıflandırması).
-- **Şu anki durum:** Veri hazırlığı tamamlandı. Analiz aşaması başlamadı.
+- **Şu anki durum:** Veri hazırlığı tamamlandı. Analiz aşaması başladı: LSTM modellerinin kodu, testleri ve deney altyapısı hazır (bölüm 6.6). Zero, AR ve VAR ekip arkadaşlarında.
 
 ## 2. Temel kavramlar
 
@@ -35,6 +35,8 @@
 | Ayar seçimi | Ayarlar (gecikme sayısı, ceza katsayısı vb.) **sadece doğrulama döneminde** seçilir. Test dönemine ayar seçerken bakılmaz |
 | Kullanılacak yöntemler | **Zero, AR, VAR** (bkz. bölüm 6) ileride deep learning modellerine baseline olması için kullanılacaklar. |
 | Kısmi son dönem | Haftalık, 2 haftalık ve aylık dosyalarda son satır (2026-09-30) eksik bir dönemdir, atılır (`load_processed` otomatik yapar) |
+| LSTM modelleri | Dört aday (cLSTM, IMV-LSTM, LSTM-GVAR, düz LSTM) + ablasyon LSTM-own. **Asıl çıktı 49×49 etki matrisi**; tahmin başarısı ön koşul (bkz. 6.6) |
+| Test dönemi | Sadece seçilen LSTM modeli (ve LSTM-own) için **bir kez** çalıştırılır; `results/lstm/test_lock.json` ikinci çalıştırmayı engeller |
 
 ## 4. Veriler
 
@@ -123,6 +125,27 @@ train, val, test = split(artik, cfg).values()
 - **Farkın anlamlılığı:** Diebold–Mariano testi (iki modelin dönemlik hata farkı şansla açıklanabilir mi?).
 - Bütün ekip aynı ayrımı, aynı hedefi ve aynı metrikleri kullanır.
 
+### 6.6 LSTM modelleri (Salih)
+
+- **Amaç:** Zero/AR/VAR ile aynı hedef, ayrım ve metriklerle çalışıp **kimin kimi, hangi yönde, ne kadar etkilediğini** gösteren 49×49 etki matrisi üretmek. Literatür: `docs/literatur_lstm.md`.
+- **Adaylar:** M1 cLSTM + grup-lasso (Tank vd. 2022), M2 IMV-LSTM (Guo vd. 2019), M3 LSTM-GVAR (Marcinkevičs & Vogt 2021 uyarlaması), M4 düz LSTM. Ablasyon: **LSTM-own** (M1 ile aynı mimari ve **M1'in seçilen ayarları**, sektörler arası ağırlıklar kapalı; M1 − LSTM-own farkı = sektörler arası bilginin katkısı).
+- **Referans M5:** `docs/is_bolumu.md` §4'teki paylaşımlı LSTM (bütün sektörler için tek LSTM, sadece kendi geçmişi; L ∈ {4, 8, 12}, gizli ∈ {16, 32, 64}). Sektörler arası etki tanım gereği yok; tahmin referansı.
+- **Ekip sözleşmesi çıktıları:** `results/haftalik/predictions/lstm_val.csv`, `lstm_test.csv` (seçilen model), `lstm_<varyant>_{val,test}.csv`, `results/haftalik/params/lstm.json`.
+- **Girdi:** son L haftanın 49 artığı (L doğrulamada seçilir: 13 veya 52). Her sektör eğitim std'sine bölünür, ortalama çıkarılmaz (0 tahmini = Zero). Örnek, hedef tarihine göre bölüme atanır.
+- **Eğitim:** sadece eğitim dönemi; erken durdurma ve ayar seçimi doğrulama R²_oos'u ile; ızgarada her ayar 3 tohum, seçilen ayar 10 tohum (topluluk).
+- **Etki matrisi** (satır i = etkilenen, sütun j = etkileyen): ±1σ şokla GIRF → etki `(E⁺ − E⁻)/2`, **asimetri `E⁺ + E⁻`** (artış ve düşüş şoku farklı mı aktarılıyor?), ablasyon ΔMSE (tahmine katkı), TO/FROM/NET, sakin/stresli rejim.
+- **Model seçimi (test görülmeden):** doğrulama R²_oos > 0 ve > LSTM-own ve sentetik veride bilinen ağı bulma (kenar AUROC ≥ 0,7); bunlar arasında 0,5·tohumlar arası kararlılık + 0,5·sentetik AUROC.
+- **Kayıt:** her eğitim `results/lstm/runs/<model>/<aşama>/<run_id>/` (config, epoch epoch `epochs.csv`, özet). Grafikler `results/lstm/figures/`, raporlar `docs/deneyler/` (betikle üretilir, elle düzenlenmez).
+
+```bash
+python scripts/10_lstm_train.py --model clstm gvar imv plain shared   # ızgara → 10 tohum → sentetik
+python scripts/10_lstm_train.py --model own --hp-from clstm          # LSTM-own: M1'in ayarlarıyla
+python scripts/11_lstm_interpret.py --model clstm own gvar imv plain
+python scripts/12_lstm_select.py               # seçim (test yok)
+python scripts/12_lstm_select.py --run-test    # test: bir kez
+python scripts/13_lstm_report.py               # grafikler + docs/deneyler/*.md
+```
+
 ## 7. Bilinen sınırlılıklar
 
 - FF3, büyük sektörlerden yayılan etkinin bir kısmını "piyasa" olarak çıkarabilir (ör. 2008'de bankalar). Bu veriden bulunan sektörler arası etkiler alt sınır olarak yorumlanır.
@@ -133,18 +156,24 @@ train, val, test = split(artik, cfg).values()
 
 ```
 configs/config.yaml                 Veri yolları, başlangıç tarihleri, beta pencereleri, ortak ayrım
+configs/lstm.yaml                   LSTM ayar ızgaraları, tohumlar, yorum ayarları
 data/raw/                           Kaynak veri (sadece okunur)
 data/processed/                     İşlenmiş CSV'ler + README.md + AI_CONTEXT.md (ayrıntılı veri sözlüğü)
 scripts/00_build_processed_data.py  Bütün işlenmiş veriyi üreten betik
+scripts/10–13_lstm_*.py             LSTM: eğitim, etki matrisleri, seçim + test, rapor
 src/sektorgraf/                     Veri hazırlığı kodu (birleştirme, FF3 artıkları, ortak ayrım)
-tests/                              Veri ve ayrım testleri
-docs/kararlar.md                    Veri kararları ve gerekçeleri
+src/sektorgraf/dl/                  LSTM modelleri, eğitim, metrikler, etki analizi, grafikler
+tests/                              Veri, ayrım ve LSTM testleri (look-ahead, grup-lasso, sentetik ağ)
+docs/kararlar.md                    Kararlar ve gerekçeleri
+docs/literatur_lstm.md              LSTM literatür taraması
+docs/deneyler/                      LSTM deney raporları (otomatik)
+results/lstm/                       LSTM kayıtları, grafikler (model ağırlıkları git dışı)
 ```
 
 ```bash
 pip install -r requirements.txt
 pip install -e .
-pytest                                       # 10 test
+pytest                                       # 19 test
 python scripts/00_build_processed_data.py    # veriyi yeniden üretmek gerekirse
 ```
 

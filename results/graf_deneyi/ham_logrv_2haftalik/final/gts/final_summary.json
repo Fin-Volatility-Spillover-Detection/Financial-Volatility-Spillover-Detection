@@ -1,0 +1,32 @@
+{
+  "model": "gts",
+  "ayarlar": {
+    "L": 6,
+    "rnn_units": 32,
+    "temperature": 0.5,
+    "feats": "real",
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.7377271470972007,
+    "r2_oos": 0.3657652984637523,
+    "yon_isabeti": 0.7315541601255887
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.36070723443094566,
+    0.36316398356282575,
+    0.3653322524514706
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/gts/final/L6_featsreal_lossmse_rnn_units32_temperature0.5_s0",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/gts/final/L6_featsreal_lossmse_rnn_units32_temperature0.5_s1",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/gts/final/L6_featsreal_lossmse_rnn_units32_temperature0.5_s2"
+  ]
+}

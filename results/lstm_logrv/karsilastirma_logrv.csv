@@ -1,0 +1,8 @@
+,dogrulama_r2_egitim_ort,dogrulama_rmse,har_piyasaya_gore_mse,dm_p_har_piyasadan_iyi,har_piyasadan_iyi_sektor,kararlilik_spearman,kararli_kenar,katki_saglayan_kenar,getiri_r2_oos_zeroya_gore
+Eğitim ortalaması,0,1.1086,0.404671,1,0,,,,
+HAR (kendi geçmişi),0.277024,0.942619,0.0155437,0.987215,11,,,,
+HAR + piyasa ortalaması,0.28809,0.935377,,,,,,,
+M3 LSTM-GVAR (log RV),0.19742,0.993158,0.127361,1,2,0.493948,35,0.491497,
+M2 IMV-LSTM (log RV),0.22019,0.978968,0.095376,1,7,0.518346,38,0.539116,
+"M3 LSTM-GVAR (getiri, önceki)",,,,,,0.398959,50,0.500425,0.000289133
+"M2 IMV-LSTM (getiri, önceki)",,,,,,0.0232037,0,0.521259,0.000275918

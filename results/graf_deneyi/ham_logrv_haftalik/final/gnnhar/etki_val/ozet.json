@@ -1,0 +1,26 @@
+{
+  "model": "gnnhar",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 8,
+    "har_w": 4,
+    "har_m": 13,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.1078346649431788,
+    "jaccard_top": 0.08117599547228255,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 4,
+  "katki_saglayan_kenar": 0.6292517006802721,
+  "native_ad": "öğrenilen A (komşuluk, j→i)",
+  "kararlilik_native": {
+    "spearman": 0.06315227190367571,
+    "jaccard_top": 0.07286028017982306,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

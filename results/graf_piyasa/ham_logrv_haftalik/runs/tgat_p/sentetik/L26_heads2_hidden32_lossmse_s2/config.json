@@ -1,0 +1,33 @@
+{
+  "ayarlar": {
+    "L": 26,
+    "hidden": 32,
+    "heads": 2,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "hidden": 32,
+    "heads": 2,
+    "seq": 26
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 200,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 2,
+  "frekans": "haftalik",
+  "veri": "sentetik",
+  "L": 26,
+  "veri_dosyasi": "sentetik",
+  "model": "tgat_p",
+  "asama": "sentetik",
+  "run_id": "L26_heads2_hidden32_lossmse_s2",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-15T00:24:09"
+}

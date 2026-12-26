@@ -1,0 +1,31 @@
+{
+  "model": "tgat",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 16,
+    "heads": 2,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.7414353318741657,
+    "r2_oos": 0.359373313881979,
+    "yon_isabeti": 0.7282182103610675
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.3569268982012662,
+    0.3598613574048378,
+    0.3601356468643393
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/tgat/final/L13_heads2_hidden16_lossmse_s0",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/tgat/final/L13_heads2_hidden16_lossmse_s1",
+    "results/graf_deneyi/ham_logrv_2haftalik/runs/tgat/final/L13_heads2_hidden16_lossmse_s2"
+  ]
+}

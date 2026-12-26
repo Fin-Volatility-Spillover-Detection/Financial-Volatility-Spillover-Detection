@@ -1,0 +1,29 @@
+{
+  "ayarlar": {
+    "L": 12,
+    "hidden": 32
+  },
+  "model_ayarlari": {
+    "hidden": 32
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 300,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 2,
+  "frekans": "haftalik",
+  "veri": "real",
+  "L": 12,
+  "veri_dosyasi": "artik_ff3_haftalik_1985.csv",
+  "model": "shared",
+  "asama": "grid",
+  "run_id": "L12_hidden32_s2",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-11-28T16:55:57"
+}

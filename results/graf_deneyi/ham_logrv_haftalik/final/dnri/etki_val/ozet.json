@@ -1,0 +1,25 @@
+{
+  "model": "dnri",
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 8,
+    "batch_size": 32,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.8370672770588229,
+    "jaccard_top": 0.5109475762420176,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 73,
+  "katki_saglayan_kenar": 0.4872448979591837,
+  "native_ad": "zamanla değişen kenar olasılığı, ortalama (j→i)",
+  "kararlilik_native": {
+    "spearman": 0.820212776372482,
+    "jaccard_top": 0.41366473913293483,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

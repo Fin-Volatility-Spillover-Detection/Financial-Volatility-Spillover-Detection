@@ -1,0 +1,35 @@
+{
+  "ayarlar": {
+    "L": 26,
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "sentetik",
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "sentetik",
+    "seq": 26
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 200,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 1,
+  "frekans": "haftalik",
+  "veri": "sentetik",
+  "L": 26,
+  "veri_dosyasi": "sentetik",
+  "model": "gts_p",
+  "asama": "sentetik",
+  "run_id": "L26_featssentetik_lossmse_rnn_units32_temperature0.3_s1",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-15T02:54:13"
+}

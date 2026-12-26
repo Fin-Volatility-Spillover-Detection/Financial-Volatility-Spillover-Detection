@@ -1,0 +1,48 @@
+{
+  "kontrol": {
+    "korelasyon_once_ort": 0.335088949497359,
+    "korelasyon_sonra_ort": -0.019912705411338067,
+    "korelasyon_sonra_mutlak_ort": 0.060443605118611424,
+    "otokorelasyon_once": 0.4476884144977065,
+    "otokorelasyon_sonra": 0.21063748760478332,
+    "piyasa_aciklama_r2_ort": 0.33031077408864484
+  },
+  "ridge_lambda": 10000,
+  "ridge_lambda_ic_dogrulama_mse": {
+    "1": 0.7610019788712941,
+    "10": 0.760381341842501,
+    "100": 0.7550639577191534,
+    "1000": 0.736367024011306,
+    "10000": 0.7319458465295419,
+    "100000": 0.733845494658299
+  },
+  "sinama": [
+    {
+      "model": "A: HAR (kendi geçmişi)",
+      "r2_egitim_ort": 0.20960636813681877,
+      "rmse": 0.8838956423979328,
+      "mse_degisim_A+_gore": 1.8364659854608334e-05,
+      "dm_p_A+_dan_iyi": 0.52789959239285,
+      "A+_dan_iyi_sektor": 17.0
+    },
+    {
+      "model": "A+: HAR + piyasa (geçen hafta)",
+      "r2_egitim_ort": 0.20962088318045524,
+      "rmse": 0.88388752628831,
+      "mse_degisim_A+_gore": NaN,
+      "dm_p_A+_dan_iyi": NaN,
+      "A+_dan_iyi_sektor": NaN
+    },
+    {
+      "model": "B: A+ + diğer 48 sektör",
+      "r2_egitim_ort": 0.20977440525703406,
+      "rmse": 0.8838016796132082,
+      "mse_degisim_A+_gore": -0.0001942385284628978,
+      "dm_p_A+_dan_iyi": 0.3602477623735946,
+      "A+_dan_iyi_sektor": 31.0
+    }
+  ],
+  "karar_kurali": "B, A+'yı DM p < 0.05 ile geçer VE ≥ 25/49 sektörde daha iyi",
+  "sonuc_olumlu": false,
+  "donem": "doğrulama 2013–2018 (test kullanılmadı)"
+}

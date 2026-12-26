@@ -1,0 +1,20 @@
+{
+  "model": "gvar",
+  "ayarlar": {
+    "L": 6,
+    "hidden": 16,
+    "lags": 2,
+    "lam": 0.03,
+    "lam_dyn": 1.0,
+    "loss": "mse"
+  },
+  "n_tohum": 5,
+  "kararlilik": {
+    "spearman": 0.6454731978693526,
+    "jaccard_top": 0.28109972529043137,
+    "k_top": 118,
+    "n_tohum": 5
+  },
+  "kararli_kenar": 43,
+  "katki_saglayan_kenar": 0.40688775510204084
+}

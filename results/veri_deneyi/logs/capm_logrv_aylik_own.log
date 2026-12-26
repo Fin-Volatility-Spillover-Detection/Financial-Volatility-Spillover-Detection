@@ -1,0 +1,10 @@
+=== LSTM-own (kendi geçmişi) · capm logrv aylik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/capm_logrv_aylik
+Ayrım: {'train': ['1985-01-01', '2015-12-31'], 'val': ['2016-01-01', '2019-12-31'], 'test': ['2020-01-01', '2026-09-30']}
+[own] final: L12_hidden16_lossmse × 5 tohum (deney)
+  [1/5] own L12_hidden16_lossmse s2  R²oos +0.30683  ep 73  (64 sn)
+  [2/5] own L12_hidden16_lossmse s4  R²oos +0.30730  ep 84  (68 sn)
+  [3/5] own L12_hidden16_lossmse s3  R²oos +0.30774  ep 92  (71 sn)
+  [4/5] own L12_hidden16_lossmse s0  R²oos +0.31102  ep 101  (73 sn)
+  [5/5] own L12_hidden16_lossmse s1  R²oos +0.30606  ep 120  (76 sn)
+[own] final topluluk R²oos +0.30927  yön 0.6884
+[own] doğrulama R² +0.3093  HAR'a göre MSE +2.74% (DM p 0.989, 18/49 sektör)

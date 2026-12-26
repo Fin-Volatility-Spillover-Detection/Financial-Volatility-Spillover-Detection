@@ -1,0 +1,25 @@
+{
+  "model": "gatgru",
+  "ayarlar": {
+    "L": 26,
+    "hidden": 16,
+    "heads": 2,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.8597214223217802,
+    "jaccard_top": 0.5081849551414769,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 61,
+  "katki_saglayan_kenar": 0.6989795918367347,
+  "native_ad": "dikkat ağırlığı α_ij (j→i)",
+  "kararlilik_native": {
+    "spearman": -0.04299523922128542,
+    "jaccard_top": 0.17094017094017092,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

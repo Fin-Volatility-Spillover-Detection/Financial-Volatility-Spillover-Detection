@@ -1,0 +1,22 @@
+=== G4 GTS · ham logrv haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_haftalik
+[gts] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] gts L13_featsreal_lossmse_rnn_units32_temperature0.5 s1  R²oos +0.30225  ep 28  (317 sn)
+  [2/4] gts L13_featsreal_lossmse_rnn_units32_temperature0.5 s0  R²oos +0.30104  ep 29  (322 sn)
+  [3/4] gts L13_featsreal_lossmse_rnn_units16_temperature0.5 s1  R²oos +0.30073  ep 44  (324 sn)
+  [4/4] gts L13_featsreal_lossmse_rnn_units16_temperature0.5 s0  R²oos +0.29949  ep 64  (379 sn)
+[gts] en iyi ayar: L13_featsreal_lossmse_rnn_units32_temperature0.5  topluluk R²oos +0.30252
+[gts] final: L13_featsreal_lossmse_rnn_units32_temperature0.5 × 3 tohum (deney)
+  [1/3] gts L13_featsreal_lossmse_rnn_units32_temperature0.5 s2  R²oos +0.30434  ep 26  (257 sn)
+  [2/3] gts L13_featsreal_lossmse_rnn_units32_temperature0.5 s1  R²oos +0.30225  ep 28  (266 sn)
+  [3/3] gts L13_featsreal_lossmse_rnn_units32_temperature0.5 s0  R²oos +0.30104  ep 29  (269 sn)
+[gts] final topluluk R²oos +0.30355  yön 0.7099
+[gts] etki matrisi…
+[gts] öğrenilen ağ kararlılığı (Spearman) 0.548
+[gts] sentetik test…
+[gts] sentetik: L13_featssentetik_lossmse_rnn_units32_temperature0.5 × 3 tohum (sentetik)
+  [1/3] gts L13_featssentetik_lossmse_rnn_units32_temperature0.5 s1  R²oos +0.01182  ep 32  (290 sn)
+  [2/3] gts L13_featssentetik_lossmse_rnn_units32_temperature0.5 s0  R²oos +0.03665  ep 96  (505 sn)
+  [3/3] gts L13_featssentetik_lossmse_rnn_units32_temperature0.5 s2  R²oos +0.02056  ep 87  (506 sn)
+[gts] sentetik topluluk R²oos +0.03670  yön 0.5748
+[gts] sentetik: GIRF AUROC 0.943  öğrenilen ağ AUROC 0.499
+[gts] doğrulama R² +0.3035  HAR'a göre MSE -4.53% (DM p 0.000, 45/49 sektör)

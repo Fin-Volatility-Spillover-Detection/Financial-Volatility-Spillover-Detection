@@ -1,0 +1,3 @@
+ayar,hp_L,hp_rnn_units,hp_emb,hp_cheb_k,hp_num_layers,hp_directed,hp_loss,topluluk_r2_oos,topluluk_yon_isabeti,topluluk_rmse,ort_r2_oos,std_r2_oos,ort_en_iyi_epoch,ort_etkin_kenar
+L13_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32,13,32,10,2,2,True,mse,0.293987,0.707418,0.934042,0.289769,0.00067866,34,
+L26_cheb_k2_directedTrue_emb10_lossmse_num_layers2_rnn_units32,26,32,10,2,2,True,mse,0.292063,0.708301,0.935314,0.287798,0.000773707,34.5,

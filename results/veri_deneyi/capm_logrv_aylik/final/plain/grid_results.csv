@@ -1,0 +1,5 @@
+ayar,hp_L,hp_hidden,hp_dropout,hp_weight_decay,hp_loss,topluluk_r2_oos,topluluk_yon_isabeti,topluluk_rmse,ort_r2_oos,std_r2_oos,ort_en_iyi_epoch,ort_etkin_kenar
+L12_dropout0.3_hidden64_lossmse_weight_decay0.001,12,64,0.3,0.001,mse,0.146774,0.624575,0.668939,0.13861,0.0171759,38.3333,
+L3_dropout0.3_hidden64_lossmse_weight_decay0.001,3,64,0.3,0.001,mse,0.135738,0.613946,0.673252,0.130011,0.0113103,36.3333,
+L12_dropout0.3_hidden16_lossmse_weight_decay0.001,12,16,0.3,0.001,mse,0.109967,0.621173,0.683216,0.0862435,0.0326218,74,
+L3_dropout0.3_hidden16_lossmse_weight_decay0.001,3,16,0.3,0.001,mse,0.10906,0.607568,0.683564,0.0730464,0.0470557,58,

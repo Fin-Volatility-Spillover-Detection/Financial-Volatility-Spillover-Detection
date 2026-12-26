@@ -1,0 +1,19 @@
+=== M2 IMV-LSTM · capm logrv 2haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/capm_logrv_2haftalik
+Ayrım: {'train': ['1985-01-01', '2015-12-31'], 'val': ['2016-01-01', '2019-12-31'], 'test': ['2020-01-01', '2026-09-30']}
+[imv] ızgara: 2 ayar × 3 tohum = 6 eğitim
+  [1/6] imv L6_dropout0.2_hidden8_lossmse s0  R²oos +0.05104  ep 22  (19 sn)
+  [2/6] imv L26_dropout0.2_hidden8_lossmse s0  R²oos +0.03732  ep 21  (55 sn)
+  [3/6] imv L6_dropout0.2_hidden8_lossmse s1  R²oos +0.15425  ep 196  (62 sn)
+  [4/6] imv L6_dropout0.2_hidden8_lossmse s2  R²oos +0.11483  ep 198  (62 sn)
+  [5/6] imv L26_dropout0.2_hidden8_lossmse s1  R²oos +0.09737  ep 108  (98 sn)
+  [6/6] imv L26_dropout0.2_hidden8_lossmse s2  R²oos +0.09749  ep 117  (107 sn)
+[imv] en iyi ayar: L6_dropout0.2_hidden8_lossmse  topluluk R²oos +0.14083
+[imv] final: L6_dropout0.2_hidden8_lossmse × 5 tohum (deney)
+  [1/5] imv L6_dropout0.2_hidden8_lossmse s0  R²oos +0.05104  ep 22  (19 sn)
+  [2/5] imv L6_dropout0.2_hidden8_lossmse s4  R²oos +0.12533  ep 165  (54 sn)
+  [3/5] imv L6_dropout0.2_hidden8_lossmse s1  R²oos +0.15425  ep 196  (54 sn)
+  [4/5] imv L6_dropout0.2_hidden8_lossmse s2  R²oos +0.11483  ep 198  (55 sn)
+  [5/5] imv L6_dropout0.2_hidden8_lossmse s3  R²oos +0.14235  ep 198  (55 sn)
+[imv] final topluluk R²oos +0.14662  yön 0.6238
+[imv] etki matrisi…
+[imv] doğrulama R² +0.1466  HAR'a göre MSE +11.11% (DM p 1.000, 20/49 sektör)

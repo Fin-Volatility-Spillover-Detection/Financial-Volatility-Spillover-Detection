@@ -1,0 +1,25 @@
+{
+  "model": "gatgru_p",
+  "ayarlar": {
+    "L": 26,
+    "hidden": 32,
+    "heads": 4,
+    "loss": "mse"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.9258788534573255,
+    "jaccard_top": 0.6000530367265139,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 94,
+  "katki_saglayan_kenar": 0.7117346938775511,
+  "native_ad": "öğrenilen ağ, sektörler arası kısım (piyasa düğümü ayrı)",
+  "kararlilik_native": {
+    "spearman": 0.9595119227904696,
+    "jaccard_top": 0.647917600619203,
+    "k_top": 118,
+    "n_tohum": 10
+  }
+}

@@ -1,0 +1,22 @@
+=== StemGNN · ham logrv haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_haftalik
+[stemgnn] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] stemgnn L13_lossmse_multi3_units16 s0  R²oos +0.29116  ep 11  (69 sn)
+  [2/4] stemgnn L13_lossmse_multi3_units16 s1  R²oos +0.28842  ep 17  (78 sn)
+  [3/4] stemgnn L26_lossmse_multi3_units16 s1  R²oos +0.28596  ep 17  (113 sn)
+  [4/4] stemgnn L26_lossmse_multi3_units16 s0  R²oos +0.29002  ep 19  (116 sn)
+[stemgnn] en iyi ayar: L13_lossmse_multi3_units16  topluluk R²oos +0.29180
+[stemgnn] final: L13_lossmse_multi3_units16 × 3 tohum (deney)
+  [1/3] stemgnn L13_lossmse_multi3_units16 s2  R²oos +0.28604  ep 9  (47 sn)
+  [2/3] stemgnn L13_lossmse_multi3_units16 s0  R²oos +0.29116  ep 11  (49 sn)
+  [3/3] stemgnn L13_lossmse_multi3_units16 s1  R²oos +0.28842  ep 17  (54 sn)
+[stemgnn] final topluluk R²oos +0.29075  yön 0.7042
+[stemgnn] etki matrisi…
+[stemgnn] öğrenilen ağ kararlılığı (Spearman) 0.956
+[stemgnn] sentetik test…
+[stemgnn] sentetik: L13_lossmse_multi3_units16 × 3 tohum (sentetik)
+  [1/3] stemgnn L13_lossmse_multi3_units16 s0  R²oos +0.00263  ep 8  (45 sn)
+  [2/3] stemgnn L13_lossmse_multi3_units16 s2  R²oos +0.00267  ep 8  (45 sn)
+  [3/3] stemgnn L13_lossmse_multi3_units16 s1  R²oos +0.00300  ep 10  (47 sn)
+[stemgnn] sentetik topluluk R²oos +0.00283  yön 0.5201
+[stemgnn] sentetik: GIRF AUROC 0.545  öğrenilen ağ AUROC 0.547
+[stemgnn] doğrulama R² +0.2907  HAR'a göre MSE -2.78% (DM p 0.021, 43/49 sektör)

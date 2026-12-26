@@ -1,0 +1,3 @@
+ayar,hp_L,hp_hidden,hp_dropout,hp_loss,topluluk_r2_oos,topluluk_yon_isabeti,topluluk_rmse,ort_r2_oos,std_r2_oos,ort_en_iyi_epoch,ort_etkin_kenar
+L26_dropout0.2_hidden8_lossmse,26,8,0.2,mse,2.97679e-05,0.520408,4.05527,1.80641e-05,7.30093e-05,3,
+L6_dropout0.2_hidden8_lossmse,6,8,0.2,mse,-3.1786e-05,0.517465,4.0554,-3.40022e-05,8.8241e-05,3.33333,

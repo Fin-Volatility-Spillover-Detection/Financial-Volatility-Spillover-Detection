@@ -1,0 +1,50 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "real",
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "rnn_units": 32,
+    "temperature": 0.3,
+    "feats": "real",
+    "seq": 13
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 200,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 7,
+  "frekans": "2haftalik",
+  "veri": "ham",
+  "L": 13,
+  "veri_dosyasi": "49_sektor_gunluk_1983.csv",
+  "model": "gts_p",
+  "asama": "final",
+  "run_id": "L13_featsreal_lossmse_rnn_units32_temperature0.3_s7",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-15T00:50:40",
+  "hedef": "logrv",
+  "ayrim": {
+    "train": [
+      "1985-01-01",
+      "2015-12-31"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "test": [
+      "2020-01-01",
+      "2026-09-30"
+    ]
+  }
+}

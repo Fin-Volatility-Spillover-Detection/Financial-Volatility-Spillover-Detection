@@ -1,0 +1,9 @@
+{
+  "ayarlar": {
+    "L": 26,
+    "hidden": 32,
+    "heads": 2,
+    "loss": "mse"
+  },
+  "secim": "tgat_p ızgarasından (aynı ayar)"
+}

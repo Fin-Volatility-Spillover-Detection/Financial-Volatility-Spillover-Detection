@@ -8,3 +8,15 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# LSTM: model ağırlıkları ve eğitim günlükleri git dışı (kayıtlar ve grafikler git içi)
+results/**/*.pt
+results/lstm/logs/
+
+# kişisel notlar
+capm_verisi.md
+elli_sektor_graph.md
+gunluk_log_rv.md
+ham_veri.md
+final_sunum.md
+graph_deneyi.md

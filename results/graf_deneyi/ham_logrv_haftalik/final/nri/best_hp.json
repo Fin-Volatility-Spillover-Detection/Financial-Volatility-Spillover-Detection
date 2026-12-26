@@ -1,0 +1,8 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 16,
+    "loss": "mse"
+  },
+  "secim": "tek ayar (ızgara yok)"
+}

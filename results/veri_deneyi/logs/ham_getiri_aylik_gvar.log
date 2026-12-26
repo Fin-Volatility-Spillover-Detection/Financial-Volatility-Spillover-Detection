@@ -1,0 +1,37 @@
+=== M3 LSTM-GVAR · ham getiri aylik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/ham_getiri_aylik
+Ayrım: {'train': ['1985-01-01', '2015-12-31'], 'val': ['2016-01-01', '2019-12-31'], 'test': ['2020-01-01', '2026-09-30']}
+[gvar] ızgara: 8 ayar × 3 tohum = 24 eğitim
+  [1/24] gvar L3_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s2  R²oos -0.02121  ep 2  (4 sn)
+  [2/24] gvar L3_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s0  R²oos -0.02188  ep 4  (4 sn)
+  [3/24] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s0  R²oos -0.02011  ep 4  (4 sn)
+  [4/24] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s1  R²oos -0.00568  ep 5  (4 sn)
+  [5/24] gvar L3_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s1  R²oos -0.00972  ep 5  (4 sn)
+  [6/24] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s2  R²oos -0.01728  ep 2  (5 sn)
+  [7/24] gvar L3_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s2  R²oos -0.08224  ep 2  (6 sn)
+  [8/24] gvar L3_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s1  R²oos -0.01232  ep 6  (6 sn)
+  [9/24] gvar L3_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s0  R²oos -0.05653  ep 6  (6 sn)
+  [10/24] gvar L3_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s0  R²oos -0.05358  ep 6  (6 sn)
+  [11/24] gvar L3_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s1  R²oos -0.00958  ep 5  (7 sn)
+  [12/24] gvar L3_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s2  R²oos -0.07736  ep 2  (7 sn)
+  [13/24] gvar L12_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s0  R²oos -0.02593  ep 4  (8 sn)
+  [14/24] gvar L12_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s1  R²oos -0.01180  ep 4  (8 sn)
+  [15/24] gvar L12_hidden16_lags1_lam0.003_lam_dyn1.0_lossmse s2  R²oos -0.02149  ep 3  (8 sn)
+  [16/24] gvar L12_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s0  R²oos -0.02267  ep 4  (8 sn)
+  [17/24] gvar L12_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s1  R²oos -0.00922  ep 4  (9 sn)
+  [18/24] gvar L12_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s2  R²oos -0.01656  ep 3  (9 sn)
+  [19/24] gvar L12_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s0  R²oos -0.05379  ep 5  (9 sn)
+  [20/24] gvar L12_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s1  R²oos -0.02640  ep 9  (10 sn)
+  [21/24] gvar L12_hidden16_lags2_lam0.003_lam_dyn1.0_lossmse s2  R²oos -0.07136  ep 1  (10 sn)
+  [22/24] gvar L12_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s0  R²oos -0.05155  ep 5  (10 sn)
+  [23/24] gvar L12_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s1  R²oos -0.02178  ep 9  (10 sn)
+  [24/24] gvar L12_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse s2  R²oos -0.06970  ep 1  (10 sn)
+[gvar] en iyi ayar: L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse  topluluk R²oos -0.00658
+[gvar] final: L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse × 5 tohum (deney)
+  [1/5] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s2  R²oos -0.01728  ep 2  (3 sn)
+  [2/5] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s0  R²oos -0.02011  ep 4  (3 sn)
+  [3/5] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s1  R²oos -0.00568  ep 5  (3 sn)
+  [4/5] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s3  R²oos +0.00417  ep 12  (4 sn)
+  [5/5] gvar L3_hidden16_lags1_lam0.03_lam_dyn1.0_lossmse s4  R²oos +0.00143  ep 14  (4 sn)
+[gvar] final topluluk R²oos +0.01013  yön 0.5026
+[gvar] etki matrisi…
+[gvar] doğrulama R² +0.0101  HAR'a göre MSE -3.50% (DM p 0.172, 37/49 sektör)

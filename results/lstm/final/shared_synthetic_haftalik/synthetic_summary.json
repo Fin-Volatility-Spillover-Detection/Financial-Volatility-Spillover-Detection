@@ -1,0 +1,29 @@
+{
+  "model": "shared",
+  "ayarlar": {
+    "L": 4,
+    "hidden": 32
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "synthetic",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.3340889175671733,
+    "r2_oos": 0.003180649134514435,
+    "yon_isabeti": 0.5208971767620786
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.003233243282137699,
+    0.0031034988613194425,
+    0.0031780682632794877
+  ],
+  "run_dirs": [
+    "results/lstm/runs/shared/synthetic/L4_hidden32_s0",
+    "results/lstm/runs/shared/synthetic/L4_hidden32_s1",
+    "results/lstm/runs/shared/synthetic/L4_hidden32_s2"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "tgat_p",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 32,
+    "heads": 4,
+    "loss": "mse"
+  },
+  "n_tohum": 10,
+  "kararlilik": {
+    "spearman": 0.4357779439273545,
+    "jaccard_top": 0.30165586864119615,
+    "k_top": 118,
+    "n_tohum": 10
+  },
+  "kararli_kenar": 52,
+  "katki_saglayan_kenar": 0.6322278911564626,
+  "native_ad": "öğrenilen ağ, sektörler arası kısım (piyasa düğümü ayrı)",
+  "kararlilik_native": {
+    "spearman": 0.9822877273997438,
+    "jaccard_top": 0.715475273870878,
+    "k_top": 118,
+    "n_tohum": 10
+  }
+}

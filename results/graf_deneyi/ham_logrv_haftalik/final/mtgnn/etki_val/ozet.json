@@ -1,0 +1,27 @@
+{
+  "model": "mtgnn",
+  "ayarlar": {
+    "L": 26,
+    "subgraph_size": 10,
+    "node_dim": 16,
+    "dropout": 0.3,
+    "weight_decay": 0.0001,
+    "loss": "mse"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": -0.011935386061394002,
+    "jaccard_top": 0.04442610858169791,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 1,
+  "katki_saglayan_kenar": 0.576530612244898,
+  "native_ad": "öğrenilen tek yönlü seyrek A (j→i)",
+  "kararlilik_native": {
+    "spearman": 0.003984666453054605,
+    "jaccard_top": 0.032126772678592756,
+    "k_top": 118,
+    "n_tohum": 3
+  }
+}

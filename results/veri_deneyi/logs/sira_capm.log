@@ -1,0 +1,20 @@
+12 iş sırada
+[1/12] capm_logrv_aylik gvar: TAMAM 0.4 dk  doğrulama R² +0.1739  HAR'a göre MSE +22.87% (DM p 1.000, 15/49 sektör)
+[2/12] capm_logrv_aylik plain: TAMAM 0.3 dk  doğrulama R² +0.1522  HAR'a göre MSE +26.10% (DM p 1.000, 15/49 sektör)
+[3/12] capm_logrv_aylik imv: TAMAM 0.7 dk  doğrulama R² +0.0774  HAR'a göre MSE +37.22% (DM p 1.000, 14/49 sektör)
+[4/12] capm_logrv_aylik shared: TAMAM 2.5 dk  doğrulama R² +0.3143  HAR'a göre MSE +1.99% (DM p 0.983, 14/49 sektör)
+[5/12] capm_logrv_aylik clstm: TAMAM 2.8 dk  doğrulama R² +0.3116  HAR'a göre MSE +2.39% (DM p 0.975, 19/49 sektör)
+[6/12] capm_logrv_aylik own: TAMAM 1.3 dk  doğrulama R² +0.3093  HAR'a göre MSE +2.74% (DM p 0.989, 18/49 sektör)
+[7/12] capm_logrv_2haftalik gvar: TAMAM 0.5 dk  doğrulama R² +0.1389  HAR'a göre MSE +12.11% (DM p 1.000, 16/49 sektör)
+[8/12] capm_logrv_2haftalik plain: TAMAM 0.7 dk  doğrulama R² +0.1528  HAR'a göre MSE +10.30% (DM p 1.000, 20/49 sektör)
+[9/12] capm_logrv_2haftalik imv: TAMAM 2.8 dk  doğrulama R² +0.1466  HAR'a göre MSE +11.11% (DM p 1.000, 20/49 sektör)
+[10/12] capm_logrv_2haftalik shared: TAMAM 16.9 dk  doğrulama R² +0.2467  HAR'a göre MSE -1.93% (DM p 0.006, 42/49 sektör)
+[11/12] capm_logrv_2haftalik clstm: TAMAM 11.6 dk  doğrulama R² +0.2395  HAR'a göre MSE -0.98% (DM p 0.173, 37/49 sektör)
+[12/12] capm_logrv_2haftalik own: TAMAM 7.5 dk  doğrulama R² +0.2406  HAR'a göre MSE -1.12% (DM p 0.094, 38/49 sektör)
+Bitti: 48 dk. Tablo: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/karsilastirma.csv
+4 iş sırada
+[1/4] capm_logrv_haftalik gvar: TAMAM 1.0 dk  doğrulama R² +0.1172  HAR'a göre MSE +8.98% (DM p 1.000, 15/49 sektör)
+[2/4] capm_logrv_haftalik plain: TAMAM 1.2 dk  doğrulama R² +0.1363  HAR'a göre MSE +6.61% (DM p 1.000, 18/49 sektör)
+[3/4] capm_logrv_haftalik imv: TAMAM 11.2 dk  doğrulama R² +0.1378  HAR'a göre MSE +6.43% (DM p 1.000, 21/49 sektör)
+[4/4] capm_logrv_haftalik shared: TAMAM 84.1 dk  doğrulama R² +0.1949  HAR'a göre MSE -0.62% (DM p 0.069, 40/49 sektör)
+Bitti: 98 dk. Tablo: /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/karsilastirma.csv

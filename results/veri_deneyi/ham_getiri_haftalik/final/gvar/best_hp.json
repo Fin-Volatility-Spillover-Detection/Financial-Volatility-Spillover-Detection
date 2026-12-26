@@ -1,0 +1,12 @@
+{
+  "ayarlar": {
+    "L": 52,
+    "hidden": 16,
+    "lags": 1,
+    "lam": 0.003,
+    "lam_dyn": 1.0,
+    "loss": "mse"
+  },
+  "secim": "3 tohum topluluğunun doğrulama R²_oos'u",
+  "dogrulama_r2_oos": 0.014175636863943963
+}

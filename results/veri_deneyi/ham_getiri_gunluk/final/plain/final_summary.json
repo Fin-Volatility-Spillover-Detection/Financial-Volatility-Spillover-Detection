@@ -1,0 +1,38 @@
+{
+  "model": "plain",
+  "ayarlar": {
+    "L": 22,
+    "hidden": 16,
+    "dropout": 0.3,
+    "weight_decay": 0.001,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "veri": "deney",
+  "frekans": "gunluk",
+  "topluluk_dogrulama": {
+    "rmse": 1.2365159441212212,
+    "r2_oos": 0.00028235967116196914,
+    "yon_isabeti": 0.5021909360165537
+  },
+  "tohum_dogrulama_r2_oos": [
+    -0.0005148839485826784,
+    -0.00043320398958002215,
+    -0.0016242006507860562,
+    -0.0015937106371228804,
+    -7.908281307478227e-05
+  ],
+  "run_dirs": [
+    "results/veri_deneyi/ham_getiri_gunluk/runs/plain/final/L22_dropout0.3_hidden16_lossmse_weight_decay0.001_s0",
+    "results/veri_deneyi/ham_getiri_gunluk/runs/plain/final/L22_dropout0.3_hidden16_lossmse_weight_decay0.001_s1",
+    "results/veri_deneyi/ham_getiri_gunluk/runs/plain/final/L22_dropout0.3_hidden16_lossmse_weight_decay0.001_s2",
+    "results/veri_deneyi/ham_getiri_gunluk/runs/plain/final/L22_dropout0.3_hidden16_lossmse_weight_decay0.001_s3",
+    "results/veri_deneyi/ham_getiri_gunluk/runs/plain/final/L22_dropout0.3_hidden16_lossmse_weight_decay0.001_s4"
+  ]
+}

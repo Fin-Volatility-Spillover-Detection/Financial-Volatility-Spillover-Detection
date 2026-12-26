@@ -1,0 +1,30 @@
+{
+  "model": "plain",
+  "veri": "synthetic",
+  "bolum": "val",
+  "ayarlar": {
+    "L": 52,
+    "hidden": 64,
+    "dropout": 0.3,
+    "weight_decay": 0.001,
+    "loss": "huber"
+  },
+  "n_tohum": 3,
+  "kararlilik": {
+    "spearman": 0.6049531089694354,
+    "jaccard_top": 0.6939151731343879,
+    "k_top": 118,
+    "n_tohum": 3
+  },
+  "kararli_kenar": 91,
+  "birimler": "etki/asimetri/buyukluk: σ_i cinsinden, ±1σ_j şok; etki_yuzde: yüzde puan, 1σ_j şok",
+  "sentetik": {
+    "kenar_auroc": 0.99535519620448,
+    "isaret_dogrulugu": 1.0,
+    "asimetri_isaret_dogrulugu": 0.7777777777777778,
+    "asimetri_auroc": 0.5340501792114696,
+    "gercek_kenar": 98,
+    "dogrusal_kenar": 62,
+    "dogrusal_olmayan_kenar": 36
+  }
+}

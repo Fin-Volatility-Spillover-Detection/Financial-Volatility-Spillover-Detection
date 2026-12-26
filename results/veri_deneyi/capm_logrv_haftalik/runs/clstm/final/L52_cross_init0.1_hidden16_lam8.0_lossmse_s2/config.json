@@ -1,0 +1,49 @@
+{
+  "ayarlar": {
+    "L": 52,
+    "hidden": 16,
+    "lam": 8.0,
+    "cross_init": 0.1,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "hidden": 16,
+    "lam": 8.0,
+    "cross_init": 0.1
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 200,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 2,
+  "frekans": "haftalik",
+  "veri": "capm",
+  "L": 52,
+  "veri_dosyasi": "artik_capm_gunluk_1985.csv",
+  "model": "clstm",
+  "asama": "final",
+  "run_id": "L52_cross_init0.1_hidden16_lam8.0_lossmse_s2",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-11T01:31:35",
+  "hedef": "logrv",
+  "ayrim": {
+    "train": [
+      "1985-01-01",
+      "2015-12-31"
+    ],
+    "val": [
+      "2016-01-01",
+      "2019-12-31"
+    ],
+    "test": [
+      "2020-01-01",
+      "2026-09-30"
+    ]
+  }
+}

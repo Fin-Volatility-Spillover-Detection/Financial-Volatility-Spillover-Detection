@@ -1,0 +1,120 @@
+% M1 (cLSTM + grup-lasso) bulgulari. Derleme: tectonic docs/raporlar/m1_clstm_bulgular.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{turkish}
+\usepackage[a4paper,margin=1.8cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep,leftmargin=1.2em}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.7em}{0.25em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\newcommand{\Rtwo}{R^2_{\mathrm{oos}}}
+
+\begin{document}
+
+{\large\bfseries M1 (cLSTM + grup-lasso): haftalık FF3 artıklarında sektörler arası etki — bulgular}\\[0.2em]
+{\small Salih Cengiz · 29 Kasım 2026 · Ara rapor: sonuçlar \textbf{doğrulama dönemine} (2013–2018) aittir; test dönemi (2019–2026) henüz çalıştırılmadı.}
+
+\vspace{0.4em}
+\fcolorbox{gray!40}{gray!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Özet.} M1 tahminde Zero'yu az farkla geçiyor ($\Rtwo = +\%0{,}121$; Diebold–Mariano tek yönlü $p = 0{,}041$).
+Ancak gerçek veride \textbf{güvenilir bir sektörler arası ağ bulamıyor}: bulunan kenarlar tohumdan tohuma değişiyor
+ve tahmine katkı sağlamıyor; tahmin kazancı sektörlerin kendi geçmişinden geliyor. Aynı model, bilinen bir ağın
+yerleştirildiği sentetik veride ağı neredeyse kusursuz buluyor (kenar AUROC $0{,}99$). Yöntem çalışıyor;
+haftalık FF3 artıklarında örneklem dışında ölçülebilir bir sektörler arası etki görünmüyor.}}
+
+\section{Kurulum}
+\begin{itemize}
+  \item \textbf{Veri ve hedef:} 49 ABD sektörünün haftalık FF3 artıkları (1985–2026). Hedef $r_{i,t+1}$; girdi son $L$ haftanın 49 artığı.
+        Ayrım: eğitim 1985–2012, doğrulama 2013–2018, test 2019–2026. Ölçek sadece eğitim döneminden.
+  \item \textbf{Model} (Tank vd., 2022, \emph{Neural Granger Causality}): her hedef sektör için ayrı bir LSTM. Kaynak sektör $j$'nin
+        $i$'nin LSTM'ine giden girdi ağırlıkları bir grup; grup-lasso cezası bir grubu tamamen sıfıra çekerse
+        “$j$, $i$'nin Granger nedeni değil''. Kendi geçmişi cezalanmaz; sektörler arası ağırlıklar küçük başlatılır.
+  \item \textbf{Ayar seçimi} (sadece doğrulama): 24 ayar × 3 tohum. Seçilen: $L = 52$, gizli boyut 16, $\lambda = 4$, MSE.
+        Son model 10 tohumun topluluğu. Toplam 85 eğitim, $\approx$17 CPU-saat.
+  \item \textbf{Etki ölçüsü:} $\pm1\sigma$ şokla bir adım genelleştirilmiş etki-tepki (GIRF): etki $=(E^+ - E^-)/2$,
+        asimetri $= E^+ + E^-$; ayrıca girdi ablasyonuyla tahmine katkı ($\Delta$MSE).
+\end{itemize}
+
+\section{Tahmin sonuçları (doğrulama 2013–2018, 313 hafta)}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Model & $\Rtwo$ & Yön isabeti & RMSE (\%) & DM $p$ (Zero'ya karşı, tek yönlü) \\
+\midrule
+M1 cLSTM + grup-lasso & $+\%0{,}121$ & $\%50{,}24$ & 1,9219 & $0{,}041$ \\
+Paylaşımlı LSTM (kendi geçmişi) & $+\%0{,}038$ & $\%50{,}54$ & 1,9227 & $0{,}299$ \\
+Zero & $0$ & — & 1,9231 & — \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item 10 tohumun 9'unda $\Rtwo > 0$; 49 sektörün 29'unda pozitif (en iyi ElcEq $+\%1{,}42$, en kötü Banks $-\%1{,}77$).
+  \item M1 ile paylaşımlı LSTM arasındaki fark anlamlı değil (DM $p = 0{,}13$).
+  \item Doğrulama dönemi erken durdurma ve ayar seçiminde de kullanıldığı için bu değerler hafif iyimserdir.
+\end{itemize}
+
+\section{Izgaradan ipucu: kenarlar tahmine katkı sağlamıyor}
+$L = 52$, gizli boyut 16'da yalnızca $\lambda$ değişince (3 tohum topluluğu):
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Ayar & Sektörler arası etkin kenar (en çok 2352) & $\Rtwo$ \\
+\midrule
+$\lambda = 2$ (MSE / Huber) & 2218 / 1420 & $+\%0{,}060$ / $+\%0{,}139$ \\
+$\lambda = 4$ (seçilen, MSE) & 384 & $+\%0{,}144$ \\
+$\lambda = 8$ (MSE / Huber) & \textbf{0} & $+\%0{,}140$ / $+\%0{,}142$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Hiç kenarı olmayan model (her sektör yalnızca kendi geçmişi) en iyi modelle aynı düzeyde; çok kenar sonucu bozuyor.
+
+\section{Etki matrisi (gerçek veri): kararlı değil}
+\begin{itemize}
+  \item 10 tohumun etki matrisleri arasında Spearman korelasyonu \textbf{0,01}; en güçlü \%5 kenarın Jaccard benzerliği 0,03.
+  \item Etkin kenar sayısı tohuma göre 36 ile 1280 arasında. Hiçbir kenar tohumların \%70'inde seçilmiyor (en yüksek \%60): \textbf{kararlı kenar 0}.
+  \item Ablasyon: kenarların yalnızca \%41'i tahmine katkı sağlıyor, ortalama $\Delta$MSE $\approx 0$. En büyük etki, 1$\sigma$ şokta 0,0025 yüzde puan.
+  \item Eğitim boyunca etkin kenar sayısı 100–1000 arasında dalgalanıyor, oturmuyor.
+\end{itemize}
+
+\section{Sentetik deney: bilinen ağı geri bulma}
+Yöntemin bir ağı bulabildiğini sınamak için gerçek veriyle aynı tarihler, sektör adları ve ölçekle sentetik bir seri ürettik.
+Her sektörün 2 rastgele kaynağı var (toplam \textbf{98 kenar}, katsayı $\pm0{,}2$; kendi gecikmesi 0,05; kalın kuyruklu $t_5$ gürültü):
+\[
+z_{i,t+1} = 0{,}05\,z_{i,t} + \textstyle\sum_{j \in \mathcal{K}(i)} c_{ij}\, f_{ij}(z_{j,t}) + \varepsilon_{i,t+1},\qquad
+f \in \{x,\ 2\min(x,0),\ 2\max(x,0)\}.
+\]
+62 kenar doğrusal, 36'sı asimetrik (“yalnızca düşüş'' veya “yalnızca artış'' aktarıyor).
+M1 \textbf{aynı ayarlarla} 3 tohumla eğitildi ve aynı etki analizi uygulandı:
+$\Rtwo = +\%4{,}64$, yön isabeti $\%58{,}8$; \textbf{kenar AUROC 0,99}, etki işareti doğruluğu 0,99, asimetri işareti doğruluğu 0,72.
+Doğrusal olmayan kenarları doğrusal olanlardan ayırma gücü ise sınırlı (AUROC 0,56).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../../results/lstm/figures/clstm_synthetic/sentetik_ag.png}
+\caption{Sentetik veride bilinen ağ (sol) ve M1'in GIRF ile bulduğu etki matrisi (sağ). Satır: etkilenen sektör $i$, sütun: etkileyen $j$;
+mavi pozitif, kırmızı negatif. Her panel kendi renk ölçeğinde (model katsayıları küçülterek tahmin ediyor). Desen neredeyse birebir örtüşüyor.}
+\end{figure}
+
+\section{Yorum ve sonraki adımlar}
+\begin{itemize}
+  \item \textbf{Yöntem çalışıyor, sinyal yok:} veride bir ağ olsaydı M1 onu bulurdu. Sentetik veride sektörler arası sinyal $\Rtwo$'u
+        $\approx\%4{,}6$'ya çıkarırken gerçek veride toplam kazanç $\%0{,}12$ ve bunun neredeyse tamamı sektörlerin kendi geçmişinden.
+  \item \textbf{Olası nedenler:} FF3, büyük sektörlerden yayılan etkinin bir kısmını “piyasa'' olarak çıkarıyor olabilir;
+        haftalık ufukta bilgi hızla fiyatlanıyor olabilir (literatürdeki çapraz öngörülebilirlik bulguları çoğunlukla aylık).
+  \item \textbf{Sonraki adımlar:} (1) LSTM-own: M1'in ayarlarıyla, sektörler arası ağırlıklar kapalı (doğrudan katkı testi);
+        (2) sağlamlık: CAPM artıkları ve aylık frekans; (3) diğer adaylar (LSTM-GVAR, IMV-LSTM);
+        (4) test dönemi, seçilen model için bir kez.
+\end{itemize}
+
+\end{document}

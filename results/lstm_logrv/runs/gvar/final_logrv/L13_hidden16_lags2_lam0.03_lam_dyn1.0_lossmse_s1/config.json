@@ -1,0 +1,37 @@
+{
+  "ayarlar": {
+    "L": 13,
+    "hidden": 16,
+    "lags": 2,
+    "lam": 0.03,
+    "lam_dyn": 1.0,
+    "loss": "mse"
+  },
+  "model_ayarlari": {
+    "hidden": 16,
+    "lags": 2,
+    "lam": 0.03,
+    "lam_dyn": 1.0
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 200,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "mse",
+    "huber_delta": 1.0
+  },
+  "tohum": 1,
+  "frekans": "haftalik",
+  "veri": "logrv",
+  "L": 13,
+  "veri_dosyasi": "oynaklik_rv_ff3_haftalik_1985.csv",
+  "model": "gvar",
+  "asama": "final_logrv",
+  "run_id": "L13_hidden16_lags2_lam0.03_lam_dyn1.0_lossmse_s1",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-12-07T07:38:44",
+  "hedef": "log RV (eğitim ortalaması çıkarılmış)"
+}

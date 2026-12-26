@@ -1,0 +1,31 @@
+{
+  "model": "dnri",
+  "ayarlar": {
+    "L": 13,
+    "n_hid": 8,
+    "batch_size": 32,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "sentetik",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.3734217666948876,
+    "r2_oos": 0.00011296763758583683,
+    "yon_isabeti": 0.5244309262166404
+  },
+  "tohum_dogrulama_r2_oos": [
+    -0.00023404132522397703,
+    -1.2819078176740106e-05,
+    -0.0004547363680433847
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_haftalik/runs/dnri/sentetik/L13_batch_size32_lossmse_n_hid8_s0",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/dnri/sentetik/L13_batch_size32_lossmse_n_hid8_s1",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/dnri/sentetik/L13_batch_size32_lossmse_n_hid8_s2"
+  ]
+}

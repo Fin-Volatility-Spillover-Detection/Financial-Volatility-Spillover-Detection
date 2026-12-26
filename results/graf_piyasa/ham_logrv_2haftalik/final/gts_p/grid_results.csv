@@ -1,0 +1,9 @@
+ayar,hp_L,hp_rnn_units,hp_temperature,hp_feats,hp_loss,topluluk_r2_oos,topluluk_yon_isabeti,topluluk_rmse,ort_r2_oos,std_r2_oos,ort_en_iyi_epoch,ort_etkin_kenar
+L13_featsreal_lossmse_rnn_units32_temperature0.3,13,32,0.3,real,mse,0.370124,0.730181,0.735188,0.366691,0.00157131,49,
+L13_featsreal_lossmse_rnn_units32_temperature0.5,13,32,0.5,real,mse,0.369722,0.729592,0.735422,0.366665,0.00183938,48,
+L13_featsreal_lossmse_rnn_units16_temperature0.3,13,16,0.3,real,mse,0.369491,0.732143,0.735557,0.364521,0.00370738,96.3333,
+L13_featsreal_lossmse_rnn_units16_temperature0.5,13,16,0.5,real,mse,0.366443,0.733713,0.737333,0.361555,0.00135163,42.6667,
+L6_featsreal_lossmse_rnn_units32_temperature0.5,6,32,0.5,real,mse,0.36596,0.731947,0.737614,0.363168,0.00178298,46.3333,
+L6_featsreal_lossmse_rnn_units32_temperature0.3,6,32,0.3,real,mse,0.365246,0.731358,0.738029,0.363033,0.00194027,39.6667,
+L6_featsreal_lossmse_rnn_units16_temperature0.5,6,16,0.5,real,mse,0.359371,0.730573,0.741437,0.35411,0.00893653,96,
+L6_featsreal_lossmse_rnn_units16_temperature0.3,6,16,0.3,real,mse,0.357615,0.729592,0.742452,0.352594,0.0101705,94.3333,

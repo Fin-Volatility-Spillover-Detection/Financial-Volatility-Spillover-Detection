@@ -1,0 +1,27 @@
+=== M1 cLSTM + grup-lasso · capm logrv 2haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/veri_deneyi/capm_logrv_2haftalik
+Ayrım: {'train': ['1985-01-01', '2015-12-31'], 'val': ['2016-01-01', '2019-12-31'], 'test': ['2020-01-01', '2026-09-30']}
+[clstm] ızgara: 4 ayar × 3 tohum = 12 eğitim
+  [1/12] clstm L6_cross_init0.1_hidden16_lam2.0_lossmse s1  R²oos +0.19076  ep 22  (31 sn)
+  [2/12] clstm L6_cross_init0.1_hidden16_lam2.0_lossmse s0  R²oos +0.19368  ep 26  (33 sn)
+  [3/12] clstm L6_cross_init0.1_hidden16_lam2.0_lossmse s2  R²oos +0.19550  ep 36  (40 sn)
+  [4/12] clstm L6_cross_init0.1_hidden16_lam8.0_lossmse s2  R²oos +0.22213  ep 47  (80 sn)
+  [5/12] clstm L6_cross_init0.1_hidden16_lam8.0_lossmse s0  R²oos +0.22606  ep 115  (90 sn)
+  [6/12] clstm L6_cross_init0.1_hidden16_lam8.0_lossmse s1  R²oos +0.22733  ep 137  (106 sn)
+  [7/12] clstm L26_cross_init0.1_hidden16_lam2.0_lossmse s0  R²oos +0.19697  ep 27  (264 sn)
+  [8/12] clstm L26_cross_init0.1_hidden16_lam2.0_lossmse s1  R²oos +0.19978  ep 33  (300 sn)
+  [9/12] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s1  R²oos +0.23720  ep 28  (346 sn)
+  [10/12] clstm L26_cross_init0.1_hidden16_lam2.0_lossmse s2  R²oos +0.20489  ep 41  (359 sn)
+  [11/12] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s0  R²oos +0.23722  ep 49  (376 sn)
+  [12/12] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s2  R²oos +0.23728  ep 27  (393 sn)
+[clstm] en iyi ayar: L26_cross_init0.1_hidden16_lam8.0_lossmse  topluluk R²oos +0.23882
+[clstm] final: L26_cross_init0.1_hidden16_lam8.0_lossmse × 5 tohum (deney)
+  [1/5] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s2  R²oos +0.23728  ep 27  (252 sn)
+  [2/5] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s1  R²oos +0.23720  ep 28  (255 sn)
+  [3/5] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s3  R²oos +0.23960  ep 32  (264 sn)
+  [4/5] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s4  R²oos +0.23879  ep 34  (268 sn)
+  [5/5] clstm L26_cross_init0.1_hidden16_lam8.0_lossmse s0  R²oos +0.23722  ep 49  (282 sn)
+[clstm] final topluluk R²oos +0.23949  yön 0.6754
+[clstm] etki matrisi…
+/Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/src/sektorgraf/dl/interpret.py:90: RuntimeWarning: Mean of empty slice
+  return {"spearman": float(np.nanmean(sp)) if sp else np.nan, "jaccard_top": float(np.mean(jac)) if jac else np.nan,
+[clstm] doğrulama R² +0.2395  HAR'a göre MSE -0.98% (DM p 0.173, 37/49 sektör)

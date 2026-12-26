@@ -1,0 +1,36 @@
+{
+  "model": "shared",
+  "ayarlar": {
+    "L": 6,
+    "hidden": 32,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "veri": "deney",
+  "frekans": "2haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 0.75413732457043,
+    "r2_oos": 0.33723534129772603,
+    "yon_isabeti": 0.7187990580847724
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.3370826630414179,
+    0.33777064084854846,
+    0.33716162431386754,
+    0.3365448550523633,
+    0.33596749076289545
+  ],
+  "run_dirs": [
+    "results/veri_deneyi/ham_logrv_2haftalik/runs/shared/final/L6_hidden32_lossmse_s0",
+    "results/veri_deneyi/ham_logrv_2haftalik/runs/shared/final/L6_hidden32_lossmse_s1",
+    "results/veri_deneyi/ham_logrv_2haftalik/runs/shared/final/L6_hidden32_lossmse_s2",
+    "results/veri_deneyi/ham_logrv_2haftalik/runs/shared/final/L6_hidden32_lossmse_s3",
+    "results/veri_deneyi/ham_logrv_2haftalik/runs/shared/final/L6_hidden32_lossmse_s4"
+  ]
+}

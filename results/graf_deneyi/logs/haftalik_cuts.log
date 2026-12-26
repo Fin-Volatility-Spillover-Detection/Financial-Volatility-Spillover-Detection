@@ -1,0 +1,22 @@
+=== CUTS+ · ham logrv haftalik  →  /Users/cengiz/Desktop/projects/graduation-project/Financial-Volatility-Spillover-Detection/results/graf_deneyi/ham_logrv_haftalik
+[cuts] ızgara: 2 ayar × 2 tohum = 4 eğitim
+  [1/4] cuts L13_hidden32_lam0.1_lossmse s0  R²oos +0.25934  ep 59  (891 sn)
+  [2/4] cuts L13_hidden32_lam0.03_lossmse s0  R²oos +0.25753  ep 59  (892 sn)
+  [3/4] cuts L13_hidden32_lam0.03_lossmse s1  R²oos +0.26107  ep 62  (917 sn)
+  [4/4] cuts L13_hidden32_lam0.1_lossmse s1  R²oos +0.26231  ep 85  (1029 sn)
+[cuts] en iyi ayar: L13_hidden32_lam0.1_lossmse  topluluk R²oos +0.26250
+[cuts] final: L13_hidden32_lam0.1_lossmse × 3 tohum (deney)
+  [1/3] cuts L13_hidden32_lam0.1_lossmse s2  R²oos +0.26017  ep 57  (790 sn)
+  [2/3] cuts L13_hidden32_lam0.1_lossmse s0  R²oos +0.25934  ep 59  (806 sn)
+  [3/3] cuts L13_hidden32_lam0.1_lossmse s1  R²oos +0.26231  ep 85  (937 sn)
+[cuts] final topluluk R²oos +0.26269  yön 0.6982
+[cuts] etki matrisi…
+[cuts] öğrenilen ağ kararlılığı (Spearman) 0.658
+[cuts] sentetik test…
+[cuts] sentetik: L13_hidden32_lam0.1_lossmse × 3 tohum (sentetik)
+  [1/3] cuts L13_hidden32_lam0.1_lossmse s0  R²oos +0.06124  ep 100  (1020 sn)
+  [2/3] cuts L13_hidden32_lam0.1_lossmse s1  R²oos +0.06509  ep 99  (1020 sn)
+  [3/3] cuts L13_hidden32_lam0.1_lossmse s2  R²oos +0.06078  ep 95  (1020 sn)
+[cuts] sentetik topluluk R²oos +0.06449  yön 0.6000
+[cuts] sentetik: GIRF AUROC 1.000  öğrenilen ağ AUROC 1.000
+[cuts] doğrulama R² +0.2627  HAR'a göre MSE +1.07% (DM p 0.771, 34/49 sektör)

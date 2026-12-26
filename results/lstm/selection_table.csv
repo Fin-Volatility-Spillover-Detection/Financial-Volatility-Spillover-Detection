@@ -1,0 +1,6 @@
+,model,dogrulama_r2_oos,dogrulama_yon_isabeti,dogrulama_rmse,dogrulama_dm_zero_p,kararlilik_spearman,kararlilik_jaccard,kararli_kenar,katki_saglayan_kenar,sentetik_kenar_auroc,sentetik_isaret_dogrulugu,sentetik_asimetri_isaret_dogrulugu,sentetik_asimetri_auroc,sentetik_r2_oos,zero_gecti,referans_gecti,ag_buluyor,uygun,guvenilirlik_puani
+clstm,M1 cLSTM + grup-lasso,0.00121022,0.502413,1.92191,0.040532,0.00928983,0.0344049,0,0.414966,0.989862,0.989796,0.722222,0.56362,0.0463915,True,True,True,True,0.499576
+imv,M2 IMV-LSTM,0.000275918,0.500261,1.92281,0.0891166,0.0232037,0.0350375,0,0.521259,0.68083,0.928571,0.472222,0.365143,-8.87943e-05,True,False,False,False,0.352017
+gvar,M3 LSTM-GVAR,0.000289133,0.502869,1.92279,0.379435,0.398959,0.287058,50,0.500425,1,1,1,0.994624,0.0666012,True,False,True,False,0.69948
+plain,M4 Düz LSTM,0.000557305,0.503195,1.92254,0.296267,0.244756,0.153852,24,0.490221,0.995355,1,0.777778,0.53405,0.0272066,True,True,True,True,0.620056
+shared,M5 Paylaşımlı LSTM (kendi geçmişi),0.000384165,0.505347,1.9227,0.298795,,,,,,,,,0.00318065,,,,,

@@ -1,0 +1,36 @@
+{
+  "ayarlar": {
+    "L": 52,
+    "hidden": 16,
+    "lags": 1,
+    "lam": 0.003,
+    "lam_dyn": 0.1,
+    "loss": "huber"
+  },
+  "model_ayarlari": {
+    "hidden": 16,
+    "lags": 1,
+    "lam": 0.003,
+    "lam_dyn": 0.1
+  },
+  "egitim_ayarlari": {
+    "batch_size": 128,
+    "max_epochs": 300,
+    "patience": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "loss": "huber",
+    "huber_delta": 1.0
+  },
+  "tohum": 2,
+  "frekans": "haftalik",
+  "veri": "real",
+  "L": 52,
+  "veri_dosyasi": "artik_ff3_haftalik_1985.csv",
+  "model": "gvar",
+  "asama": "grid",
+  "run_id": "L52_hidden16_lags1_lam0.003_lam_dyn0.1_losshuber_s2",
+  "git_commit": "528f3cc-dirty",
+  "baslangic": "2026-11-29T09:20:27"
+}

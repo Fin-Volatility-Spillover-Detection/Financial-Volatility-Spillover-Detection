@@ -1,0 +1,32 @@
+{
+  "model": "gnnhar",
+  "ayarlar": {
+    "L": 13,
+    "hidden": 8,
+    "har_w": 4,
+    "har_m": 13,
+    "loss": "mse"
+  },
+  "tohumlar": [
+    0,
+    1,
+    2
+  ],
+  "veri": "sentetik",
+  "frekans": "haftalik",
+  "topluluk_dogrulama": {
+    "rmse": 2.3389575357899623,
+    "r2_oos": 0.02894066308234222,
+    "yon_isabeti": 0.5585753532182104
+  },
+  "tohum_dogrulama_r2_oos": [
+    0.02585095859038755,
+    0.011489628702705423,
+    0.006768268951255374
+  ],
+  "run_dirs": [
+    "results/graf_deneyi/ham_logrv_haftalik/runs/gnnhar/sentetik/L13_har_m13_har_w4_hidden8_lossmse_s0",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/gnnhar/sentetik/L13_har_m13_har_w4_hidden8_lossmse_s1",
+    "results/graf_deneyi/ham_logrv_haftalik/runs/gnnhar/sentetik/L13_har_m13_har_w4_hidden8_lossmse_s2"
+  ]
+}
